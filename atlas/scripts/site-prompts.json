@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2",
+  "size": "1536x864",
+  "quality": "low",
+  "images": [
+    {
+      "name": "landing",
+      "prompt": "A single polished Taiwanese desktop website homepage screenshot, landscape 16:9. Edge to edge flat first viewport, no framing, no device, no browser, no cursor. This will appear at thumbnail size so use only the exact words specified, in crisp Traditional Chinese, generous spacing, bold easily readable headline and clear navigation. Outdoor adventure event. Full bleed photographic image of green mountain ridges in Taiwan at sunrise, a lone tiny hiker in an orange jacket on the right ridge. Golden morning mist, layers of distant mountains, dark forest to left. Top left white minimal mountain logo + 山徑俱樂部, top right 路線　行程　報名. Large bold white sans headline aligned left, two lines 走進山裡， then 找回週末。 Below orange button 預約梯次 ↗. Cinematic, stunning editorial image."
+    },
+    {
+      "name": "portfolio",
+      "prompt": "A single polished Taiwanese desktop website homepage screenshot, landscape 16:9. Edge to edge flat first viewport, no framing, no device, no browser, no cursor. This will appear at thumbnail size so use only the exact words specified, in crisp Traditional Chinese, generous spacing, bold easily readable headline and clear navigation. Independent graphic designer portfolio. Warm ivory background with elegant black serif Lin / Studio top left, 作品　關於　聯絡 on right, thin black divider. Asymmetric split layout. Art directed photograph on left half of two overlapping design books, vermilion cover with white serif Form, ivory cover with large black geometric starburst. Slight opposing angles on pink background, sunlight and paper texture. On right large black serif 林予安 then smaller 視覺設計 then an underlined 精選作品 ↘. Swiss and Taiwanese editorial sensibility."
+    },
+    {
+      "name": "product",
+      "prompt": "A single polished Taiwanese desktop website homepage screenshot, landscape 16:9. Edge to edge flat first viewport, no framing, no device, no browser, no cursor. This will appear at thumbnail size so use only the exact words specified, in crisp Traditional Chinese, generous spacing, bold easily readable headline and clear navigation. Orbit B2B productivity website. White to pale ice-blue background with delicate orbital lines. Top left cobalt ring logo + Orbit. Top right 產品　方案　客戶案例. Bold dark navy Chinese sans headline centered 團隊進度，一目了然。 Blue pill button centered 預約展示 →. Bottom half a meticulous modern SaaS analytics dashboard screenshot with thin border, rounded corners, soft shadow, small icons sidebar, large cobalt ascending line chart with pale blue fill on subtle grid, a blue progress ring widget with 86%. Minimal labels, impeccable professional design."
+    }
+  ]
+}
