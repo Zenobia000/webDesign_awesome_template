@@ -1067,7 +1067,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     {name:"個人作品集",goal:"展示作品，取得合作邀約",brand:"Lin / Studio",nav:"精選作品　 關於我",tag:"VISUAL DESIGNER　© 2026",title:"林予安\n視覺設計",desc:"在台北工作，為文化與生活品牌設計書籍、識別和展覽。",cta:"聯絡我",end:"合作洽詢　／　hello@example.com",items:[["光的形狀","書籍設計 · 2026"],["島嶼誌","視覺識別 · 2025"],["留白之間","展覽策劃 · 2024"]],brief:["林予安作品集","品牌主理人與策展人","作品、關於、聯絡","簡約、編輯感","保留作品原色"],art:"print",font:"serif",preset:3},
     {name:"企業產品官網",goal:"建立信任，預約產品展示",brand:"Orbit",nav:"產品　 方案　 客戶案例",tag:"ORBIT　/　WORKSPACE",title:"團隊進度，\n一目了然。",desc:"把分散的任務、時程與決策放在同一個工作空間，輕鬆掌握每個里程碑。",cta:"預約展示",end:"預約窗口　／　產品顧問",items:[["任務看板","用拖放調整優先順序。"],["共享日曆","讓跨部門排程同步。"],["進度報告","一鍵整理每週成果。"]],brief:["Orbit 協作平台","跨部門專案主管","產品、案例、方案、預約","專業、明確","桌機與手機都要好讀"],art:"chart",font:"sans",preset:0}
   ];
-  sites.forEach((s,i)=>s.page=AtlasDemo.pages[i]);
+  sites.forEach(s=>s.page=AtlasDemo.page);
   const presets=[["單色 · 靛藍",260,.52,.18,0],["單色 · 松綠",171,.47,.1,0],["相鄰 · 海風",220,.5,.14,1],["相鄰 · 暮紅",20,.55,.2,1],["互補 · 林野",155,.43,.088,2],["互補 · 鈷橙",252,.52,.18,2]];
   const fonts={sans:["現代黑體",'"Inter","Noto Sans TC",system-ui,sans-serif',800],serif:["人文宋體",'Georgia,"Noto Serif TC","Songti TC",serif',600],mono:["等寬科技",'"JetBrains Mono","Noto Sans TC",monospace',700]};
   const shadows=["none","0 5px 16px #00000014","0 12px 28px #00000030"];
@@ -1075,7 +1075,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
   const options={
     layout:{split:"文左圖右",reverse:"圖左文右",center:"置中"},
     font:Object.fromEntries(Object.entries(fonts).map(([k,v])=>[k,v[0]])),
-    art:{hills:"山林插畫",print:"書封作品",chart:"產品圖表"},
+    art:{hills:"情境照片",print:"細節特寫",chart:"商品棚拍"},
     gap:{16:"緊密",24:"舒展",40:"寬鬆"},radius:{0:"直角",8:"小圓角",22:"大圓角"},shadow:{0:"平面",1:"微陰影",2:"浮起"},
     speed:{0:"靜態",180:"俐落",400:"柔和"},fx:{lift:"按鈕與卡片上浮",enter:"首屏淡入",tilt:"主圖 3D 傾斜"}
   };
@@ -1808,7 +1808,7 @@ ${briefText()}${designPreferences()}
     ["顏色","同一個主色用在行動按鈕和品牌符號，讓下一步容易辨認。",[4,8],"primary",[]],
     ["形狀","直角比較俐落，圓角較柔和。陰影讓卡片看起來高於背景。",[3,4,8],"surface",["radius","shadow"]],
     ["留白","增加卡片內距與區塊間隔，觀察同一屏能容納多少資訊。",[2,8],"surface",["gap"]],
-    ["圖像","插畫建立情境，作品展示風格，產品圖表解釋功能。",[1,6,7],"secondary",["art"]],
+    ["圖像","情境照片營造氛圍，細節特寫呈現質感，商品棚拍交代包裝與規格。",[1,6,7],"secondary",["art"]],
     ["動效","建議先挑一個焦點，可多選輔助效果。套用後移到卡片或主圖上試試，所有頁面共用節奏。",[4,5,6],"secondary",["speed","fx"]],
     ["元件","按鈕引導下一步，卡片負責分類。點預覽中的元件，查看它使用的共用規則。",[2,3,8],"primary",["radius","gap"]]
   ];
@@ -1816,13 +1816,13 @@ ${briefText()}${designPreferences()}
   const exercises={
     dna:[
       ["排版","第一眼先看到什麼？","bg",["左右並排","上下置中"],"並排讓文字和圖片同時被看見。置中把視線先帶到標題與按鈕。縮到手機寬度時，兩種版面都會改為單欄。","layout",["split","center"]],
-      ["字體","哪一個標題更像一本書的封面？","text",["黑體","宋體"],"注意筆畫的末端。黑體的粗細較一致，宋體有明顯的粗細變化。內文不變，看看標題如何改變整頁的語氣。","font",["sans","serif"]],
+      ["字體","哪一個標題更有手作咖啡的溫度？","text",["黑體","宋體"],"注意筆畫的末端。黑體的粗細較一致，宋體有明顯的粗細變化。內文不變，看看標題如何改變整頁的語氣。","font",["sans","serif"]],
       ["顏色","哪個按鈕讓你更快找到下一步？","primary",["融入背景","突出行動"],"按鈕和背景顏色太接近時，會看起來像一般文字。讓按鈕和周圍有明暗差，訪客更容易辨認出可以點擊的位置。","action"],
       ["形狀","卡片的角變圓，感覺有什麼不同？","surface",["直角","大圓角"],"直角讓邊線看起來俐落，圓角讓輪廓柔和。再看按鈕，重複相同的角度會讓它們像同一套元件。","radius",[0,22]],
       ["留白","哪一種比較容易分辨每組資訊？","surface",["靠緊","拉開"],"留白是在告訴讀者哪些內容屬於同一組。距離拉大更容易分段，也需要更多捲動。","gap",[16,40]],
-      ["圖像","不看標題，圖片讓你猜到這是什麼網站嗎？","secondary",["情境插畫","產品畫面"],"山景讓人想像旅行的感受，產品畫面能讓人看懂工具。選圖前，先想訪客需要感受氣氛還是了解功能。","art",["hills","chart"]],
+      ["圖像","不看標題，圖片讓你猜到這是什麼網站嗎？","secondary",["情境照片","商品棚拍"],"早晨餐桌讓人想像喝咖啡的感受，棚拍讓人看清包裝與規格。選圖前，先想訪客需要感受氣氛還是了解功能。","art",["hills","chart"]],
       ["動效","文字出現的速度會影響閱讀嗎？","text",["立即出現","淡入"],"重按 B 可以再看一次。動畫能提示內容出現的位置，但太慢會耽誤閱讀。裝置若偏好減少動態，就會略過動畫。","motion"],
-      ["元件","要怎麼讓同一組卡片從背景中浮出來？","surface",["只有邊線","加上陰影"],"元件是可以重複使用的介面單位。三張卡片各有內容，改一次陰影就能讓它們一起變化。","shadow",[0,2]]
+      ["元件","要怎麼讓同一組卡片從背景中浮出來？","surface",["只有邊線","加上陰影"],"元件是可以重複使用的介面單位。往下看「一盒，三樣東西」的三張卡片，改一次陰影就能讓它們一起變化。","shadow",[0,2]]
     ],
     color:[
       ["色相","換一個色系，品牌的感覺會變嗎？","primary",["藍色按鈕","綠色按鈕"],"色相就是顏色偏藍、偏紅或偏綠。這裡只換主色，看看品牌符號和按鈕如何呼應。","hue"],
@@ -1977,7 +1977,7 @@ ${briefText()}${designPreferences()}
     project.site=i;save();renderStudio();
   };
   on("#preview",e=>{
-    e.preventDefault();
+    if(e.target.closest("a"))e.preventDefault();
     const el=e.target.closest("[data-part]");if(!el)return;
     part=el.dataset.part;
     if(route==="dna"&&!practicing()){lesson=({bg:0,text:1,muted:1,primary:7,surface:3,accent:2,secondary:5,border:3})[part]??lesson;renderDna()}
@@ -2444,8 +2444,8 @@ ${briefText()}${designPreferences()}
     replaceOutput(e.dataTransfer.files[0]);
   };
   const studioPages={
-    dna:["03 / 05　Design DNA","DNA 拆解臺","先點選一個設計細節，或直接點預覽裡的元件。每次只改一個地方，比較整頁感受。","research","參考研究","color","色彩實驗室"],
-    color:["04 / 05　Color in use","把顏色放回網站","點一下梯次表的名額標籤、定價卡或底部色帶，看主色、搭配色與狀態色各用在哪裡。再切到深色模式，檢查文字是否清楚。","dna","DNA 拆解臺","system","專案成果"]
+    dna:["03 / 05　Design DNA","DNA 拆解臺","打開「X 光」看這一頁由哪些元素組成：移動滑鼠找元素，點一下看它的作用。再用右側面板一次只改一個細節。","research","參考研究","color","色彩實驗室"],
+    color:["04 / 05　Color in use","把顏色放回網站","點一下加入購物車、訂閱方案或底部色帶，看主色、搭配色與狀態色各用在哪裡。再切到深色模式，檢查文字是否清楚。","dna","DNA 拆解臺","system","專案成果"]
   };
   function renderStudio(){
     $("#studio").classList.toggle("isColor",route==="color");
@@ -2544,6 +2544,7 @@ ${briefText()}${designPreferences()}
   boot();
 })();
 </script>
+<script src="demo/immersive.js"></script>
 <!--SKELETON-->
 </body>
 </html>
