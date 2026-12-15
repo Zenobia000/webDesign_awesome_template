@@ -203,6 +203,28 @@ h3 { font-size: var(--step-1); font-weight: 600; letter-spacing: .02em; }
 .urlrow { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
 .urlrow code { flex: 1; min-width: 0; font: 400 .68rem/1.3 var(--font-mono); color: var(--dim); border: 1px solid var(--line); padding: 6px 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: all; }
 .urlrow button { font: 500 .68rem/1 var(--font-mono); border: 1px solid var(--line-strong); background: transparent; padding: 6px 8px; cursor: pointer; white-space: nowrap; }
+.urlrow button[data-pick] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.urlrow button[data-fav][aria-pressed=true] { color: var(--accent, #ff6639); border-color: currentColor; }
+#pickDialog{width:min(560px,calc(100% - 24px));padding:0;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink)}
+#pickDialog::backdrop{background:#08081088}
+#pickDialog .rowline{padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+#pickDialog ol{list-style:none;margin:0;padding:6px 16px;counter-reset:pk}
+#pickDialog li{counter-increment:pk;display:grid;gap:6px;padding:12px 0 12px 34px;position:relative;border-bottom:1px dashed var(--line)}
+#pickDialog li:before{content:counter(pk);position:absolute;left:0;top:11px;width:22px;height:22px;display:grid;place-items:center;border:1px solid var(--ink);font:600 .75rem/1 var(--font-mono)}
+#pickDialog li small{color:var(--dim)}
+#pickDialog li .btn{justify-self:start}
+#pickDialog input[type=url],#pickDialog textarea{width:100%}
+#pickDrop{border:1px dashed var(--line-strong);padding:12px;text-align:center;color:var(--dim);font-size:.85rem}
+#pickDrop.drag{border-color:var(--ink);color:var(--ink)}
+#pickDrop label{text-decoration:underline;cursor:pointer;color:var(--ink)}
+#pickFiles{display:flex;flex-wrap:wrap;gap:6px}
+#pickFiles span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);padding:3px 6px;font-size:.78rem}
+#pickFiles img{width:36px;height:36px;object-fit:cover}
+#pickFiles button{border:0;background:none;cursor:pointer;color:var(--dim)}
+#pickDialog .foot{display:flex;gap:10px;align-items:center;padding:14px 16px}
+#pickMsg{color:var(--dim)}
+#favTools{gap:6px;flex-wrap:wrap}
+#favTools:empty{display:none}
 .urlrow button:hover { border-color: var(--ink); }
 .empty { border: 1px dashed var(--line-strong); padding: 40px 20px; text-align: center; font-family: var(--font-mono); color: var(--dim); margin-top: 24px; }
 
@@ -462,8 +484,7 @@ body:has(#refDrawer[open]){overflow:hidden}
 .chosen-item textarea{margin:8px 0;font:14px/1.6 var(--font-body);display:block}
 #refTools .upload{margin-top:0}
 #refTools .search{margin:10px 0}
-.urlrow button[data-resource]{color:var(--ink);min-height:30px}
-[data-resource][aria-pressed=true]{color:var(--ok)}
+.urlrow button:is([data-pick],[data-fav]){min-height:30px}
 #task{min-height:14rem}
 #researchStatus,#drawerNotice{overflow-wrap:anywhere}
 #briefPanel,#briefAI{scroll-margin-top:calc(var(--bar-height,115px) + 10px)}
@@ -616,6 +637,20 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     <small id="drawerNotice" role="status"></small>
   </div>
 </dialog>
+<dialog id="pickDialog" aria-labelledby="pickTitle">
+  <form id="pickForm" novalidate>
+    <div class="rowline"><h3 id="pickTitle">從 <span id="pickName"></span> 帶回一個作品</h3><button type="button" class="chip" id="pickClose" aria-label="關閉">×</button></div>
+    <ol>
+      <li><b>進入網站，挑一個具體的作品</b><small>這是素材平台，首頁只是入口。點進某個元件、模板或頁面，找到你想參考的那一個。</small><a class="btn ghost" id="pickOpen" target="_blank" rel="noopener">開啟網站 ↗</a></li>
+      <li><b>貼上那個作品的網址</b><input type="url" id="pickUrl" placeholder="https://…　作品頁的網址" aria-label="作品網址"></li>
+      <li><b>附上截圖或檔案</b><small>選填，但很推薦：截圖能讓 AI 看到你看到的畫面。</small>
+        <div id="pickDrop">貼上截圖（Ctrl+V）、拖入檔案，或 <label for="pickFile">選擇圖片／PDF</label><input type="file" id="pickFile" hidden multiple accept="image/*,.pdf"></div>
+        <div id="pickFiles"></div></li>
+      <li><b>喜歡它哪裡？</b><textarea id="pickNote" rows="2" placeholder="例如：卡片滑過時的光暈、Bento 格子的排列"></textarea></li>
+    </ol>
+    <div class="foot"><button class="btn" type="submit">加入參考研究</button><small id="pickMsg" role="status"></small></div>
+  </form>
+</dialog>
 <main id="top">
   <section hidden class="zone wrap" id="start">
     <div class="zone-head">
@@ -637,6 +672,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     <div class="block" id="briefAI">
       <div class="rowline"><h3>交給 AI 整理成提示詞</h3><small id="ivReady"></small></div>
       <p class="intro">把口語回答交給 Claude，整理成結構化需求；缺的部分會標成待確認，並建議你補答的問題。</p>
+      <div class="line"><small id="briefFiles">有品牌手冊 PDF、現有網站截圖或商品照？加入素材匣，檔案會列進整理指令。</small><button class="chip" id="briefAddFiles" type="button">＋ 加入素材</button></div>
       <textarea id="convertTask" readonly rows="6" aria-label="整理指令"></textarea>
       <div class="line"><button id="copyConvert" class="btn">複製整理指令</button><a href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude ↗</a></div>
       <label class="field">貼回 AI 整理好的需求<textarea id="briefPrompt" rows="6" placeholder="貼上 Claude 回覆的需求提示詞…"></textarea></label>
@@ -663,6 +699,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
       <form class="line" id="addUrl"><input type="url" id="url" required aria-label="作品網址" placeholder="https://…　產品 demo 或作品頁"><button class="btn">加入網址</button></form>
       <div class="upload" id="upload"><label class="btn ghost" for="upFile">＋ 加入素材</label><input type="file" id="upFile" multiple accept="image/*,.pdf,.woff,.woff2,.ttf,.otf"><span>拖入圖片、PDF 或字型。檔案保存在此瀏覽器，下載設計包時會一併打包。</span></div>
       <div class="line"><a href="#gallery">從 L1–L8 找網站 ↗</a><a href="#recipes">看風格配方 ↗</a></div>
+      <div class="line" id="favTools"></div>
       <details><summary>從 57 張站內範本挑選</summary><div class="search"><input id="refQ" type="search" placeholder="搜尋範本，如 glass、bento…" aria-label="搜尋範本"></div><div class="refpick" id="refPick"></div></details>
       <div id="chosen" class="chosen"></div>
     </div></div>
@@ -800,7 +837,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
   <section hidden class="zone wrap" id="gallery">
     <div class="zone-head">
       <div><div class="eyebrow">Resources <span class="stepref">STEP 01 · 04</span></div><h2>資源畫廊 L1–L8</h2></div>
-      <p class="lede">點封面開啟網站。找到喜歡的作品後，直接在素材匣貼上作品網址或截圖，也能先收藏工具連結。</p>
+      <p class="lede">點封面開啟網站。這些多半是素材平台：按「挑素材」進到平台裡選一個具體作品，貼回網址或截圖。只想記住平台就按「☆ 常用」，它不會進參考清單。</p>
     </div>
     <div class="toolbar">
       <div class="search"><span>&gt;_</span><input id="q" type="search" placeholder="搜尋：landing、3D、配色、MCP、Dashboard…" autocomplete="off" aria-label="搜尋資源"><kbd>/</kbd></div>
@@ -1026,7 +1063,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
         <div class="gallery">${list.map(r => `<div><a class="frame" href="${r.url}" target="_blank" rel="noopener">
           <div class="canvas"><img src="${cover(r.id)}" alt="${esc(r.name)} 封面" loading="lazy">${r.stack ? `<span class="stamp">STACK</span>` : ""}</div>
           <div class="plaque"><div class="row"><h4>${esc(r.name)}</h4><span>↗</span></div><p><b>${esc(r.best)}</b></p><p>${esc(r.use)}</p></div></a>
-          <div class="urlrow"><code>${esc(r.url)}</code><button type="button" data-copy="${esc(r.url)}">複製網址</button><button data-resource="${r.id}" type="button">＋ 收藏</button></div></div>`).join("")}</div></div>`;
+          <div class="urlrow"><code>${esc(r.url)}</code><button type="button" data-copy="${esc(r.url)}">複製網址</button><button data-fav="${r.id}" type="button" aria-pressed="false" title="加到常用平台，不會進參考清單">☆ 常用</button><button data-pick="${r.id}" type="button">＋ 挑素材</button></div></div>`).join("")}</div></div>`;
     }).join("");
     $("#count").textContent = `${pad2(total)} / ${R.length}`;
     $("#galleryGroups").innerHTML = html || `<div class="empty">沒有符合的資源。試試「landing」「3D」「配色」，或清除篩選。</div>`;
@@ -1080,7 +1117,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     speed:{0:"靜態",180:"俐落",400:"柔和"},fx:{lift:"按鈕與卡片上浮",enter:"首屏淡入",tilt:"主圖 3D 傾斜"}
   };
   const initial={layout:"split",font:"sans",art:"hills",gap:24,radius:8,shadow:1,speed:180,fx:["lift"]};
-  let project={site:0,briefs:{},refs:[],pick:{...initial},colors:{},source:null,avoid:"",principles:"",locked:false};
+  let project={site:0,briefs:{},refs:[],tools:[],pick:{...initial},colors:{},source:null,avoid:"",principles:"",locked:false};
   let col={},part="",mobile=false,showRoles=false,route="";
   const current=()=>sites[project.site];
   function paletteFor(index){
@@ -1147,7 +1184,15 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
 # 限制與待確認
 規則：只根據我的回答整理，不編造事實、數字、客戶或人名；推論的內容標「（推估）」；沒提到的寫「待確認」。最後列出最多 3 個你建議我補答的問題。只輸出這份提示詞本身，不加前言。
 ---
-${transcript()}`;
+${transcript()}${briefAttachments()}`;
+  function briefAttachments(){
+    const files=project.refs.filter(fileKind);
+    if(!files.length)return "";
+    return "\n---\n## 我附上的素材（會和這段文字一起上傳）\n"+files.map(r=>{
+      const kind={pdf:"PDF",image:"圖片",font:"字型"}[fileKind(r)];
+      return `- ${fileName(r)}（${kind}${r.asset?"・我的品牌素材":r.from?"・參考，取自 "+r.from:"・參考"}）${r.note?"：我的備註「"+r.note+"」":""}`;
+    }).join("\n")+"\n請先讀這些檔案。PDF 摘錄品牌名稱、色彩、字體、文案、規格；圖片描述版面、風格與可用的內容。把檔案中的事實整理進對應段落並標註「（來源：檔名）」；和訪談回答衝突時列入「限制與待確認」。讀不到的檔案直接列出檔名。";
+  }
   const all=s=>[...document.querySelectorAll(s)];
   const on=(s,fn)=>$(s).onclick=fn;
   const chip=(label,key,value,active)=>`<button class="chip" data-${key}="${value}" aria-pressed="${active}">${esc(label)}</button>`;
@@ -1230,6 +1275,8 @@ ${transcript()}`;
   function renderConvert(){
     const miss=missingReq();
     $("#convertTask").value=convertTask();
+    const files=project.refs.filter(fileKind).length;
+    $("#briefFiles").textContent=files?`整理指令已列入 ${files} 個素材檔。複製後，把檔案一起上傳到 Claude。`:"有品牌手冊 PDF、現有網站截圖或商品照？加入素材匣，檔案會列進整理指令。";
     $("#copyConvert").disabled=!!miss.length;
     $("#ivReady").textContent=miss.length?`先回答必答：${miss.map(x=>x.tag).join("、")}`:refined()?"已套用 AI 整理稿 ✓":"可以整理了";
     if(document.activeElement!==$("#briefPrompt"))$("#briefPrompt").value=refined();
@@ -1270,7 +1317,11 @@ ${transcript()}`;
       input.dispatchEvent(new Event("input",{bubbles:true}));input.focus();
     }
   });
-  on("#copyConvert",()=>copy(convertTask(),"已複製，貼到 Claude 後把回覆貼回下方"));
+  on("#copyConvert",()=>{
+    const files=project.refs.filter(fileKind).length;
+    copy(convertTask(),files?`已複製。記得把 ${files} 個素材檔一起上傳到 Claude`:"已複製，貼到 Claude 後把回覆貼回下方");
+  });
+  on("#briefAddFiles",()=>openDrawer());
   $("#briefPrompt").oninput=e=>{
     (project.briefPrompts??={})[project.site]=e.target.value;save();renderConvert();
   };
@@ -1607,16 +1658,44 @@ ${transcript()}`;
         db=req.result;
         const read=db.transaction("work").objectStore("work").get("current");
         read.onerror=reject;
-        read.onsuccess=()=>{if(read.result){project=read.result;col=project.colors}resolve()};
+        read.onsuccess=()=>{
+          if(read.result){
+            project=read.result;col=project.colors;
+            const old=project.refs.filter(r=>r.resource);
+            project.tools=[...new Set([...(project.tools||[]),...old.map(r=>R.find(x=>x.url===r.url)?.id).filter(Boolean)])];
+            project.refs=project.refs.filter(r=>!r.resource);
+          }
+          resolve();
+        };
       };
     });
   }
   const dims=["版面","字體","顏色","形狀","留白","主視覺","動效","元件"];
   const templateRef=(slug,keys=["Layout"])=>({key:slug,name:tplBy[slug].name,img:tplBy[slug].img,dims:keys,note:""});
-  const fileName=r=>r.upload?r.name:r.img?r.key+".webp":"";
+  const fileName=r=>r.file||(r.upload?r.name:r.img?r.key+".webp":"");
+  const fileKind=r=>{
+    const n=fileName(r).toLowerCase();
+    if(!n)return "";
+    if(n.endsWith(".pdf"))return "pdf";
+    if(/\.(woff2?|otf|ttf)$/.test(n))return "font";
+    return "image";
+  };
+  // How the AI should use each attached file. Text prompts cannot carry the files themselves.
+  const fileUse={
+    image:r=>r.asset?"可直接用在頁面的圖片，請描述內容並決定擺放位置":"請看圖中的"+(r.dims.map(d=>dims[DIMS.indexOf(d)]).join("、")||"版面與風格")+"，說明可以借用的做法",
+    pdf:()=>"請閱讀 PDF 全文，摘錄品牌名稱、色彩、字體、文案、規格與限制，並標註頁碼",
+    font:()=>"字型檔，請在設計系統中指定為標題或內文字體"
+  };
+  function attachmentGuide(refs,label){
+    const files=refs.map((r,i)=>[r,i]).filter(([r])=>fileKind(r));
+    if(!files.length)return "";
+    return "\n\n## 附件清單（共 "+files.length+" 個，請逐一讀取）\n"+files.map(([r,i])=>
+      `- ${label(r,i)}｜${fileUse[fileKind(r)](r)}${r.note?"。我的備註："+r.note:""}`).join("\n")+
+      "\n讀不到的檔案請直接告訴我是哪一個，不要自行猜測內容。引用附件資訊時標註「（來源：檔名）」。";
+  }
   const refText=(refs=project.refs,attachment=r=>fileName(r)?"（需另附 "+fileName(r)+"）":"")=>refs.map((r,i)=>{
     const url=r.url&&r.name!==r.url?" "+r.url:"";
-    const kind=r.asset?"品牌素材，可用於頁面":r.resource?"工具入口，僅供查找作品":"風格參考";
+    const kind=(fileKind(r)==="pdf"?"PDF 文件・":"")+(r.asset?"品牌素材，可用於頁面":r.from?"風格參考，取自 "+r.from:"風格參考");
     const focus=r.dims.map(d=>dims[DIMS.indexOf(d)]).join("、");
     return `${i+1}. ${r.name}${url}${attachment(r,i)} · ${kind}${focus?" · "+focus:""}${r.note?"　"+r.note:""}`;
   }).join("\n");
@@ -1666,12 +1745,11 @@ ${briefText()}${designPreferences()}
 ## 參考與附件
 `;
   }
-  function designReferences(refs=project.refs,missing=new Set()){
-    return refText(refs,(r,i)=>{
-      if(missing.has(i))return "（附件待補）";
-      const path=researchAttachment(r,i);
-      return path?"（附件 "+path+"）":"";
-    })||"尚無外部參考。請先依需求提出網站草稿。";
+  // zip=true: files sit in the design kit; zip=false: the student uploads them next to a pasted prompt.
+  function designReferences(refs=project.refs,missing=new Set(),zip=true){
+    const label=(r,i)=>missing.has(i)?fileName(r)+"（附件待補）":zip?researchAttachment(r,i):fileName(r)+"（我會一併上傳）";
+    const list=refText(refs,(r,i)=>fileName(r)?"（附件 "+label(r,i)+"）":"");
+    return (list||"尚無外部參考。請先依需求提出網站草稿。")+attachmentGuide(refs.filter((r,i)=>!missing.has(i)),r=>zip?researchAttachment(r,refs.indexOf(r)):fileName(r));
   }
   function renderTask(){
     $("#task").value=designTask()+designReferences();
@@ -1685,11 +1763,17 @@ ${briefText()}${designPreferences()}
   const drawer=$("#refDrawer");
   function syncRefs(){
     $("#refCount").textContent=project.refs.length;
-    all("[data-resource]").forEach(button=>{
-      const added=project.refs.some(r=>r.url===byId[button.dataset.resource].url);
-      button.setAttribute("aria-pressed",added);
-      button.textContent=added?"已收藏 ✓":"＋ 收藏";
+    all("[data-pick]").forEach(button=>{
+      const n=project.refs.filter(r=>r.from===byId[button.dataset.pick].name).length;
+      button.textContent=n?`已挑 ${n} · 再挑`:"＋ 挑素材";
     });
+    all("[data-fav]").forEach(button=>{
+      const on=project.tools.includes(button.dataset.fav);
+      button.setAttribute("aria-pressed",on);
+      button.textContent=on?"★ 常用":"☆ 常用";
+    });
+    $("#favTools").innerHTML=project.tools.length?"<small>常用平台：</small>"+project.tools.filter(id=>byId[id]).map(id=>`<button class="chip" type="button" data-pick="${id}">${esc(byId[id].name)}　挑素材</button>`).join(""):"";
+    if(route==="start")renderConvert();
     if(route==="start")renderTemplates();
   }
   function openDrawer(){
@@ -1715,13 +1799,86 @@ ${briefText()}${designPreferences()}
     if(images.length){e.preventDefault();addFiles(images)}
   });
   on("#galleryGroups",e=>{
-    const b=e.target.closest("[data-resource]");if(!b)return;
-    const r=byId[b.dataset.resource];
-    if(project.refs.some(x=>x.url===r.url)){openDrawer();return}
-    const dimension={inspiration:"Layout",ux:"Component",foundation:"Component",expressive:"Shape",motion:"Motion","3d":"Imagery",assets:"Imagery",system:"Color"};
-    project.refs.push({key:r.url,name:r.name,url:r.url,dims:[dimension[r.layer]],resource:true,note:""});
-    refsChanged();toast("已收藏工具。找到作品後可在素材匣貼上實際網址。");
+    const fav=e.target.closest("[data-fav]");
+    if(fav){
+      const id=fav.dataset.fav;
+      project.tools=project.tools.includes(id)?project.tools.filter(x=>x!==id):[...project.tools,id];
+      save();syncRefs();
+      toast(project.tools.includes(id)?"已加到常用平台。它不會進參考清單，挑到作品再加入。":"已從常用平台移除");
+      return;
+    }
+    const b=e.target.closest("[data-pick]");
+    if(b)openPick(b.dataset.pick);
   });
+  $("#favTools").addEventListener("click",e=>{
+    const b=e.target.closest("[data-pick]");
+    if(b){closeDrawer();openPick(b.dataset.pick)}
+  });
+
+  // ---------- pick one concrete work from a platform ----------
+  const pickDialog=$("#pickDialog");
+  const layerDim={inspiration:"Layout",ux:"Component",foundation:"Component",expressive:"Shape",motion:"Motion","3d":"Imagery",assets:"Imagery",system:"Color"};
+  let picking=null;
+  function openPick(id){
+    const r=byId[id];if(!r)return;
+    picking={r,files:[]};
+    $("#pickName").textContent=r.name;
+    $("#pickOpen").href=r.url;$("#pickOpen").textContent="開啟 "+r.name+" ↗";
+    $("#pickUrl").value="";$("#pickNote").value="";$("#pickMsg").textContent="";
+    renderPickFiles();
+    pickDialog.showModal();
+  }
+  function renderPickFiles(){
+    $("#pickFiles").innerHTML=picking.files.map((f,i)=>`<span>${f.img?`<img src="${f.img}" alt="">`:"📄"}${esc(f.name)}<button type="button" data-drop="${i}" aria-label="移除 ${esc(f.name)}">×</button></span>`).join("");
+  }
+  async function addPickFiles(list){
+    for(const f of [...list]){
+      if(!f.type.startsWith("image/")&&!/\.pdf$/i.test(f.name)){$("#pickMsg").textContent="請選擇圖片或 PDF";continue}
+      try{
+        const data=await readFile(f);
+        const name=f.name==="image.png"?picking.r.name.replace(/\W+/g,"-")+"-"+(picking.files.length+1)+".png":f.name;
+        picking.files.push({name,data,img:f.type.startsWith("image/")?data:""});
+      }catch{$("#pickMsg").textContent="無法讀取 "+f.name}
+    }
+    renderPickFiles();
+  }
+  const isHome=(u,r)=>{try{const a=new URL(u),b=new URL(r.url);return a.host===b.host&&a.pathname.replace(/\/$/,"")===b.pathname.replace(/\/$/,"")}catch{return false}};
+  $("#pickFile").onchange=e=>{addPickFiles(e.target.files);e.target.value=""};
+  $("#pickUrl").oninput=()=>{$("#pickMsg").textContent=""};
+  pickDialog.addEventListener("paste",e=>{
+    const files=[...e.clipboardData.files];
+    if(files.length){e.preventDefault();addPickFiles(files)}
+  });
+  const pickDrop=$("#pickDrop");
+  pickDrop.ondragover=e=>{e.preventDefault();pickDrop.classList.add("drag")};
+  pickDrop.ondragleave=()=>pickDrop.classList.remove("drag");
+  pickDrop.ondrop=e=>{e.preventDefault();pickDrop.classList.remove("drag");addPickFiles(e.dataTransfer.files)};
+  on("#pickFiles",e=>{
+    const b=e.target.closest("[data-drop]");if(!b)return;
+    picking.files.splice(+b.dataset.drop,1);renderPickFiles();
+  });
+  on("#pickClose",()=>pickDialog.close());
+  pickDialog.addEventListener("click",e=>{if(e.target===pickDialog)pickDialog.close()});
+  $("#pickForm").onsubmit=e=>{
+    e.preventDefault();
+    const {r,files}=picking,raw=$("#pickUrl").value.trim(),note=$("#pickNote").value.trim();
+    let url="";
+    if(raw){
+      try{url=new URL(raw).href}catch{$("#pickMsg").textContent="網址格式不對，請貼上完整網址（https://…）";return}
+      if(!/^https?:/.test(url)){$("#pickMsg").textContent="請使用 http 或 https 網址";return}
+      if(isHome(url,r)){$("#pickMsg").textContent="這是平台首頁。請點進某個作品，貼上那一頁的網址。";return}
+      if(project.refs.some(x=>x.url===url)){$("#pickMsg").textContent="這個作品已經加入了";return}
+    }
+    if(!url&&!files.length){$("#pickMsg").textContent="請貼上作品網址，或附上一張截圖";return}
+    const base={dims:[layerDim[r.layer]||"Layout"],note,from:r.name};
+    const title=url?r.name+" · "+(decodeURIComponent(new URL(url).pathname).split("/").filter(Boolean).slice(-2).join("/")||new URL(url).host):r.name+" · "+files[0].name;
+    const [first,...rest]=files;
+    project.refs.push({...base,key:url||"pick"+Math.random(),name:title,url,
+      ...(first?{file:first.name,data:first.data,img:first.img}:{})});
+    rest.forEach(f=>project.refs.push({...base,key:"pick"+Math.random(),name:r.name+" · "+f.name,url,file:f.name,data:f.data,img:f.img}));
+    pickDialog.close();refsChanged();
+    toast(`已加入參考研究：${files.length?files.length+" 個檔案":"作品網址"}。可以繼續挑下一個。`);
+  };
 
   function renderRefPick(){
     const q=$("#refQ").value.trim().toLowerCase();
@@ -1800,7 +1957,10 @@ ${briefText()}${designPreferences()}
   up.ondragover=e=>{e.preventDefault();up.classList.add("drag")};
   up.ondragleave=()=>up.classList.remove("drag");
   up.ondrop=e=>{e.preventDefault();up.classList.remove("drag");addFiles(e.dataTransfer.files)};
-  on("#copyTask",()=>copy($("#task").value,"已複製提示詞，素材可從設計包取用"));
+  on("#copyTask",()=>{
+    const count=project.refs.filter(fileKind).length;
+    copy(designTask()+designReferences(project.refs,new Set(),false),count?`已複製。記得把 ${count} 個附件一起上傳到 Claude（或改用設計包）`:"已複製提示詞");
+  });
 
   const lessons=[
     ["排版","首頁先看到文字還是作品？切換順序，找出視線起點。",[1,2],"bg",["layout"]],
@@ -2185,7 +2345,7 @@ ${briefText()}${designPreferences()}
       const attachments=await Promise.allSettled(refs.map(async (ref,index)=>{
         const path=researchAttachment(ref,index);
         if(!path)return null;
-        const response=await fetch(ref.upload?ref.data:ref.img);
+        const response=await fetch(ref.data||ref.img);
         if(!response.ok||(!ref.upload&&response.headers.get("Content-Type")?.includes("text/html"))){
           throw Error("無法讀取素材");
         }
