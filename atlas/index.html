@@ -589,66 +589,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
 }
 
 </style>
-<style id="demoStyles">
-.demo{container-type:inline-size;background:var(--bg-demo);color:var(--text);font-family:var(--body-font);line-height:1.55;overflow-wrap:anywhere}
-.demo *{box-sizing:border-box}
-.demo .page{font-size:clamp(14px,1.95cqw,20px);padding:3.6cqw 5cqw 5cqw}
-.demo .topline,.demo .footline{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding-bottom:2.6cqw;font-size:.86em}
-.demo .brandname{font-size:1.35em;letter-spacing:-.05em}
-.demo .brandname:before{content:"✳";color:var(--primary);margin-right:.4em}
-.demo .lead,.demo .cards{display:grid;align-items:center;gap:var(--gap);grid-template-columns:1fr 1fr;padding:var(--gap) 0}
-.demo .lead{padding-block:calc(1.45 * var(--gap))}
-.demo .headline{font:var(--weight) clamp(32px,6.1cqw,90px)/1.12 var(--title-font);letter-spacing:-.045em;margin:.32em 0;white-space:pre-line;text-wrap:balance}
-.demo .description{color:var(--muted);margin:0 0 1.4em;max-width:39em}
-.demo .kicker{font-size:.8em;letter-spacing:.11em;color:var(--accent);font-weight:bold}
-.demo .action{display:inline-block;border:none;font:inherit;font-size:.94em;font-weight:600;text-decoration:none;background:var(--primary);color:var(--onPrimary);padding:.8em 1.45em;border-radius:var(--radius);transition:transform var(--speed)}
-.demo .action:hover{filter:brightness(.93)}
-.demo .action:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
-.demo .cards{grid-template-columns:repeat(3,1fr);align-items:stretch;gap:calc(var(--gap) * .6);padding-top:0}
-.demo .tile,.demo .chart{border:1px solid var(--border);padding:calc(var(--gap)*.69);background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform var(--speed)}
-.demo .cards.hills .tile{border-top:3px solid var(--primary)}
-.demo .cards.print{grid-template-columns:1.2fr 1fr 1fr}
-.demo .cover{display:grid;place-items:center;background:var(--primary);color:var(--onPrimary);font-size:6cqw;margin-bottom:10px}
-.demo .cover1{background:var(--secondary);color:var(--onSecondary)}
-.demo .cover2{background:var(--text);color:var(--bg-demo)}
-.demo .cards.product small{font-weight:700;letter-spacing:.04em}
-.demo .tile strong,.demo .tile span{display:block}
-.demo .tile span{font-size:.9em;color:var(--muted);margin-top:.55em}
-.demo .tile small{color:var(--accent);font-size:.84em}
-.demo .art{position:relative;min-width:0;aspect-ratio:1.18;background:var(--secondary);border-radius:var(--radius);overflow:hidden;display:grid;place-items:center;color:var(--onSecondary);transition:transform var(--speed)}
-.demo .art svg{width:100%;height:100%;position:absolute;inset:0}
-.demo .art .print{position:absolute;width:46%;height:74%;left:12%;top:10%;transform:rotate(-10deg);background:var(--primary);color:var(--onPrimary);font:700 5cqw/1 Georgia;padding:5%;box-shadow:2px 5px 12px #0003}
-.demo .art .print+div{left:43%;top:19%;background:var(--surface);color:var(--text);transform:rotate(12deg);display:grid;place-items:center;font-size:13cqw}
-.demo .chart{width:82%;color:var(--text);display:grid;gap:.5em}
-.demo .chart strong{font-size:1.6em}
-.demo .bars{height:10cqw;display:flex;align-items:end;gap:4%;border-bottom:1px solid var(--border)}
-.demo .bars i{flex:1;background:var(--primary);border-radius:3px 3px 0 0}
-.demo .bars i:last-child{background:var(--accent)}
-.demo .center .lead{grid-template-columns:1fr;text-align:center}
-.demo .center .description{margin-inline:auto}
-.demo .center .art{aspect-ratio:3.2}
-.demo .center .art:not(.hills){aspect-ratio:2}
-.demo .reverse .art{order:-1}
-.demo .lift .tile:hover,.demo .lift .action:hover{transform:translateY(-4px)}
-.demo .tilt .art:hover{transform:perspective(800px) rotateY(-9deg) rotateX(4deg)}
-.demo .enter .lead{animation:atlasEnter var(--speed) ease-out}
-@keyframes atlasEnter{from{opacity:0;transform:translateY(10px)}}
-.demo .footline{border:0;border-top:1px solid var(--border);padding:2cqw 0 0}
-.demo .marked{outline:2px dashed var(--text);outline-offset:2px}
-.demo [data-part]{scroll-margin:25px}
-@container(max-width:530px){
-.demo .page:not(.thumb) .lead,.demo .page:not(.thumb) .cards{grid-template-columns:1fr}
-.demo .page:not(.thumb) .art{aspect-ratio:1.65;order:0}
-.demo .page:not(.thumb) .bars{height:16cqw}
-.demo .page:not(.thumb) .print{font-size:12cqw}
-.demo .page:not(.thumb) .print+div{font-size:22cqw}
-}
-.demo .thumb{font-size:2cqw;--gap:3.5cqw;--radius:1.4cqw}
-.demo .thumb .headline{font-size:6.1cqw}
-.demo .thumb .center .lead{gap:2cqw;padding-block:2cqw}
-.demo .thumb .center .headline{white-space:normal}
-@media(prefers-reduced-motion:reduce){.demo *{animation:none!important;transition:none!important;transform:none!important}}
-</style>
+<style id="demoStyles"></style>
 <!--SKELETON-->
 </head>
 <body>
@@ -889,6 +830,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
 </footer>
 <div class="toast" id="toast" hidden></div>
 
+<script src="demo/pages.js"></script>
 <script>
 (() => {
   const IMG = "img/";
@@ -1125,10 +1067,11 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     {name:"個人作品集",goal:"展示作品，取得合作邀約",brand:"Lin / Studio",nav:"精選作品　 關於我",tag:"VISUAL DESIGNER　© 2026",title:"林予安\n視覺設計",desc:"在台北工作，為文化與生活品牌設計書籍、識別和展覽。",cta:"聯絡我",end:"合作洽詢　／　hello@example.com",items:[["光的形狀","書籍設計 · 2026"],["島嶼誌","視覺識別 · 2025"],["留白之間","展覽策劃 · 2024"]],brief:["林予安作品集","品牌主理人與策展人","作品、關於、聯絡","簡約、編輯感","保留作品原色"],art:"print",font:"serif",preset:3},
     {name:"企業產品官網",goal:"建立信任，預約產品展示",brand:"Orbit",nav:"產品　 方案　 客戶案例",tag:"ORBIT　/　WORKSPACE",title:"團隊進度，\n一目了然。",desc:"把分散的任務、時程與決策放在同一個工作空間，輕鬆掌握每個里程碑。",cta:"預約展示",end:"預約窗口　／　產品顧問",items:[["任務看板","用拖放調整優先順序。"],["共享日曆","讓跨部門排程同步。"],["進度報告","一鍵整理每週成果。"]],brief:["Orbit 協作平台","跨部門專案主管","產品、案例、方案、預約","專業、明確","桌機與手機都要好讀"],art:"chart",font:"sans",preset:0}
   ];
+  sites.forEach((s,i)=>s.page=AtlasDemo.pages[i]);
   const presets=[["單色 · 靛藍",260,.52,.18,0],["單色 · 松綠",171,.47,.1,0],["相鄰 · 海風",220,.5,.14,1],["相鄰 · 暮紅",20,.55,.2,1],["互補 · 林野",155,.43,.088,2],["互補 · 鈷橙",252,.52,.18,2]];
   const fonts={sans:["現代黑體",'"Inter","Noto Sans TC",system-ui,sans-serif',800],serif:["人文宋體",'Georgia,"Noto Serif TC","Songti TC",serif',600],mono:["等寬科技",'"JetBrains Mono","Noto Sans TC",monospace',700]};
   const shadows=["none","0 5px 16px #00000014","0 12px 28px #00000030"];
-  const labels={bg:"頁面背景",surface:"卡片底色",text:"標題文字",muted:"說明文字",primary:"主按鈕",onPrimary:"按鈕文字",secondary:"主視覺底色",accent:"重點標記",border:"分隔線"};
+  const labels={bg:"頁面背景",surface:"卡片底色",text:"標題文字",muted:"說明文字",primary:"主按鈕",onPrimary:"按鈕文字",secondary:"主視覺底色",accent:"重點標記",border:"分隔線",success:"成功狀態",warning:"提醒狀態",error:"錯誤狀態",info:"資訊狀態"};
   const options={
     layout:{split:"文左圖右",reverse:"圖左文右",center:"置中"},
     font:Object.fromEntries(Object.entries(fonts).map(([k,v])=>[k,v[0]])),
@@ -1341,45 +1284,9 @@ ${transcript()}`;
     if(matchMedia("(max-width:580px)").matches)$("#briefPanel").scrollIntoView({block:"start"});
   });
 
-  // Shared by the live preview, static example and React package.
-  function Button({text,href}) {
-    return h("a",{className:"action","data-part":"primary",href},text+" ↗");
-  }
-  function Card({item,index,kind}) {
-    return h("article",{className:"tile","data-part":"surface"},kind==="print"?h("div",{className:"cover cover"+index},["◑","島","✳"][index]):null,
-      h("small",{"data-part":"accent"},kind==="hills"?["DAY 1 · 09:00","DAY 1 · 18:00","DAY 2 · 05:00"][index]:kind==="chart"?["▥　BOARD","◫　CALENDAR","↗　REPORT"][index]:"0"+(index+1)),
-      h("strong",{},item[0]),h("span",{"data-part":"muted"},item[1]));
-  }
-  function Artwork({art}) {
-    let visual;
-    if(art==="hills"){
-      visual=h("svg",{viewBox:"0 0 400 340",preserveAspectRatio:"xMidYMid slice","aria-hidden":true},
-        h("circle",{cx:236,cy:135,r:72,fill:"var(--accent)"}),
-        ...["M0 136 L42 110 120 170 176 155 275 220 400 120 V340 H0Z",
-           "M0 230 L125 174 198 201 305 133 339 135 400 74 V340 H0Z",
-           "M0 159 Q130 260 224 234 T400 191 V340 H0Z",
-           "M0 314 Q180 271 230 285 T400 224 V340 H0Z"].map((d,i)=>h("path",{key:i,d,fill:i===3?"var(--text)":"var(--primary)",opacity:[.35,.62,1,1][i]})));
-    }else if(art==="print"){
-      visual=[h("div",{key:1,className:"print"},"Form",h("br",{}),"N°8"),h("div",{key:2,className:"print"},"✺")];
-    }else{
-      visual=h("div",{className:"chart","data-part":"surface"},"本月完成進度",h("strong",{},"86%"),
-        h("div",{className:"bars"},...[28,45,33,64,55,74,86].map((v,i)=>h("i",{key:i,style:{height:v+"%"}}))));
-    }
-    return h("div",{className:"art "+art,"data-part":"secondary"},visual);
-  }
-  function Example({site,design,thumb=false}){
-    return h("div",{className:"demo",style:design.vars},
-      h("div",{className:"page "+(thumb?"thumb":"")+ " "+design.effects.join(" ")},
-        h("div",{className:"topline","data-part":"border"},h("b",{className:"brandname"},site.brand),site.nav),
-        h("div",{className:"lead","data-part":"bg"},
-          h("div",{},h("div",{className:"kicker","data-part":"accent"},site.tag),
-            h("h2",{className:"headline","data-part":"text"},site.title),
-            h("p",{className:"description","data-part":"muted"},site.desc),
-            h(Button,{text:site.cta,href:thumb?undefined:"#contact"})),
-          h(Artwork,{art:design.art})),
-        h("div",{className:"cards "+(site.art==="chart"?"product":site.art)},...site.items.map((item,index)=>h(Card,{item,index,key:index,kind:site.art}))),
-        h("div",{className:"footline",id:thumb?undefined:"contact"},site.end,h("b",{},site.brand))));
-  }
+  // Realistic demo pages live in demo/pages.js and render through h().
+  AtlasDemo.init(h);
+  const {Example}=AtlasDemo;
   // Use a painter's 12-step RYB circle for the lessons. Convert to OKLCH only for display.
   const wheel=$("#wheel"),wctx=wheel.getContext("2d");
   const pigment=[26,42,61,81,102,128,151,177,225,263,304,342,386];
@@ -2021,7 +1928,7 @@ ${briefText()}${designPreferences()}
     }
     renderDna();paintPreview();$("#dna button[data-"+(b.dataset.choice?"choice":"lesson")+'="'+(b.dataset.choice||lesson)+'"]').focus({preventScroll:true});
   });
-  const roleTips={bg:"整頁的底色，決定閱讀時的明暗。",text:"標題傳達最重要的訊息。",muted:"說明退一階，仍要清楚可讀。",surface:"卡片把相關資訊放在一起。",border:"用細線區分導覽和正文。",primary:"最希望訪客點擊的行動。",accent:"少量使用，讓標記容易被找到。",secondary:"襯托主視覺，避免蓋過主要行動。"};
+  const roleTips={bg:"整頁的底色，決定閱讀時的明暗。",text:"標題傳達最重要的訊息。",muted:"說明退一階，仍要清楚可讀。",surface:"卡片把相關資訊放在一起。",border:"用細線區分導覽和正文。",primary:"最希望訪客點擊的行動。",accent:"少量使用，讓標記容易被找到。",secondary:"襯托主視覺，避免蓋過主要行動。",onPrimary:"放在主色上的文字，對比要夠。",success:"名額充足、完成：語意色不跟品牌色走。",warning:"剩餘名額、即將到期：提醒但不驚慌。",error:"額滿、延誤：只在真的有問題時出現。",info:"新梯次、進行中：中性的提示。"};
   let inspectedElement;
   function inspect(scroll=false,selected=null){
     if(selected)inspectedElement=selected;
@@ -2073,7 +1980,7 @@ ${briefText()}${designPreferences()}
     e.preventDefault();
     const el=e.target.closest("[data-part]");if(!el)return;
     part=el.dataset.part;
-    if(route==="dna"&&!practicing()){lesson=({bg:0,text:1,muted:1,primary:7,surface:3,accent:2,secondary:5,border:3})[part];renderDna()}
+    if(route==="dna"&&!practicing()){lesson=({bg:0,text:1,muted:1,primary:7,surface:3,accent:2,secondary:5,border:3})[part]??lesson;renderDna()}
     inspect(false,el);
   });
   on("#mobile",()=>{mobile=!mobile;paintPreview()});
@@ -2538,7 +2445,7 @@ ${briefText()}${designPreferences()}
   };
   const studioPages={
     dna:["03 / 05　Design DNA","DNA 拆解臺","先點選一個設計細節，或直接點預覽裡的元件。每次只改一個地方，比較整頁感受。","research","參考研究","color","色彩實驗室"],
-    color:["04 / 05　Color in use","把顏色放回網站","點一下按鈕或文字，看主色和搭配色用在哪裡。試試深色模式，再檢查文字是否清楚。","dna","DNA 拆解臺","system","專案成果"]
+    color:["04 / 05　Color in use","把顏色放回網站","點一下梯次表的名額標籤、定價卡或底部色帶，看主色、搭配色與狀態色各用在哪裡。再切到深色模式，檢查文字是否清楚。","dna","DNA 拆解臺","system","專案成果"]
   };
   function renderStudio(){
     $("#studio").classList.toggle("isColor",route==="color");
