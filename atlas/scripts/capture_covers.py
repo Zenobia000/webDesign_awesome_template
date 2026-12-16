@@ -50,6 +50,7 @@ RESOURCES = {
     "21st": "https://21st.dev/",
     "aceternity": "https://ui.aceternity.com/",
     "magicui": "https://magicui.design/",
+    "feralui": "https://feralui.dev/",
     "motion": "https://motion.dev/",
     "gsap": "https://gsap.com/",
     "lottie": "https://lottiefiles.com/",
