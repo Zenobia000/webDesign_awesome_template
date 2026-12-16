@@ -99,7 +99,11 @@
 - **風格配方**：7 種風格各挑 3 張 `styles/` 範本截圖並排，標註每張該看什麼
 - **DNA 拆解台**：八個維度的標註由即時量測頁面元素產生，位置與數值都對得上
 - **色彩實驗室**：OKLCH 色相環、五種色彩和諧、角色分配、明度距離實驗、對比檢查
-- **Prompt 組裝器**：點選參考圖（可上傳）、版面、字體、記憶點，組出給 AI Agent 的 Prompt
+- **六步專案工作流**：內容和視覺分開處理
+  1. 說說你的想法 → 2. AI 訪談 → 3. 整理成 Brief：只談內容與行銷流程，不談 UI
+  4. 風格研究：每個參考網址或截圖各產一份「專家分析提示詞」，交給高階模型拆解後，寫出結合本案內容的設計提示詞
+  5. 把設計提示詞貼進 Claude Design 或 Google Stitch 產出參考圖，挑一個方向
+  6. 用 DESIGN.md 提示詞從選定畫面量出設計系統（依 [Stitch DESIGN.md 規格](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md)），匯出 ZIP 後回到「專案成果」預覽
 
 封面與截圖由 `python atlas/scripts/capture_covers.py` 產生（需要 Pillow 與 Chrome），加 `--force` 重抓。
 

@@ -8,7 +8,7 @@
     ["secondaryCta", "次要行動"],
     ["value", "產品價值與信任依據"],
     ["sections", "頁面結構與行動流程"],
-    ["visual", "視覺方向與設計意圖"],
+    ["visual", "品牌語氣與感受"],
     ["constraints", "限制與暫定決策"],
     ["materials", "已知素材"]
   ];

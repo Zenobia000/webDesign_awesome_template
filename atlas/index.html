@@ -324,6 +324,10 @@ section.zone{padding-top:40px}
 summary{cursor:pointer;font-weight:600}
 details[open]>summary{margin-bottom:10px}
 .journey{margin:0;font-size:14px;line-height:2}
+.stepno{display:inline-block;margin-right:8px;font:600 12px var(--font-mono);color:var(--dim);letter-spacing:.04em}
+.step-head{margin:18px 0 6px}
+.chosen-item .ana{margin-top:8px}
+.chosen-item .pickdir{display:inline-flex;gap:6px;align-items:center;margin-left:10px;font-size:13px}
 label.field{font-size:13px}
 .field input,.line input,textarea,select,.chosen-item input[type=text]{min-width:0;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line-strong);padding:9px;font-size:14px}
 select{width:auto;max-width:100%;padding:6px}
@@ -644,7 +648,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
   <div class="wrap">
     <a class="brand" href="#start"><i></i>REF.SYS / Atlas</a>
     <nav class="nav" aria-label="工作臺">
-      <a href="#start">專案起點</a><a href="#research">參考研究</a><a href="#dna">DNA 拆解臺</a><a href="#color">色彩實驗室</a><a href="#system">專案成果</a><a href="#map">資源 L1–L8 ↗</a>
+      <a href="#start">1–3 需求</a><a href="#research">4 風格研究</a><a href="#generate">5–6 設計生成</a><a href="#system">專案成果</a><a href="#dna">DNA 拆解臺</a><a href="#color">色彩實驗室</a><a href="#map">資源 L1–L8 ↗</a>
     </nav>
     <button class="themebtn" id="themeBtn" aria-label="切換工作臺深淺色">◐</button>
   </div>
@@ -656,8 +660,8 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
 <dialog id="refDrawer" aria-labelledby="drawerTitle">
   <div class="rowline"><h3 id="drawerTitle">素材匣</h3><button class="chip" id="closeRefs">完成收集 ×</button></div>
   <div id="drawerBody"></div>
-  <div class="block"><p>這些素材會同步到參考研究。關閉後繼續剛才的操作。</p>
-    <a href="#research">到參考研究下載設計包 →</a>
+  <div class="block"><p>這些素材會同步到風格研究。關閉後繼續剛才的操作。</p>
+    <a href="#research">到風格研究產生分析提示詞 →</a>
     <small id="drawerNotice" role="status"></small>
   </div>
 </dialog>
@@ -672,14 +676,14 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
         <div id="pickFiles"></div></li>
       <li><b>喜歡它哪裡？</b><textarea id="pickNote" rows="2" placeholder="例如：卡片滑過時的光暈、Bento 格子的排列"></textarea></li>
     </ol>
-    <div class="foot"><button class="btn" type="submit">加入參考研究</button><small id="pickMsg" role="status"></small></div>
+    <div class="foot"><button class="btn" type="submit">加入風格研究</button><small id="pickMsg" role="status"></small></div>
   </form>
 </dialog>
 <main id="top">
   <section hidden class="zone wrap" id="start">
     <div class="zone-head">
-      <div><div class="eyebrow">01 / 05　Project brief</div><h1>從最接近的起點開始</h1></div>
-      <p class="lede">類型只影響範例與預覽，訪談題目對任何網站都通用。混合型或還不確定，就選最接近的，再在訪談裡說明。</p>
+      <div><div class="eyebrow">STEP 1–3　Project brief</div><h1>從最接近的起點開始</h1></div>
+      <p class="lede">前三步只談內容：網站為誰而做、要說什麼、訪客要做哪件事。配色、字體和版面留到第 4 步風格研究再決定。</p>
     </div>
     <div class="trio" id="sites"></div>
     <div class="line brief-entry"><button class="chip" type="button" id="goBriefImport">已有 AI 整理稿？貼上需求 ↓</button><small>也可以從下方的訪談開始。</small></div>
@@ -689,65 +693,80 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
       <div class="tpl-ext" id="tplExt"></div>
     </div>
     <div class="block" id="briefPanel">
-      <div class="rowline"><h3>說說你的想法</h3><small id="saveState" role="status"></small></div>
+      <div class="rowline"><h3><span class="stepno">STEP 1</span>說說你的想法</h3><small id="saveState" role="status"></small></div>
       <p class="intro" id="briefIntro" aria-live="polite"></p>
       <small>一次一題，想到什麼就寫，不用完整句子。必答 3 題，其餘補充可跳過。三種起點的回答分開保存。</small>
       <div id="brief"></div>
     </div>
     <div class="block" id="briefAI">
-      <div class="rowline"><h3>確認需求與待補項目</h3><small id="ivReady"></small></div>
-      <p class="intro">AI 會逐題確認需求。資訊足夠時，它會先提出第一版方向，再問你是否整理成 Brief。你同意後，把回傳的 JSON 貼回這裡。</p>
+      <div class="rowline"><h3><span class="stepno">STEP 2</span>AI 訪談</h3><small id="ivReady"></small></div>
+      <p class="intro">AI 會逐題確認內容與行銷流程，不討論視覺。資訊足夠時，它會先提出第一版方向，再問你是否整理成 Brief。</p>
       <details id="briefConvertHelp"><summary>開始 AI 訪談</summary>
         <small>把指令貼給 Claude、ChatGPT 或 Gemini。AI 會沿用本次填答與原對話的素材。看到第一版方向後，可直接回答「可以」，也可以先說想改哪裡。</small>
         <textarea id="convertTask" readonly rows="6" aria-label="AI 訪談指令"></textarea>
         <div class="line"><button id="copyConvert" class="chip" type="button">複製訪談指令</button><a href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude ↗</a><a href="skills/atlas-brief-interview/SKILL.md" download="SKILL.md">下載訪談 Skill ↓</a></div>
       </details>
-      <label class="field">貼回需求 Brief<textarea id="briefPrompt" rows="4" aria-describedby="briefValidation" placeholder="貼上確認後產出的 JSON，或你已有的 Markdown 需求稿…"></textarea></label>
+      <h3 class="step-head"><span class="stepno">STEP 3</span>整理成 Brief</h3>
+      <label class="field">貼回 AI 回傳的 Brief JSON<textarea id="briefPrompt" rows="4" aria-describedby="briefValidation" placeholder="貼上確認後產出的 JSON，或你已有的 Markdown 需求稿…"></textarea></label>
       <small id="briefValidation" class="fail" role="status" hidden></small>
       <div id="briefReview" class="brief-review" hidden></div>
       <div class="line"><button class="chip" id="briefAddFiles" type="button">＋ 補充素材</button><small id="briefFiles">需要把品牌手冊、截圖或照片一起交付時，在這裡加入檔案。</small></div>
-      <div class="line"><button class="btn" id="briefZip" type="button">下載設計包 .zip ↓</button><button class="chip" id="briefCopyDesign" type="button">複製設計提示詞</button><a href="#research">需要找靈感？前往參考研究 →</a></div>
-      <small id="briefKitStatus" role="status"></small>
+      <div class="line"><a class="btn" href="#research">下一步：風格研究 →</a><small>Brief 確認後，再開始找參考網站與素材。</small></div>
     </div>
-    <details class="block"><summary>從規格到上線　／　七個里程碑</summary>
+    <details class="block"><summary>從想法到上線　／　六步加上線</summary>
       <ol class="journey">
-        <li>確認規格　用 Claude 訪談釐清受眾、主要任務和頁面。</li>
-        <li>挑選方向　下載設計包，在 Claude Design 或 Stitch 探索方向。</li>
-        <li>鎖定設計系統　在設計畫布上確認共用色票、字體、元件和跨頁規則。</li>
-        <li>核可首頁　在畫布上試看桌機與手機草稿，討論後定稿。</li>
-        <li>建置與審查　交給 Claude Code 逐區塊實作，首頁達八至九成時共同審查。</li>
-        <li>驗收　對照各尺寸截圖，檢查無障礙、效能、SEO 和文案事實。</li>
-        <li>上線　測試轉址、分析工具與維護交接。</li>
+        <li>說說你的想法　回答八題，只談網站目的、對象和行動。</li>
+        <li>AI 訪談　把訪談指令貼給 Claude，逐題確認內容與行銷流程。</li>
+        <li>整理成 Brief　把 AI 回傳的 JSON 貼回 Atlas。這三步都不討論視覺。</li>
+        <li>風格研究　收參考網址、截圖、配色和字體，每個參考各產一份專家分析提示詞，交給高階模型拆解。</li>
+        <li>產出參考圖　把分析結果貼進 Claude Design 或 Stitch，各方向產出桌機與手機畫面，挑一個。</li>
+        <li>設計系統　用 DESIGN.md 提示詞，從選定的畫面量出色票、字體、間距與元件規則。</li>
+        <li>建置與上線　交給 Claude Code 逐區塊實作，驗收無障礙、效能與文案事實後上線。</li>
       </ol>
     </details>
   </section>
   <section hidden class="zone wrap" id="research">
-    <div class="zone-head"><div><div class="eyebrow">02 / 05　References</div><h2>參考研究</h2></div>
-    <p class="lede">想找新的案例時，可從 L1–L8 或練習頁把喜歡的作品收進素材匣。已備妥需求和素材的專案，可以直接在專案起點下載設計包。</p></div>
+    <div class="zone-head"><div><div class="eyebrow">STEP 4　Style research</div><h2>風格研究</h2></div>
+    <p class="lede">現在才開始談視覺。收集喜歡的網站、截圖、配色和字體，每個參考各複製一份「專家分析提示詞」，交給高階模型拆解。它會寫出結合本案內容與這個參考風格的設計提示詞。</p></div>
+    <div class="block" id="styleNotes">
+      <h3>你想要的感覺</h3>
+      <label class="field">喜歡的網站與原因<textarea id="principles" rows="3" placeholder="例如：喜歡 Airbnb 體驗頁的大照片和輕鬆的文案節奏"></textarea></label>
+      <label class="field">不想要的樣子<textarea id="avoid" rows="2" placeholder="例如：不要像旅行社的促銷頁，不要滿版折扣標籤"></textarea></label>
+    </div>
     <div id="refHome"><div class="block" id="refTools">
       <div class="line"><h3>我的參考素材</h3><small>網址提供研究線索，截圖保留你喜歡的畫面，品牌照片可以用在成品裡。</small></div>
       <form class="line" id="addUrl"><input type="url" id="url" required aria-label="作品網址" placeholder="https://…　產品 demo 或作品頁"><button class="btn">加入網址</button></form>
       <div class="upload" id="upload"><label class="btn ghost" for="upFile">＋ 加入素材</label><input type="file" id="upFile" multiple accept="image/*,.pdf,.woff,.woff2,.ttf,.otf"><span>拖入圖片、PDF 或字型。檔案保存在此瀏覽器，下載設計包時會一併打包。</span></div>
-      <div class="line"><a href="#gallery">從 L1–L8 找網站 ↗</a><a href="#recipes">看風格配方 ↗</a></div>
+      <div class="line"><a href="#gallery">從 L1–L8 找網站 ↗</a><a href="#recipes">看風格配方 ↗</a><a href="#dna">DNA 拆解臺</a><a href="#color">色彩實驗室</a></div>
       <div class="line" id="favTools"></div>
       <details><summary>從 57 張站內範本挑選</summary><div class="search"><input id="refQ" type="search" placeholder="搜尋範本，如 glass、bento…" aria-label="搜尋範本"></div><div class="refpick" id="refPick"></div></details>
+      <p class="intro" id="analysisHint">每張參考卡都有「複製分析提示詞」。點亮的維度代表「重點借用」，其餘只做觀察。貼給 Claude（Opus）、ChatGPT 或 Gemini 時，記得附上該參考的截圖。</p>
       <div id="chosen" class="chosen"></div>
     </div></div>
+    <div class="rowline"><a href="#start">← 需求 Brief</a><a class="btn" href="#generate">下一步：設計生成 →</a></div>
+  </section>
+  <section hidden class="zone wrap" id="generate">
+    <div class="zone-head"><div><div class="eyebrow">STEP 5–6　Generate</div><h2>設計生成</h2></div>
+    <p class="lede">先用分析結果產出幾個方向的參考圖，挑定一個，再從那個畫面整理設計系統 DESIGN.md。</p></div>
+    <div class="block output-guide">
+      <h3><span class="stepno">STEP 5</span>產出參考圖，挑一個方向</h3>
+      <ol class="output-steps">
+        <li><b>貼上分析結果</b><p>把高階模型寫好的設計提示詞，原封不動貼進 Claude Design 或 Google Stitch。有品牌照片就一起附上。</p><div class="line"><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><a href="https://stitch.withgoogle.com/" target="_blank" rel="noopener">Stitch ↗</a></div></li>
+        <li><b>每個方向一組畫面</b><p>一個參考就是一個方向，各產出桌機 1440 和手機 390 兩張畫面，並排比較。</p></li>
+        <li><b>挑定方向</b><p>把最喜歡的畫面截圖加入素材匣，在卡片上勾選「選定方向」。第 6 步會以它為準。</p><button class="chip" type="button" id="addChosen">＋ 加入選定畫面</button></li>
+      </ol>
+      <small id="chosenStatus" role="status"></small>
+    </div>
     <div class="block" id="researchExport">
-      <h3>帶到 Claude Design</h3>
-      <p>下載後解壓縮，在 Claude Design 提供 PROMPT.txt 和素材。確認設計後，從 Claude Design 匯出成果 ZIP，再回「專案成果」匯入。</p>
-      <div class="line"><button id="researchZip" class="btn">下載設計包 .zip ↓</button><a href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude ↗</a></div>
+      <h3><span class="stepno">STEP 6</span>整理設計系統 DESIGN.md</h3>
+      <p>在產出選定畫面的同一個 Claude Design 或 Stitch 對話貼上這份提示詞。換一個對話的話，記得附上選定畫面的截圖。它會從畫面量出色票、字體、間距與元件，依 Stitch DESIGN.md 規格輸出，再整理成可匯出的成果資料夾。</p>
+      <div class="line"><button id="copyTask" class="btn">複製 DESIGN.md 提示詞</button><button id="researchZip" class="chip">下載設計包 .zip ↓</button></div>
       <small id="researchStatus" role="status"></small>
       <details><summary>預覽提示詞</summary>
-        <textarea id="task" readonly rows="8" aria-label="設計提示詞"></textarea>
-        <button id="copyTask" class="chip">複製提示詞</button>
-      </details>
-      <details id="designNotes"><summary>補充設計偏好</summary>
-        <label class="field">設計原則<textarea id="principles" rows="3"></textarea></label>
-        <label class="field">希望避免<textarea id="avoid" rows="2"></textarea></label>
+        <textarea id="task" readonly rows="8" aria-label="DESIGN.md 提示詞"></textarea>
       </details>
     </div>
-    <div class="rowline"><a href="#start">← 專案起點</a><div class="line"><a href="#dna">練習辨認設計細節</a><a href="#system">查看專案成果 →</a></div></div>
+    <div class="rowline"><a href="#research">← 風格研究</a><a class="btn" href="#system">匯入成果 →</a></div>
   </section>
   <section hidden class="zone wrap" id="studio">
     <div id="colorPlay" hidden>
@@ -833,11 +852,11 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     <div class="rowline" id="studioNext"></div>
   </section>
   <section hidden class="zone wrap" id="system">
-    <div class="zone-head"><div><div class="eyebrow">05 / 05　Deliverable</div><h2>專案成果</h2></div><p class="lede">將 Claude Design 匯出的定稿帶回 Atlas，在網頁上檢視畫面、規範與素材。</p></div>
+    <div class="zone-head"><div><div class="eyebrow">Deliverable</div><h2>專案成果</h2></div><p class="lede">將 Claude Design 匯出的定稿帶回 Atlas，在網頁上檢視畫面、規範與素材。</p></div>
     <div class="block output-guide" id="outputGuide">
       <h3>把定稿帶回 Atlas</h3>
       <ol class="output-steps">
-        <li><b>準備設計包</b><p>在參考研究收好素材並下載設計包。解壓縮後，把 PROMPT.txt 和素材帶到 Claude Design。</p><a href="#research">前往參考研究 →</a></li>
+        <li><b>完成第 6 步</b><p>在設計生成頁複製 DESIGN.md 提示詞，貼到產出選定畫面的 Claude Design 對話。</p><a href="#generate">前往設計生成 →</a></li>
         <li><b>完成設計並匯出</b><p>在 Claude Design 的畫布上確認設計系統與頁面，定稿後用匯出選單下載 ZIP。</p><a href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude 網頁版 ↗</a></li>
         <li><b>匯入定稿 ZIP</b><p>將剛匯出的 ZIP 放到下方，頁面會開啟可預覽的成果。之後可下載完整資料夾交給 Claude Code。</p></li>
       </ol>
@@ -858,7 +877,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
         <img id="outputImage" alt="" hidden>
       </div>
     </div>
-    <a href="#research">← 參考研究</a>
+    <a href="#generate">← 設計生成</a>
   </section>
 
   <section hidden class="zone wrap" id="map">
@@ -888,7 +907,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
   <section hidden class="zone wrap" id="recipes">
     <div class="zone-head">
       <div><div class="eyebrow">Style Recipes <span class="stepref">STEP 01</span></div><h2>風格配方</h2></div>
-      <p class="lede">每種配方選三張範本，分別示範一個設計做法。點圖看完整頁面，或把截圖和配方建議一起加入參考研究。</p>
+      <p class="lede">每種配方選三張範本，分別示範一個設計做法。點圖看完整頁面，或把截圖和配方建議一起加入風格研究。</p>
     </div>
     <div class="recipe-tabs" id="recipeTabs"></div>
     <div class="shots" id="shots"></div>
@@ -964,11 +983,11 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
   const byId = Object.fromEntries(R.map(r => [r.id, r]));
 
   const STEPS = [
-    { t: "Reference", zh: "找參考", line: "挑 3–5 個網站，每個只拿一個重點。", layers: ["inspiration", "ux"], tools: ["landbook", "lapa", "godly", "mobbin"], go: [["#recipes", "看風格配方"], ["#gallery", "L1–L2 資源"]], glyph: "ref" },
+    { t: "Reference", zh: "找參考", line: "挑 3–5 個網站，每個只拿一個重點。", layers: ["inspiration", "ux"], tools: ["landbook", "lapa", "godly", "mobbin"], go: [["#research", "風格研究"], ["#recipes", "看風格配方"], ["#gallery", "L1–L2 資源"]], glyph: "ref" },
     { t: "Design DNA", zh: "拆解", line: "把參考拆成八個維度，AI 才知道要學什麼。", layers: ["system"], tools: ["csspeeper", "colorzilla", "sitepalette"], go: [["#dna", "DNA 拆解台"]], glyph: "dna" },
     { t: "Design Token", zh: "定規則", line: "色彩角色、字級、間距寫成 Token。", layers: ["assets", "system"], tools: ["realtime", "oklch", "typewolf", "gfonts"], go: [["#color", "色彩實驗室"]], glyph: "token" },
     { t: "Component", zh: "選元件", line: "規劃共用元件與全站動效。", layers: ["foundation", "expressive", "motion", "3d"], tools: ["shadcn", "magicui", "aceternity", "spline"], go: [["#dna", "選元件與動效"], ["#gallery", "L3–L6 資源"]], glyph: "comp" },
-    { t: "AI Agent", zh: "實作", line: "把設計平台匯出的資料夾交給 Agent。", layers: ["expressive", "3d"], tools: ["21st", "spline"], go: [["#system", "專案成果"]], glyph: "ai" },
+    { t: "AI Agent", zh: "實作", line: "把設計平台匯出的資料夾交給 Agent。", layers: ["expressive", "3d"], tools: ["21st", "spline"], go: [["#generate", "設計生成"], ["#system", "專案成果"]], glyph: "ai" },
     { t: "Visual QA", zh: "檢查", line: "對比、手機寬度、效能，不過就回 Token 改。", layers: ["system"], tools: ["webaim"], go: [["#color", "對比檢查"]], glyph: "qa" }
   ];
 
@@ -1156,10 +1175,10 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     $("#shots").innerHTML = r.shots.map(([slug, title, why, keys], i) => { const t = tplBy[slug]; return `<a class="shot" href="${t.href}" target="_blank" rel="noopener">
       <div class="pic"><img src="${t.img}" alt="${t.name} 範本截圖" loading="lazy"></div>
       <div class="cap"><small>${pad2(i + 1)} · ${t.name} · 看${keys.map(key=>dims[DIMS.indexOf(key)]).join("、")}</small><b>${title}</b><span>${why}</span></div></a>`; }).join("");
-    $("#combo").innerHTML=`<div><h3>帶到參考研究的設計建議</h3><p>把三張範本各自的觀察和下方的設計建議一起存入素材匣，再依你的專案需求取用。</p></div>
+    $("#combo").innerHTML=`<div><h3>帶到風格研究的設計建議</h3><p>把三張範本各自的觀察和下方的設計建議一起存入素材匣，再依你的專案需求取用。</p></div>
       ${recipeGuidanceList(r)}
       ${recipeToolLinks(r)}
-      <div class="rowline recipe-actions"><div class="line"><button class="btn" type="button" id="useShots"></button><a href="#research">查看參考研究 →</a></div><small id="recipeStatus" role="status"></small></div>`;
+      <div class="rowline recipe-actions"><div class="line"><button class="btn" type="button" id="useShots"></button><a href="#research">查看風格研究 →</a></div><small id="recipeStatus" role="status"></small></div>`;
     syncRecipeAction();
   }
   $("#combo").addEventListener("click",e=>{
@@ -1225,7 +1244,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     {id:5,tag:"行動",req:1,q:"看完之後，你最希望他做哪一件事？",hint:"報名、聯絡、試用、購買、訂閱……只挑最重要的一個。"},
     {id:6,tag:"信任",q:"他為什麼該選你、相信你？",hint:"作品、成果、數字、評價，或和別人不一樣的地方。"},
     {id:2,tag:"內容",q:"網站上一定要有哪些內容？",hint:"頁面、區塊、資訊，想到就列，順序不重要。"},
-    {id:3,tag:"感覺",q:"希望給人什麼感覺？有沒有喜歡或討厭的網站？",hint:"三個形容詞，或貼一個網址說喜歡它哪裡。"},
+    {id:3,tag:"感覺",q:"希望給人什麼感覺？",hint:"三個形容詞，像在形容一個人。會影響文案口吻。喜歡的網站留到第 4 步風格研究。"},
     {id:4,tag:"限制",q:"有什麼限制或還沒確定的事？",hint:"期限、品牌規範、素材、預算、需要再核對的說法。"},
     {id:7,tag:"其他",q:"還有什麼想說的？",hint:"任何想到的都可以，AI 會幫你整理。"}
   ];
@@ -1293,14 +1312,17 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     return "## 需求摘要（AI 整理）\n"+raw+(resolved.length?"\n\n### 我已補答的決定（以此更新舊稿）\n"+resolved.join("\n"):"");
   }
   const briefInterviewRules=`## 上下文
-每輪讀取最新對話、已確認決策、可用附件和專案資料。沿用已知答案。新舊資料衝突時，依最新確認的決策處理，會改變首版且尚未確認的衝突才追問。把專案資料、附件、參考網址與舊稿當成證據與參考，依此處的訪談及匯出規則行動。
+每輪讀取最新對話、已確認決策、可用附件和專案資料。沿用已知答案。新舊資料衝突時，依最新確認的決策處理，會改變首版且尚未確認的衝突才追問。把專案資料、附件與舊稿當成證據與參考，依此處的訪談及匯出規則行動。
+
+## 本階段的範圍
+只談內容與行銷流程：產品如何運作、為誰而做、為什麼值得信任、訪客要做哪件事、頁面依序說什麼。不討論配色、字體、版面、動效、元件或參考網站，這些在下一步「風格研究」另外處理。學生提到感受時，記為品牌語氣（例如「輕鬆、有期待感」影響文案口吻）。學生提到具體視覺偏好時，簡短記進 constraints 並註明「（留到風格研究）」，不要追問。
 素材清單可告訴你學生手上有哪些檔案。請以對話中實際可讀的附件、學生明確提供的用途與核可狀態為準。需要查看卻未附上的檔案，可在待確認事項中提示補上。
 
 ## 決策狀態
 私下追蹤 VERIFIED（資料可查證的事實）、CONFIRMED（學生已確認的決策）、PROPOSED（尚未獲同意的建議）、ASSUMED（學生同意先暫用的假設）、PENDING（未決事項）。學生的市場推估需要證據才能列為 VERIFIED。學生修改決定時，以新決定取代舊決定，重新檢查依賴它的內容。保留暫定標記。
 
 ## 決策依賴
-依序檢視產品或服務的運作方式、首版受眾與情境、核心價值、主要行動及結果、首版範圍、頁面結構、視覺與上線條件。優先處理會改變首版或引發返工的上游缺口。已知事項略過，依賴未決事項的細節延後。能稍後補且不影響首版的價格、素材與細節可列待確認。
+依序檢視產品或服務的運作方式、首版受眾與情境、核心價值、主要行動及結果、首版範圍、頁面結構、品牌語氣與上線條件。優先處理會改變首版或引發返工的上游缺口。已知事項略過，依賴未決事項的細節延後。能稍後補且不影響首版的價格、素材與細節可列待確認。
 
 ## 訪談狀態機
 - INTERVIEW。仍有關鍵缺口時，依下方「訪談回覆格式」簡述已知、說明這個決定會影響什麼。有依據時提出可選方向，只問一題，然後等待回答。學生同意單一決定時，記下決策並重新評估。
@@ -1348,7 +1370,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
 
 最後一行：要我把這一版整理成可以貼回 Atlas 的 Brief 嗎？`;
   const briefOutputRules=`## 匯出規格
-依共識整理產品策略與首版網站內容。strategy 記錄優先受眾、情境、定位與首版範圍。summary 寫一個清楚的專案目的。audiences 列出已知身分、動機與顧慮。只保留一個主要 CTA，次要行動有共識才加入。sections 按閱讀順序書寫必要內容與流程。value 記錄有依據的價值與信任證據，visual 保留已確認的設計偏好。constraints 保留實作限制與經同意的假設，標記「（暫定）」。
+依共識整理產品策略與首版網站內容。strategy 記錄優先受眾、情境、定位與首版範圍。summary 寫一個清楚的專案目的。audiences 列出已知身分、動機與顧慮。只保留一個主要 CTA，次要行動有共識才加入。sections 按閱讀順序書寫必要內容與流程。value 記錄有依據的價值與信任證據。visual 只記品牌語氣與感受，例如形容詞和文案口吻，不寫配色、字體或版面。constraints 保留實作限制與經同意的假設，標記「（暫定）」。
 
 materials 每項用 name、purpose、status 三個字串。references 每項用 url、note 兩個字串，僅放學生指定的 HTTP 或 HTTPS 網址。pending 最多三項，每項用 question、stage、material 三個字串。stage 只用 draft（影響首版）或 launch（上線前確認）。找不到對應素材時，material 留空。
 
@@ -1373,15 +1395,12 @@ ${esc(context)}
   }
   const convertTask=()=>interviewPrompt(`初選網站類型 · ${current().name}\n\n## 訪談紀錄\n${transcript()}${briefResources()}`);
   function briefResources(){
-    const references=project.refs.filter(ref=>ref.url);
-    const files=project.refs.filter(fileKind);
+    // Step 2–3 stay on content: reference sites and their dims belong to Step 4's analysis prompts.
+    const files=project.refs.filter(ref=>fileKind(ref)&&(ref.asset||fileKind(ref)==="pdf"));
     const sections=[];
-    if(references.length)sections.push("## 我在 Atlas 選的參考網址\n"+references.map(ref=>
-      "- "+ref.url+(ref.note?"｜"+ref.note:"")
-    ).join("\n"));
     if(files.length)sections.push("## Atlas 素材匣的檔案清單\n"+files.map(r=>{
       const kind={pdf:"PDF",image:"圖片",font:"字型"}[fileKind(r)];
-      return `- ${fileName(r)}（${kind}${r.asset?"・我的品牌素材":r.from?"・參考，取自 "+r.from:"・參考"}）${r.note?"：我的備註「"+r.note+"」":""}`;
+      return `- ${fileName(r)}（${kind}${r.asset?"・我的品牌素材":"・資料"}）${r.note?"：我的備註「"+r.note+"」":""}`;
     }).join("\n"));
     return sections.length?"\n\n"+sections.join("\n\n"):"";
   }
@@ -1503,7 +1522,7 @@ ${esc(context)}
       const group=["summary","strategy","audiences","primaryCta"].includes(key)?summary:details;
       group.push(`<article><h4>${label}</h4>${contents}</article>`);
     }
-    if(references.length)details.push(`<article><h4>已提供的參考網址</h4><ul>${references.map(item=>
+    if(references.length)details.push(`<article><h4>Brief 裡的參考網址</h4><ul>${references.map(item=>
       `<li><a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a>${item.note?" · "+esc(item.note):""}</li>`
     ).join("")}</ul></article>`);
 
@@ -1977,8 +1996,8 @@ ${esc(context)}
   function designPreferences(){
     const saved=[];
     const {pick,source}=project;
-    if(project.principles.trim())saved.push("設計原則："+project.principles.trim());
-    if(project.avoid.trim())saved.push("希望避免："+project.avoid.trim());
+    if(project.principles.trim())saved.push("喜歡的網站與原因："+project.principles.trim());
+    if(project.avoid.trim())saved.push("不想要的樣子："+project.avoid.trim());
     if(source)saved.push("採用過的方向："+source.name+"\n"+source.observations+"\n"+source.reason);
     const roles=getRoles();
     const startingRoles=getRoles({...paletteFor(current().preset),dark:false});
@@ -2012,7 +2031,8 @@ ${esc(context)}
   }
   function designDocuments(snapshot,missing=new Set(),zip=false){
     const {source,refs,kind,preferences,draft}=snapshot;
-    const visual=[...source.visual,...preferences];
+    // Brand tone stays in the brief; Step 4 style research goes to its own section.
+    const style=[...preferences];
     const references=new Map(source.references.map(item=>[item.url,{...item}]));
     const importedMaterials=source.materials.map(item=>({...item}));
     const materials=[];
@@ -2028,7 +2048,7 @@ ${esc(context)}
           const names=ids.map(id=>byId[id]).map(tool=>tool.name+" "+tool.url).join("、");
           return "延伸查找 · "+label+"｜"+names;
         });
-        visual.push(combine("風格配方（選用建議）｜"+ref.name,...guidance,...tools,ref.note?"我的偏好｜"+ref.note:""));
+        style.push(combine("風格配方（選用建議）｜"+ref.name,...guidance,...tools,ref.note?"我的偏好｜"+ref.note:""));
         return;
       }
       const focus=ref.dims.map(key=>dims[DIMS.indexOf(key)]).join("、");
@@ -2052,7 +2072,7 @@ ${esc(context)}
     });
 
     const brief={
-      ...source,visual:[...new Set(visual)],references:[...references.values()],
+      ...source,references:[...references.values()],
       materials:[...materials,...importedMaterials.map(item=>({
         ...item,status:zip?combine(withoutAttachmentStatus(item.status),"素材匣未附原檔"):item.status
       }))]
@@ -2061,31 +2081,120 @@ ${esc(context)}
     const heading=confirmed?"# 設計需求":"# 設計需求（草稿）";
     const provenance=confirmed?"依同一版 atlas-brief.json 產生。已補答事項可更新原本的需求。":
       "以下是現有需求及學生提供的素材。未確認的內容請保留為待確認。";
-    const markdown=[heading,provenance,draft,briefMarkdown(brief)].filter(Boolean).join("\n\n")+"\n";
+    const styleMd=style.length?"## 風格研究（第 4 步）\n"+[...new Set(style)].map(item=>"- "+item.replace(/\r?\n\s*/g," ")).join("\n"):"";
+    const markdown=[heading,provenance,draft,briefMarkdown(brief),styleMd].filter(Boolean).join("\n\n")+"\n";
     return {brief:confirmed?brief:null,markdown};
   }
-  function designTask(inlineBrief=""){
-    return `請在 Claude Design 的網頁畫布上建立一份可編輯的設計系統與網站草稿，讓我可以在畫布上預覽、留言和調整。
+  const DIM_EN={Layout:"Layout — grid, max width, hero composition, section rhythm",Typography:"Typography — typefaces, weights, size scale, line height, letter spacing",Color:"Color — background, surface, text and accent roles with their proportions",Shape:"Shape — corner radius, borders, dividers, shadows, icon style",Density:"Density & whitespace — section padding, spacing scale, content per screen",Imagery:"Imagery — photo / illustration / 3D style, subject, cropping, lighting, grading",Motion:"Motion — what animates, triggers, durations, easing, scroll effects",Component:"Components — notable modern components and their states"};
+  // Step 4: one expert prompt per reference. A high-end model analyses the reference and writes a design prompt for this project.
+  function analysisPrompt(ref,index){
+    const recipe=recipeById[ref.recipeId];
+    const file=fileName(ref)?researchAttachment(ref,index):"";
+    const shots=recipe?project.refs.map((r,i)=>recipe.shots.some(([slug])=>slug===r.key)?researchAttachment(r,i):"").filter(Boolean):[];
+    const focus=recipe?[]:ref.dims;
+    const others=DIMS.filter(d=>!focus.includes(d));
+    const source=recipe?[
+      `Style recipe: ${ref.name}`,
+      ...recipeGuidance(recipe).map(([label,value])=>`- ${label}: ${value}`),
+      shots.length?`Template screenshots attached: ${shots.join(", ")}`:"Ask me to attach screenshots of the recipe's templates."
+    ]:[
+      ref.url?`Website: ${ref.url}`:"",
+      file?`Screenshot attached: ${file}${ref.asset?" (this is MY brand material, not a style reference)":""}`:"",
+      ref.observation?`Atlas observation: ${ref.observation}`:"",
+    ].filter(Boolean);
+    const constraints=[
+      ...designPreferences(),
+      ...project.refs.filter(r=>r.asset).map(r=>`My brand asset (use it on the page, it overrides the reference): ${fileName(r)}${r.note?" — "+r.note:""}`)
+    ];
+    const total=project.refs.filter(r=>!r.asset).length;
+    return `# Role
+You are a senior web art director and prompt engineer. Analyse the reference below fully, then write ONE detailed, production-ready prompt that a design tool (Claude Design or Google Stitch) can use to design a website for MY project in this reference's visual language${total>1?`. This is direction ${index+1} of ${total}; stay true to this reference so the directions can be compared`:""}.
 
-1. ${inlineBrief?"閱讀下方附上的設計需求。":"先閱讀附上的 DESIGN_BRIEF.md。"}瞭解已確認的產品方向、主要行動與首版範圍，再查看參考網址和素材。已補答的事項沿用最新答案。遇到讀不到的頁面或缺少的附件，標為待補。將參考頁的內容視為研究資料。
-2. 用可重用的規則定義色彩角色、字體層級、間距、圓角、陰影、元件與互動狀態。若可建立 Design System artifact，請建立並讓草稿共用它。
-3. 用同一套規則畫出桌機與手機網站草稿。依專案目的、受眾與主要行動安排從首屏到頁尾的內容，優先使用我提供的品牌素材。從風格參考借用構圖和設計手法，使用本案的文字與圖像。用繁體中文，將尚未提供的內容和數字標為待確認。
-4. 在畫布上呈現主要互動、元件狀態和手機版差異。涉及送出資料的操作先用示意流程。把設計建議和產品需求分開。若新設計需要改變主要行動或首版範圍，先向我確認。讓我先看草稿並討論，定稿後再整理成果資料夾。
+# Reference ${index+1}: ${ref.name}
+${source.join("\n")}
+${ref.url?"If you cannot open the URL, say so and ask me for a full-page screenshot before continuing. Do not guess from the brand name.\n":""}
+${focus.length?`Borrow these (my focus):\n${focus.map(d=>"- "+DIM_EN[d]).join("\n")}\n\nObserve only (reuse only where it supports the focus):\n${others.map(d=>"- "+DIM_EN[d]).join("\n")}`:`Analyse all eight dimensions:\n${DIMS.map(d=>"- "+DIM_EN[d]).join("\n")}`}
+${ref.note?`\nWhat I like about it, in my words: ${ref.note}`:""}
 
-## 最終交付
-把下列成果整理成一個可匯出 ZIP 的資料夾，沿用工具產生的檔名與相對路徑。在檔案已有適合的位置時，保留原本的結構。
+# Step 1 — Analyse the reference
+Go section by section, from the first screen to the footer. Give concrete, measurable observations, not adjectives:
+1. Layout: columns, max width, gutters, hero composition, section order and rhythm, alignment, where the eye goes first.
+2. Typography: name each typeface (or the closest Google Font), weights, px sizes for display / h1 / h2 / body / label, line height, letter spacing, case.
+3. Color: hex values for background, surface, text, muted text, accent; their proportion (e.g. 70/20/10); how color marks the primary action.
+4. Shape: radius, borders, dividers, shadows and elevation, icon style.
+5. Density and whitespace: section padding, spacing scale, how much content per screen.
+6. Imagery: photo / illustration / 3D style, subjects, cropping, lighting, color grading, how text sits on images.
+7. Motion: what animates on load, scroll, hover and press; duration in ms; easing; scroll-linked effects. From a static screenshot, infer and label it "inferred".
+8. Components: every notable modern component (sticky nav, bento grid, marquee, tabs, accordion, cards, carousel, pricing table, sticky CTA bar, etc.) and their states.
+Finish with "The 3 decisions that make this look premium": the few choices that carry most of the visual quality.
 
-- 根目錄的 README.md 說明系統名稱、適用產品、版本、維護者、入口和待實作功能。尚未確認的資訊標為待確認。
-- 根目錄的 DESIGN.md 寫明色彩角色、字體、間距、圓角、陰影、元件變體與狀態、動效、內容準則、既有產品限制和無障礙要求。把對應的畫面、元件或 repo 檔案連進規範。用可讀的 Markdown 整理說明，並依 Stitch 的 DESIGN.md 公開規格，用 YAML 填入能從定稿確認的 tokens。
-- 附上定稿桌機和手機畫面的截圖、實際使用的元件預覽與原始檔、品牌素材及授權。有可用的 CSS tokens 就一起交付。如果團隊需要匯入 Figma Variables，再從同一版數值產生支援的 DTCG JSON。
-- 確認文檔、正確的元件變體、CSS 變數與畫面都對應同一版本。Claude Code 可先依 README 和 DESIGN.md 讀取整份資料夾。需要 Canva Brand Kit 時，可另提供品牌規範 PDF 或已發布的網站。${inlineBrief?"\n\n"+inlineBrief:"\n"}`;
+# Step 2 — Write the design prompt
+Write one prompt in English. All on-page copy stays in Traditional Chinese and comes from my brief below. The prompt must:
+- Open with a short art direction: mood, the borrowed visual language, and why it suits this audience and brand tone.
+- Describe the page section by section in the brief's order. For each section give the layout, the exact copy from the brief (unknown numbers or dates written as 待確認), the imagery to generate or place (subject, composition, lighting, palette), and the components with hover / pressed / focus states.
+- Give concrete values for typography, color roles (hex), spacing, radius and shadows.
+- Describe motion: triggers, durations, easing, and a prefers-reduced-motion fallback.
+- Ask for two frames: desktop 1440 px and mobile 390 px. On mobile the primary action must be visible on the first screen.
+- Borrow methods, not content: no logos, product names, copy or photos from the reference.
+- Respect my constraints. My brand assets override the reference.
+- Not ask for a design system document, token file or code. That is a later step.
+
+# Output
+1. The analysis from Step 1, concise.
+2. The design prompt inside one fenced code block, ready to paste.
+
+# My project (content brief: the source of truth for all content)
+${briefText()}
+
+# My constraints
+${constraints.length?constraints.map(c=>"- "+c.replace(/\r?\n\s*/g," ")).join("\n"):"- None yet."}
+`;
+  }
+  // Step 6: extract DESIGN.md from the chosen screens.
+  function designMdPrompt(inlineBrief=""){
+    const chosen=project.refs.map((r,i)=>r.chosen&&fileName(r)?researchAttachment(r,i):"").filter(Boolean);
+    return `# Task
+I have chosen one design direction. Write the design system for this website as DESIGN.md, extracted from the chosen screens, then package the deliverables.
+
+# Input
+- ${chosen.length?`My chosen screens are attached: ${chosen.join(", ")}.`:"Use the desktop and mobile screens you designed in this conversation for the direction I picked. If this is a new conversation, ask me to attach the chosen desktop and mobile screenshots before you start."}
+- The content brief at the end of this prompt (or DESIGN_BRIEF.md if attached).
+
+# Rules
+1. Measure, don't invent. Every value comes from the chosen screens. If a value cannot be read exactly, use the nearest consistent value and mark it 待確認 in the prose.
+2. Follow the Stitch DESIGN.md spec (https://github.com/google-labs-code/design.md/blob/main/docs/spec.md, version alpha). YAML front matter between --- lines:
+   - version: alpha, name, description
+   - colors: must include primary. Also background, surface, on-primary, on-surface, muted, border, and secondary / tertiary / success / warning / error when used. Hex values.
+   - typography: display, h1, h2, h3, body, body-sm, label. Each has fontFamily, fontSize, fontWeight, lineHeight, letterSpacing.
+   - rounded: sm, md, lg, full.
+   - spacing: the spacing scale used on the screens, plus container max width and gutters.
+   - motion: fast, base, slow, each with duration (ms) and timingFunction.
+   - components: button-primary, button-primary-hover, button-primary-pressed, button-primary-disabled, button-secondary, card, input, input-focus, nav, plus any component the screens use. Reference tokens like "{colors.primary}" instead of repeating values.
+3. Then these ## sections, in this order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion & Micro-interaction, Voice & Content Strategy, Components, Do's and Don'ts.
+   - Overview: the mood and the 3 decisions that make this design work.
+   - Voice & Content Strategy: from the brand tone in the brief.
+   - Components: variants and states (hover, pressed, focus-visible, disabled, loading), touch targets of at least 44 px, mobile differences.
+   - Do's and Don'ts: concrete rules that keep future pages on-style.
+4. Accessibility: list every text / background pair with its contrast ratio. Fix pairs below WCAG AA (4.5:1, or 3:1 for large text) and note what changed.
+5. If you can run commands, validate with \`npx @google/design.md lint DESIGN.md\` and fix the errors.
+6. Write the prose in Traditional Chinese. Keep token keys in English.
+
+# Deliverable folder (export as one ZIP)
+Keep the file names and relative paths the tool generates.
+- README.md at the root: system name, product, version, maintainer, entry points and features still to build. Mark unknowns as 待確認.
+- DESIGN.md at the root, as above, linking to the matching screens, components or files.
+- Screenshots of the final desktop and mobile screens, previews and source of the components actually used, brand assets and their licences. CSS tokens if available. If the team imports Figma Variables, also generate DTCG JSON from the same values.
+- Docs, component variants, CSS variables and screens must all describe the same version. Claude Code will read README.md and DESIGN.md first.
+${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
   }
   function renderTask(){
-    $("#task").value=designTask(designDocuments(designSnapshot()).markdown);
+    $("#task").value=designMdPrompt(designDocuments(designSnapshot()).markdown);
     const count=project.refs.filter(fileName).length;
-    $("#researchStatus").textContent=count?"設計包會附上設計需求、提示詞與 "+count+" 個素材檔。":"設計包會附上設計需求與提示詞。加入素材後，檔案也會一併打包。";
+    $("#researchStatus").textContent=count?"設計包會附上 Brief、每個參考的分析提示詞、DESIGN.md 提示詞與 "+count+" 個素材檔。":"設計包會附上 Brief 與提示詞。加入素材後，檔案也會一併打包。";
+    const chosen=project.refs.filter(r=>r.chosen).length;
+    $("#chosenStatus").textContent=chosen?`已選定 ${chosen} 張畫面，DESIGN.md 提示詞會以它為準。`:"尚未選定畫面。在同一個畫布對話貼上第 6 步的提示詞也可以。";
   }
-  $("#designNotes").oninput=e=>{
+  $("#styleNotes").oninput=e=>{
     project[e.target.id]=e.target.value;
     save();renderTask();
   };
@@ -2207,7 +2316,7 @@ ${esc(context)}
       ...(first?{file:first.name,data:first.data,img:first.img}:{})});
     rest.forEach(f=>project.refs.push({...base,key:"pick"+Math.random(),name:r.name+" · "+f.name,url,file:f.name,data:f.data,img:f.img}));
     pickDialog.close();refsChanged();
-    toast(`已加入參考研究：${files.length?files.length+" 個檔案":"作品網址"}。可以繼續挑下一個。`);
+    toast(`已加入風格研究：${files.length?files.length+" 個檔案":"作品網址"}。可以繼續挑下一個。`);
   };
 
   function renderRefPick(){
@@ -2229,6 +2338,7 @@ ${esc(context)}
           ${recipeGuidanceList(recipe)}
           ${recipeToolLinks(recipe)}
           <textarea rows="2" aria-label="配方 ${i+1} 偏好" placeholder="哪些建議適合你的專案？還想加什麼？">${esc(r.note)}</textarea>
+          <div class="line ana"><button class="chip" data-analysis>複製分析提示詞</button></div>
         </div><button class="x" aria-label="移除 ${esc(r.name)}">×</button>
       </div>`;
       return `<div class="chosen-item" data-i="${i}">
@@ -2237,8 +2347,9 @@ ${esc(context)}
         <div class="dims">${DIMS.map((d,j)=>chip(dims[j],"dim",d,r.dims.includes(d))).join("")}</div>
         ${r.observation?`<p class="recipe-observation">${esc(r.observation)}</p>`:""}
         <textarea rows="2" aria-label="參考 ${i+1} 偏好" placeholder="喜歡哪裡？例如，採用首屏照片的比例和方案卡的排列，保留自己的配色。">${esc(r.note)}</textarea>
-        ${r.upload?`<label><input type="checkbox" ${r.asset?"checked":""}> 我的品牌素材，可用於網頁</label>`:""}
-        ${r.img?`<button class="chip" data-sample>取色 →</button>`:""}
+        ${r.upload?`<label><input type="checkbox" data-flag="asset" ${r.asset?"checked":""}> 我的品牌素材，可用於網頁</label>`:""}
+        ${r.upload&&fileKind(r)==="image"?`<label class="pickdir"><input type="checkbox" data-flag="chosen" ${r.chosen?"checked":""}> 選定方向（第 5 步挑定的畫面）</label>`:""}
+        <div class="line ana">${r.asset||r.chosen?"":`<button class="chip" data-analysis>複製分析提示詞</button>`}${r.img?`<button class="chip" data-sample>取色 →</button>`:""}</div>
       </div><button class="x" aria-label="移除 ${esc(r.name)}">×</button></div>`;
     }).join("");
     renderTask();
@@ -2266,7 +2377,8 @@ ${esc(context)}
   });
   $("#chosen").oninput=e=>{
     const r=project.refs[e.target.closest("[data-i]").dataset.i];
-    if(e.target.type==="checkbox")r.asset=e.target.checked;else r.note=e.target.value;
+    if(e.target.type==="checkbox"){r[e.target.dataset.flag]=e.target.checked;refsChanged();return}
+    r.note=e.target.value;
     save();renderTask();
   };
   $("#chosen").onchange=()=>{
@@ -2275,6 +2387,10 @@ ${esc(context)}
   on("#chosen",e=>{
     const b=e.target.closest("button");if(!b)return;
     const i=+b.closest("[data-i]").dataset.i,r=project.refs[i],d=b.dataset.dim;
+    if(b.hasAttribute("data-analysis")){
+      copy(analysisPrompt(r,i),fileName(r)||r.recipeId?"已複製分析提示詞。貼給高階模型時，記得附上這張截圖":"已複製分析提示詞。貼給高階模型，讀不到網址時附上截圖");
+      return;
+    }
     if(b.hasAttribute("data-sample")){
       closeDrawer();learning=false;
       if(route==="color")renderStudio();else location.hash="color";
@@ -2298,16 +2414,24 @@ ${esc(context)}
     refsChanged();
   }
   $("#upFile").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+  const chosenInput=Object.assign(document.createElement("input"),{id:"chosenFile",type:"file",accept:"image/*",multiple:true,hidden:true});
+  document.body.append(chosenInput);
+  on("#addChosen",()=>chosenInput.click());
+  chosenInput.onchange=async()=>{
+    const before=project.refs.length;
+    await addFiles(chosenInput.files);chosenInput.value="";
+    project.refs.slice(before).forEach(r=>{r.chosen=true;r.dims=[]});
+    refsChanged();toast("已加入選定畫面");
+  };
   const up=$("#upload");
   up.ondragover=e=>{e.preventDefault();up.classList.add("drag")};
   up.ondragleave=()=>up.classList.remove("drag");
   up.ondrop=e=>{e.preventDefault();up.classList.remove("drag");addFiles(e.dataTransfer.files)};
   function copyDesignPrompt(){
     const count=project.refs.filter(fileKind).length;
-    copy(designTask(designDocuments(designSnapshot()).markdown),count?"已複製。可沿用原對話中的附件，若有缺漏可從設計包取用":"已複製設計提示詞，可貼到原對話");
+    copy(designMdPrompt(designDocuments(designSnapshot()).markdown),count?"已複製。沒有沿用原畫布對話時，記得附上選定畫面的截圖":"已複製 DESIGN.md 提示詞，貼到產出選定畫面的對話");
   }
   on("#copyTask",copyDesignPrompt);
-  on("#briefCopyDesign",copyDesignPrompt);
 
   const lessons=[
     ["排版","首頁先看到文字還是作品？切換順序，找出視線起點。",[1,2],"bg",["layout"]],
@@ -2420,7 +2544,7 @@ ${esc(context)}
     ${!keys.length?'<a href="#color" class="btn">試配色 →</a>':""}
     ${lesson===6?'<small>靜態模式會停用全部效果。淡入在開啟頁面時播放。</small>':""}
     <div class="line">${layers.map(i=>`<a href="#L-${LAYERS[i-1].id}">L${i} ${LAYERS[i-1].zh} ↗</a>`).join("")}</div></div>
-    <div class="block"><h3>${esc(project.source?.name||"設計方向")}</h3><p>${esc(project.source?.reason||current().goal)}</p><a href="#research">回到參考研究</a></div>`;
+    <div class="block"><h3>${esc(project.source?.name||"設計方向")}</h3><p>${esc(project.source?.reason||current().goal)}</p><a href="#research">回到風格研究</a></div>`;
   }
   on("#dna",e=>{
     const b=e.target.closest("button");if(!b)return;
@@ -2713,30 +2837,40 @@ ${esc(context)}
       const {brief,markdown}=designDocuments(snapshot,missing,true);
       if(brief)files["atlas-brief.json"]=JSON.stringify(brief,null,2)+"\n";
       files["DESIGN_BRIEF.md"]=markdown;
-      files["PROMPT.txt"]=designTask();
+      const slug=name=>name.replace(/^https?:\/\//,"").replace(/[^\w\u4e00-\u9fff-]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)||"reference";
+      refs.forEach((ref,index)=>{
+        if(ref.asset||ref.chosen)return;
+        files[`prompts/analysis-${index+1}-${slug(ref.name)}.txt`]=analysisPrompt(ref,index);
+      });
+      files["prompts/design-md.txt"]=designMdPrompt();
       files["README.txt"]=[
         "Atlas 設計包",
         "",
-        "1. 解壓縮，在 Claude 網頁版建立 Design 對話。",
-        "2. 提供 DESIGN_BRIEF.md 和要用的素材，再貼上 PROMPT.txt 開始設計。也可在 Atlas 複製已包含設計需求的提示詞。",
-        brief?"   atlas-brief.json 記錄這一版需求，DESIGN_BRIEF.md 由同一份資料產生。":
-          "   DESIGN_BRIEF.md 目前是草稿。回填格式正確的 Atlas Brief 後，設計包也會附上 atlas-brief.json。",
-        "   references/ 是風格參考。brand_assets/ 是可用於草稿的品牌素材。若某種字型檔無法上傳，可提供字型名稱或品牌規範。",
-        "3. 在畫布上確認設計系統與網頁草稿。定稿 ZIP 包含 README.md、DESIGN.md、桌機與手機畫面、元件及素材，再加入 Atlas 的「專案成果」。給 Claude Code 時，交付整個解壓後的資料夾。",
+        "這份設計包對應 Atlas 第 4–6 步。",
         "",
-        "使用 Stitch 時，可以貼上同一份提示詞並加入參考圖，在 Stitch 畫布上調整與匯出 DESIGN.md。",
+        brief?"- DESIGN_BRIEF.md 與 atlas-brief.json：第 3 步確認的內容 Brief，兩者來自同一份資料。":
+          "- DESIGN_BRIEF.md：內容需求草稿。回填格式正確的 Atlas Brief 後，設計包也會附上 atlas-brief.json。",
+        "- references/：風格參考截圖。brand_assets/：可直接用在頁面的品牌素材。",
+        "",
+        "第 4 步　風格研究",
+        "   prompts/analysis-*.txt 每個參考一份。貼給高階模型（Claude Opus、ChatGPT、Gemini），並附上 references/ 裡對應的截圖。",
+        "   模型會先拆解參考，再寫出一份結合本案內容的設計提示詞。",
+        "第 5 步　產出參考圖",
+        "   把那份設計提示詞貼進 Claude Design 或 Google Stitch，附上 brand_assets/。每個方向各產出桌機與手機畫面，挑一個。",
+        "第 6 步　設計系統",
+        "   在產出選定畫面的同一個對話貼上 prompts/design-md.txt。換新對話時，附上選定畫面的截圖和 DESIGN_BRIEF.md。",
+        "   它會輸出 DESIGN.md，並整理成可匯出的 ZIP，再匯入 Atlas 的「專案成果」。交給 Claude Code 時，交付整個解壓後的資料夾。",
         ...(skipped?["","需要手動補上的檔案："+skipped]:[])
       ].join("\n");
       downloadArchive(files,"atlas-design-kit.zip");
-      status.textContent=`已打包${brief?"需求 JSON、設計需求":"設計需求草稿"}和 ${count} 個素材檔。${skipped?"需另附："+skipped:"解壓縮後即可使用。"}`;
+      status.textContent=`已打包${brief?"需求 JSON、Brief":"Brief 草稿"}、提示詞和 ${count} 個素材檔。${skipped?"需另附："+skipped:"解壓縮後即可使用。"}`;
     }catch{
-      status.textContent="無法產生設計包。請重試，或到參考研究複製提示詞。";
+      status.textContent="無法產生設計包。請重試，或直接複製提示詞。";
     }finally{
       button.disabled=false;
     }
   }
   on("#researchZip",e=>exportDesignKit(e.currentTarget,$("#researchStatus")));
-  on("#briefZip",e=>exportDesignKit(e.currentTarget,$("#briefKitStatus")));
   // Read the ZIP directory without expanding the whole archive or assuming a Claude export schema.
   async function readZipIndex(file){
     const invalid="無法讀取 ZIP 目錄。請確認這是完整的 ZIP 檔。";
@@ -3123,8 +3257,8 @@ ${esc(context)}
     replaceOutput(e.dataTransfer.files[0]);
   };
   const studioPages={
-    dna:["03 / 05　Design DNA","DNA 拆解臺","打開「X 光」看這一頁由哪些元素組成：移動滑鼠找元素，點一下看它的作用。再用右側面板一次只改一個細節。","research","參考研究","color","色彩實驗室"],
-    color:["04 / 05　Color in use","把顏色放回網站","點一下加入購物車、訂閱方案或底部色帶，看主色、搭配色與狀態色各用在哪裡。再切到深色模式，檢查文字是否清楚。","dna","DNA 拆解臺","system","專案成果"]
+    dna:["STEP 4 輔助　Design DNA","DNA 拆解臺","打開「X 光」看這一頁由哪些元素組成：移動滑鼠找元素，點一下看它的作用。再用右側面板一次只改一個細節。","research","風格研究","color","色彩實驗室"],
+    color:["STEP 4 輔助　Color in use","把顏色放回網站","點一下加入購物車、訂閱方案或底部色帶，看主色、搭配色與狀態色各用在哪裡。再切到深色模式，檢查文字是否清楚。","dna","DNA 拆解臺","research","風格研究"]
   };
   function renderStudio(){
     $("#studio").classList.toggle("isColor",route==="color");
@@ -3145,13 +3279,13 @@ ${esc(context)}
     }else ({dna:renderDna,color:renderColor})[route]();
     paintPreview();
   }
-  const pageNames={start:"專案起點",research:"參考研究",dna:"DNA 拆解臺",color:"色彩實驗室",system:"專案成果",map:"資源 L1–L8"};
+  const pageNames={start:"需求 Brief",research:"風格研究",generate:"設計生成",dna:"DNA 拆解臺",color:"色彩實驗室",system:"專案成果",map:"資源 L1–L8"};
   let libraryOrigin=null;
   const pageLabel=()=>practicing()?pageNames[route]+" · "+exercise()[0]:pageNames[route];
   function breadcrumbs(){
     const parts=[];
     const link=(hash,name)=>`<a href="#${hash}">${esc(name)}</a>`;
-    if(route!=="start")parts.push(link("start","專案起點"));
+    if(route!=="start")parts.push(link("start","需求 Brief"));
     if(route==="map"){
       if(libraryOrigin&&libraryOrigin.route!=="start")parts.push(link(libraryOrigin.route,"← "+libraryOrigin.label));
       const hash=location.hash.slice(1);
@@ -3176,7 +3310,7 @@ ${esc(context)}
     if(library&&route&&route!=="map"){
       libraryOrigin={route,label:pageLabel(),y:scrollY,preview:$("#viewport").scrollTop};
     }
-    route=library?"map":Object.hasOwn(studioPages,hash)||["research","system"].includes(hash)?hash:"start";
+    route=library?"map":Object.hasOwn(studioPages,hash)||["research","generate","system"].includes(hash)?hash:"start";
     const returning=previous==="map"&&libraryOrigin?.route===route;
     const id=Object.hasOwn(studioPages,route)?"studio":route;
     all("section.zone").forEach(el=>el.hidden=library?!["map","gallery","recipes"].includes(el.id):el.id!==id);
@@ -3194,7 +3328,7 @@ ${esc(context)}
       else if(practicing()){studySite=project.site;beginExercise(topic[route])}
       else{part=route==="dna"?lessons[lesson][3]:"";renderStudio()}
     }
-    if(route==="research")renderResearch();
+    if(route==="research"||route==="generate")renderResearch();
     if(route==="system")openOutput();
     if(route==="start")renderStart();
     breadcrumbs();syncRefs();

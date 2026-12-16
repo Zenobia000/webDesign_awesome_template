@@ -21,6 +21,8 @@
 | 5. AI Agent | 用 Context Prompt 下指令 | Claude Code、Codex、Cursor（+ 21st MCP） | 頁面原型 |
 | 6. Visual QA | 對比、響應式、效能 | WebAIM、DevTools、Lighthouse | 上線檢查表 |
 
+> 在 Atlas 做實際專案時，用的是另一條六步工作流：先用訪談把內容 Brief 定下來（1–3 步，不談視覺），再做風格研究（第 4 步，每個參考各產一份專家分析提示詞），然後在 Claude Design 或 Stitch 產出參考圖（第 5 步），最後從選定畫面整理 DESIGN.md（第 6 步）。上表的 Reference、DNA、Token 都在第 4 步完成。
+
 ### 每一步用到哪幾層
 
 | 步驟 | L1 Inspiration | L2 UX | L3 Foundation | L4 Expressive | L5 Motion | L6 3D | L7 Assets | L8 System |
