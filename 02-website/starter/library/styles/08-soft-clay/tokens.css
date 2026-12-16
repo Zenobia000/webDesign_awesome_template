@@ -1,0 +1,25 @@
+/* 08-soft-clay: friendly and playful. Puffy rounded cards, soft double shadows, warm pastel. */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;800&display=swap");
+:root {
+  --bg: #fdf3e7;
+  --surface: #ffffff;
+  --text: #3b2f2a;
+  --muted: #8a776c;
+  --accent: #e07a5f;
+  --on-accent: #ffffff;
+  --line: #f0dfcc;
+  --font-head: "Nunito", "M PLUS Rounded 1c", "Noto Sans TC", sans-serif;
+  --font-body: "Nunito", "M PLUS Rounded 1c", "Noto Sans TC", sans-serif;
+  --head-weight: 800;
+  --head-tracking: 0;
+  --h1: clamp(2.3rem, 5.5vw, 4rem);
+  --h2: clamp(1.7rem, 3.2vw, 2.4rem);
+  --body-size: 1.0625rem;
+  --radius: 28px;
+  --border: 0px;
+  --shadow: 10px 10px 24px rgba(160, 110, 70, .18), -8px -8px 20px rgba(255, 255, 255, .9);
+  --section-gap: clamp(56px, 9vw, 112px);
+  --maxw: 1080px;
+  --img-filter: saturate(1.05);
+}
+.btn { border-radius: 999px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12), var(--shadow); }

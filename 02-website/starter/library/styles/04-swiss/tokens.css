@@ -1,0 +1,26 @@
+/* 04-swiss: strict grid, huge bold sans headings, black/white plus one red. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+TC:wght@400;900&display=swap");
+:root {
+  --bg: #ffffff;
+  --surface: #f2f2f2;
+  --text: #000000;
+  --muted: #555555;
+  --accent: #dc2626;
+  --on-accent: #ffffff;
+  --line: #000000;
+  --font-head: "Inter", "Noto Sans TC", sans-serif;
+  --font-body: "Inter", "Noto Sans TC", sans-serif;
+  --head-weight: 900;
+  --head-tracking: -0.04em;
+  --h1: clamp(2.8rem, 8vw, 6rem);
+  --h2: clamp(1.9rem, 4vw, 3.2rem);
+  --body-size: 1rem;
+  --radius: 0px;
+  --border: 2px;
+  --shadow: none;
+  --section-gap: clamp(56px, 9vw, 112px);
+  --maxw: 1200px;
+  --img-filter: grayscale(1) contrast(1.1);
+}
+.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; }
+section + section { border-top: var(--border) solid var(--line); }

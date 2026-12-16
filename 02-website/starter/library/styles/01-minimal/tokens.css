@@ -1,0 +1,25 @@
+/* 01-minimal: lots of white space, black type, almost no decoration. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;700&display=swap");
+:root {
+  --bg: #ffffff;
+  --surface: #f5f1e8;
+  --text: #111111;
+  --muted: #7a7a7a;
+  --accent: #111111;
+  --on-accent: #ffffff;
+  --line: #e6e6e6;
+  --font-head: "Inter", "Noto Sans TC", sans-serif;
+  --font-body: "Inter", "Noto Sans TC", sans-serif;
+  --head-weight: 300;
+  --head-tracking: -0.02em;
+  --h1: clamp(2.4rem, 6vw, 4.5rem);
+  --h2: clamp(1.6rem, 3vw, 2.4rem);
+  --body-size: 1.0625rem;
+  --radius: 0px;
+  --border: 1px;
+  --shadow: none;
+  --section-gap: clamp(80px, 12vw, 160px);
+  --maxw: 1080px;
+  --img-filter: none;
+}
+.btn { letter-spacing: .08em; }

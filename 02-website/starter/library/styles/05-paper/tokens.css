@@ -1,0 +1,25 @@
+/* 05-paper: like an e-ink book page. Quiet, soft contrast, serif body. */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400&family=Noto+Serif+TC:wght@400;600&display=swap");
+:root {
+  --bg: #f5f1eb;
+  --surface: #ebe5da;
+  --text: #1a1a1a;
+  --muted: #5c5a55;
+  --accent: #1a1a1a;
+  --on-accent: #f5f1eb;
+  --line: #cfc8bb;
+  --font-head: "Newsreader", "Noto Serif TC", serif;
+  --font-body: "Newsreader", "Noto Serif TC", serif;
+  --head-weight: 600;
+  --head-tracking: 0;
+  --h1: clamp(2.2rem, 5vw, 3.6rem);
+  --h2: clamp(1.6rem, 3vw, 2.2rem);
+  --body-size: 1.125rem;
+  --radius: 2px;
+  --border: 1px;
+  --shadow: none;
+  --section-gap: clamp(56px, 9vw, 104px);
+  --maxw: 900px;
+  --img-filter: grayscale(.85) contrast(.95);
+}
+.eyebrow { font-family: "JetBrains Mono", monospace; font-size: .8rem; }

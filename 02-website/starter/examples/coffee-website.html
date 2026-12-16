@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="巷口烘豆所課堂範例。從堅果焦糖到柑橘花香，挑一包適合自己日常喝法的咖啡豆。">
+<title>巷口烘豆所｜本週豆單</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8f5ee;
+  --surface: #fffdf8;
+  --ink: #211d17;
+  --muted: #655c51;
+  --green: #243c2e;
+  --rust: #8b3d25;
+  --line: #ded7ca;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.7 system-ui, "Noto Sans TC", sans-serif; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2 { font-family: var(--serif); line-height: 1.14; }
+h1 { font-size: clamp(2.7rem, 6.7vw, 5.9rem); letter-spacing: -.045em; }
+h2 { font-size: clamp(2rem, 4vw, 3.3rem); letter-spacing: -.035em; }
+a { color: inherit; text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+.wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+.header { border-bottom: 1px solid var(--line); }
+.header .wrap, .foot .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.5rem; padding-block: 1rem; }
+.header a { text-decoration: none; }
+.brand { font: 800 1.1rem var(--serif); }
+.brand::before { content: ""; display: inline-block; width: .62rem; height: .87rem; margin-right: .6rem; border-radius: 50%; background: var(--rust); transform: rotate(28deg); }
+.hero, .story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 7vw, 6rem); }
+.hero p { margin-block: 1rem 1.2rem; max-width: 26em; color: var(--muted); }
+.hero img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 4px; }
+.cta { display: inline-flex; align-items: center; gap: .7rem; min-height: 46px; padding: .55rem 1rem; border-radius: 4px; background: var(--green); color: white; text-decoration: none; font-weight: 750; }
+.cta:hover { background: #162c20; }
+.beans { border-block: 1px solid var(--line); padding-block: clamp(2rem, 6vw, 4.5rem); scroll-margin-top: 1.2rem; }
+.beans p, .story p { color: var(--muted); margin-top: .6rem; }
+.bean-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; list-style: none; padding: 0; margin-top: 1.25rem; }
+.bean-grid li { display: grid; align-content: start; padding: 1.1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.bean-grid b { padding-top: 1rem; color: var(--green); }
+.story img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.story h2 { margin-bottom: .75rem; }
+.story h3 { margin-top: 1rem; }
+.choices { margin-top: 1.1rem; padding-inline-start: 1.2rem; }
+.choices li + li { margin-top: .35rem; }
+.foot { background: var(--green); color: white; font-size: .88rem; }
+@media (max-width: 730px) {
+  .hero, .story, .bean-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero img { aspect-ratio: 16 / 10; }
+}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap">
+  <a class="brand" href="#">巷口烘豆所</a>
+  <a href="../../guide/index.html">回工作坊講義</a>
+</div></header>
+<main>
+  <div class="hero wrap">
+    <div>
+      <h1>每週小批烘焙，<br>在家慢慢喝。</h1>
+      <p>從堅果焦糖到柑橘花香，按你平常喝咖啡的方式挑一包。</p>
+      <a class="cta" href="#beans">看本週豆單 <span aria-hidden="true">↓</span></a>
+    </div>
+    <img src="../assets/hero.jpg" alt="咖啡豆在不鏽鋼盤上冷卻" fetchpriority="high">
+  </div>
+  <section class="beans wrap" id="beans" tabindex="-1" aria-labelledby="beans-title">
+    <h2 id="beans-title">本週豆單</h2>
+    <p>每包 200 克。</p>
+    <ul class="bean-grid">
+      <li><h3>巷口日常｜綜合豆</h3><p>堅果、黑巧克力、焦糖・中深焙</p><p>加牛奶做拿鐵</p><b>NT$380</b></li>
+      <li><h3>衣索比亞 耶加雪菲</h3><p>茉莉花、檸檬、紅茶・淺焙</p><p>喜歡花香與清爽果酸的手沖</p><b>NT$480</b></li>
+      <li><h3>哥倫比亞 薇拉</h3><p>蘋果、蔗糖、牛奶巧克力・中焙</p><p>第一次挑單品豆</p><b>NT$420</b></li>
+    </ul>
+  </section>
+  <section class="story wrap" aria-labelledby="story-title">
+    <img src="../assets/roaster.jpg" alt="小型烘豆機和盤中剛烘好的咖啡豆" loading="lazy">
+    <div>
+      <h2 id="story-title">每週只烘一點點</h2>
+      <p>我們用小型烘豆機，每週烘一批。把本週豆子的烘焙度和風味列出來，讓你按照平常的喝法挑選。</p>
+      <h3>怎麼挑這一包</h3>
+      <ul class="choices">
+        <li>喜歡加牛奶，從中深焙的「巷口日常」開始。</li>
+        <li>喜歡清爽的果酸，選淺焙的「耶加雪菲」。</li>
+        <li>想試一款風味均衡的單品豆，選中焙的「哥倫比亞 薇拉」。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>巷口烘豆所・虛構店家，課堂練習用。</span>
+  <a href="../assets/README.md">照片來源</a>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* 02-neubrutal: thick black borders, flat bright colors, hard offset shadows. */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+TC:wght@500;900&display=swap");
+:root {
+  --bg: #fff8e7;
+  --surface: #ffe66d;
+  --text: #000000;
+  --muted: #333333;
+  --accent: #ff6b6b;
+  --on-accent: #000000;
+  --line: #000000;
+  --font-head: "Space Grotesk", "Noto Sans TC", sans-serif;
+  --font-body: "Space Grotesk", "Noto Sans TC", sans-serif;
+  --head-weight: 900;
+  --head-tracking: -0.01em;
+  --h1: clamp(2.4rem, 6vw, 4.25rem);
+  --h2: clamp(1.7rem, 3.4vw, 2.6rem);
+  --body-size: 1.0625rem;
+  --radius: 10px;
+  --border: 3px;
+  --shadow: 6px 6px 0 #000000;
+  --section-gap: clamp(56px, 9vw, 104px);
+  --maxw: 1120px;
+  --img-filter: saturate(1.15) contrast(1.05);
+}
+.btn, .card, .media { border: var(--border) solid #000; box-shadow: var(--shadow); }
+.card:nth-child(3n+2) { background: #a8e6cf; }
+.card:nth-child(3n+3) { background: #4ecdc4; }
