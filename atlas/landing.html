@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Atlas｜給設計初學者的網站設計工作板</title>
+<meta name="description" content="Atlas 把做一個網站拆成六步：需求、風格研究、設計生成到專案成果，每一步都有可以直接貼給 AI 的提示詞。">
+<meta property="og:title" content="Atlas｜給設計初學者的網站設計工作板">
+<meta property="og:description" content="六個步驟、35 個設計資源，資料只存在你的瀏覽器。">
+<meta property="og:image" content="img/landing/start.webp">
+<meta name="theme-color" content="#f3f4f6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; color: var(--ink); font: 400 16px/1.7 var(--font-body); -webkit-font-smoothing: antialiased;
+  background-color: var(--bg); background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.4px); background-size: 22px 22px; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 99; background: var(--ink); color: var(--surface); padding: 10px 14px; border-radius: 10px; }
+.skip:focus { top: 12px; }
+
+/* nav */
+.top { position: sticky; top: 12px; z-index: 30; }
+.top .wrap { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 0 10px 0 18px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow-2); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; margin-right: auto; }
+.brand i { width: 24px; height: 24px; border-radius: 8px; background: var(--mark); box-shadow: inset 0 0 0 6px var(--mark), inset 0 0 0 12px var(--accent); }
+.top nav { display: flex; gap: 2px; }
+.top nav a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--dim); padding: 9px 12px; border-radius: var(--r-s); transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+.top nav a:hover { background: var(--raise); color: var(--ink); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: 600 15px/1 var(--font-body); text-decoration: none; cursor: pointer;
+  transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.btn span { transition: transform var(--fast) var(--ease); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+.btn:hover span { transform: translateX(3px); }
+.btn:active { transform: translateY(0) scale(.98); box-shadow: none; }
+.btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn.ghost:hover { border-color: var(--ink); box-shadow: var(--shadow-1); }
+
+/* sections: one idea per screen */
+section { min-height: 100svh; display: grid; align-content: center; padding-block: 96px 56px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--dim); }
+.eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--mark); }
+.nb { display: inline-block; }
+h1 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1.12; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
+h2 { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.18; letter-spacing: -.03em; font-weight: 700; text-wrap: balance; }
+h1 em, h2 em { font-style: normal; background: linear-gradient(transparent 62%, var(--mark) 62% 92%, transparent 92%); }
+.lede { color: var(--dim); font-size: clamp(16px, 1.35vw, 19px); max-width: 34em; }
+.frame { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-3); overflow: hidden; }
+.frame .chrome { display: flex; gap: 6px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+.frame .chrome i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+.frame img { width: 100%; height: auto; }
+
+/* hero */
+.hero { padding-top: 40px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.hero .copy { display: grid; gap: 22px; justify-items: start; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.facts li { font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--line); }
+.facts b { color: var(--accent-text); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.board { position: relative; }
+.note { position: absolute; z-index: 2; font-size: 14px; font-weight: 600; line-height: 1.45; color: #1a1b25; background: var(--mark); padding: 12px 14px; border-radius: 4px 14px 14px 14px; box-shadow: 0 12px 24px -10px rgb(20 24 40 / .45); }
+.note.a { left: -22px; top: 22%; rotate: -3deg; }
+.note.b { right: -14px; bottom: 16%; rotate: 2deg; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.cursor { position: absolute; z-index: 3; left: 0; top: 0; display: flex; align-items: flex-start; gap: 2px; pointer-events: none; }
+.cursor svg { width: 20px; height: 20px; filter: drop-shadow(0 2px 3px rgb(20 24 40 / .35)); }
+.cursor b { margin-top: 14px; font-size: 12px; font-weight: 600; color: #fff; background: var(--c); padding: 3px 9px; border-radius: 4px 10px 10px 10px; white-space: nowrap; }
+.cursor.one { --c: #4262ff; left: 34%; top: 30%; }
+.cursor.two { --c: #e0457b; left: 70%; top: 62%; }
+
+/* entrance: once, on load */
+@keyframes enter { from { opacity: 0; transform: translateY(18px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-16px) scale(.92); } }
+@keyframes roamA { 0% { left: 12%; top: 78%; } 35% { left: 30%; top: 34%; } 60% { left: 30%; top: 34%; } 100% { left: 34%; top: 30%; } }
+@keyframes roamB { 0% { left: 92%; top: 20%; } 45% { left: 62%; top: 52%; } 70% { left: 62%; top: 52%; } 100% { left: 70%; top: 62%; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] > * { animation: enter .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  .board { animation: enter .8s var(--ease) .2s both; }
+  .note { animation: drop .5s var(--ease) both; }
+  .note.a { animation-delay: .9s; } .note.b { animation-delay: 1.15s; }
+  .cursor.one { animation: roamA 3.2s var(--ease) .6s both; }
+  .cursor.two { animation: roamB 3.6s var(--ease) .8s both; }
+}
+
+/* flow */
+.split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.split .copy { display: grid; gap: 18px; }
+.steps { display: grid; gap: 6px; margin-top: 6px; position: relative; }
+.steps button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; align-items: center; padding: 12px 14px; border-radius: var(--r-m); cursor: pointer; position: relative; transition: background var(--fast) var(--ease); }
+.steps button:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.steps button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.steps i { font: 600 13px/1 var(--font-body); font-style: normal; width: 44px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--raise); color: var(--dim); border: 1px solid var(--line); transition: background var(--slow) var(--ease), color var(--slow) var(--ease), border-color var(--slow) var(--ease); }
+.steps b { font-size: 17px; }
+.steps span { grid-column: 2; color: var(--dim); font-size: 14px; line-height: 1.6; display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--slow) var(--ease); }
+.steps span > u { text-decoration: none; overflow: hidden; }
+.steps button[aria-selected=true] { background: var(--surface); box-shadow: var(--shadow-1); }
+.steps button[aria-selected=true] span { grid-template-rows: 1fr; }
+.steps button[aria-selected=true] i, .steps button.past i { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.steps button:not(:last-child)::after { content: ""; position: absolute; left: 35px; top: calc(12px + 32px + 3px); bottom: -15px; width: 2px; border-radius: 2px; background: var(--line); transition: background var(--slow) var(--ease); }
+.steps button.past::after { background: var(--accent); }
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; transition: opacity .4s var(--ease), transform .4s var(--ease); }
+.stack > [hidden] { display: block; opacity: 0; transform: translateY(14px) scale(.985); pointer-events: none; }
+
+/* tools */
+.head { display: grid; gap: 14px; max-width: 46em; margin-bottom: 36px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.card { display: grid; grid-template-rows: auto 1fr; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow-1); overflow: hidden; transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.card .pic { overflow: hidden; border-bottom: 1px solid var(--line); aspect-ratio: 3 / 2; }
+.card .pic img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .5s var(--ease); }
+.card .body { display: grid; gap: 8px; padding: 20px 22px 22px; align-content: start; }
+.card h3 { font-size: 20px; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: center; }
+.card h3 span { color: var(--accent-text); transition: transform var(--fast) var(--ease); }
+.card p { color: var(--dim); font-size: 15px; }
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); border-color: var(--line-strong); }
+.card:hover .pic img { transform: scale(1.03); }
+.card:hover h3 span { transform: translateX(4px); }
+
+/* AI hand-off diagram */
+.pipe { display: grid; grid-template-columns: 1fr 72px 1fr 72px 1fr; align-items: center; margin-top: 8px; }
+.node { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow-1); padding: 22px; display: grid; gap: 10px; align-content: start; min-height: 228px; }
+.node small { font-size: 13px; font-weight: 600; letter-spacing: .06em; color: var(--accent-text); }
+.node h3 { font-size: 20px; }
+.node p { color: var(--dim); font-size: 15px; }
+.node code { display: block; font: 12px/1.7 "JetBrains Mono", ui-monospace, Consolas, monospace; background: var(--raise); border-radius: var(--r-s); padding: 10px 12px; color: var(--dim); white-space: pre-wrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: var(--r-pill); border: 1px solid var(--line-strong); }
+.link { height: 2px; background: var(--line-strong); position: relative; overflow: hidden; border-radius: 2px; }
+.link::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, var(--accent), transparent); transform: translateX(-110%); }
+@keyframes pulse { to { transform: translateX(280%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .pipe.run .link::after, .pipe:hover .link::after { animation: pulse 1.4s var(--ease) 3; }
+  .pipe.run .link:nth-of-type(4)::after, .pipe:hover .link:nth-of-type(4)::after { animation-delay: .5s; }
+}
+
+/* close */
+.close { text-align: center; justify-items: center; }
+.close .wrap { display: grid; gap: 26px; justify-items: center; }
+.close h2 { font-size: clamp(40px, 7vw, 96px); font-weight: 800; letter-spacing: -.04em; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 28px; color: var(--dim); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  section { min-height: 0; padding-block: 72px 48px; }
+  .hero { padding-top: 32px; }
+  .hero .wrap, .split { grid-template-columns: 1fr; }
+  .top nav { display: none; }
+  .cards { grid-template-columns: 1fr; }
+  .pipe { grid-template-columns: 1fr; }
+  .link { width: 2px; height: 28px; justify-self: center; }
+  .link::after { display: none; }
+  .node { min-height: 0; }
+  .note.a { left: -6px; } .note.b { right: -6px; }
+  .note { font-size: 12px; padding: 8px 10px; }
+  .cursor { display: none; }
+  .actions .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Atlas</a>
+    <nav aria-label="頁面區段"><a href="#flow">六步流程</a><a href="#tools">三個工具</a><a href="#ai">搭配 AI</a></nav>
+    <a class="btn" href="index.html#start">開啟工作板 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="copy" data-enter>
+      <p class="eyebrow" style="--i:0">給設計初學者的網站設計工作板</p>
+      <h1 style="--i:1"><span class="nb">把一個網站點子，</span><span class="nb"><em>走完六步</em></span><span class="nb">變成設計稿</span></h1>
+      <p class="lede" style="--i:2">Atlas 把做網站拆成需求、風格研究、設計生成三段。每一步只問你一件事，並寫好可以直接貼給 AI 的提示詞。</p>
+      <ul class="facts" style="--i:3"><li><b>6</b> 個步驟</li><li><b>35</b> 個設計資源</li><li>資料只存在你的瀏覽器</li></ul>
+      <div class="actions" style="--i:4">
+        <a class="btn" href="index.html#start">開始第一步 <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#flow">看六步流程</a>
+      </div>
+    </div>
+    <div class="board">
+      <div class="frame"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/landing/start.webp" width="2160" height="1350" alt="Atlas 工作板：左側是六步流程，右側選擇行銷落地頁、個人作品集或企業產品官網作為起點"></div>
+      <p class="note a">先選最接近的<br>網站類型</p>
+      <p class="note b">左邊看得到<br>現在走到哪一步</p>
+      <div class="cursor one" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 2l13 6.2-5.6 1.7L8.6 16z" fill="#4262ff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>你</b></div>
+      <div class="cursor two" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 2l13 6.2-5.6 1.7L8.6 16z" fill="#e0457b" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><b>AI</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow">六步流程</p>
+      <h2><span class="nb">六個步驟，</span><span class="nb"><em>一次只做一件事</em></span></h2>
+      <p class="lede">前三步只談內容，第四步才開始看風格。順序固定，所以不會一開始就卡在挑顏色。</p>
+      <div class="steps" role="tablist" aria-label="流程階段">
+        <button role="tab" aria-selected="true" aria-controls="shot-start" id="tab-start"><i>1–3</i><b>需求</b><span><u>用訪談的方式回答網站為誰做、要說什麼、訪客要做哪件事，整理成一份需求稿。</u></span></button>
+        <button role="tab" aria-selected="false" aria-controls="shot-research" id="tab-research" tabindex="-1"><i>4</i><b>風格研究</b><span><u>收集喜歡的網站與截圖，產生分析提示詞，讓 AI 拆解它們的版面、字體與配色。</u></span></button>
+        <button role="tab" aria-selected="false" aria-controls="shot-generate" id="tab-generate" tabindex="-1"><i>5–6</i><b>設計生成</b><span><u>產出參考圖、挑定一個方向，再整理成設計系統文件 DESIGN.md。</u></span></button>
+        <button role="tab" aria-selected="false" aria-controls="shot-system" id="tab-system" tabindex="-1"><i>✓</i><b>專案成果</b><span><u>把 AI 匯出的設計稿 ZIP 帶回來，在同一頁檢視畫面、規範與素材。</u></span></button>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="frame" role="tabpanel" id="shot-start" aria-labelledby="tab-start"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/landing/start.webp" width="2160" height="1350" loading="lazy" alt="需求頁：選擇網站類型並參考真實品牌的做法"></div>
+      <div class="frame" role="tabpanel" id="shot-research" aria-labelledby="tab-research" hidden><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/landing/research.webp" width="2160" height="1350" loading="lazy" alt="風格研究頁：填寫想要的感覺並加入參考素材"></div>
+      <div class="frame" role="tabpanel" id="shot-generate" aria-labelledby="tab-generate" hidden><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/landing/generate.webp" width="2160" height="1350" loading="lazy" alt="設計生成頁：產出參考圖並整理 DESIGN.md"></div>
+      <div class="frame" role="tabpanel" id="shot-system" aria-labelledby="tab-system" hidden><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/landing/system.webp" width="2160" height="1350" loading="lazy" alt="專案成果頁：匯入設計稿 ZIP"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">三個工具</p>
+      <h2><span class="nb">卡住的時候，</span><span class="nb"><em>旁邊有三個工具</em></span></h2>
+      <p class="lede">它們不在流程裡，隨時可以打開。看懂別人的網站、試配色、找素材，各有一頁。</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="index.html#dna"><div class="pic"><img src="img/landing/dna.webp" width="1812" height="1195" loading="lazy" alt="DNA 拆解臺：在商品頁上標出 22 個頁面元素"></div><div class="body"><h3>DNA 拆解臺 <span aria-hidden="true">→</span></h3><p>在一個完整的商品頁上標出 22 個元素，點任何一塊就說明它的作用和設計重點。</p></div></a>
+      <a class="card" href="index.html#color"><div class="pic"><img src="img/landing/color.webp" width="1812" height="1195" loading="lazy" alt="色彩實驗室：色輪與照片取色"></div><div class="body"><h3>色彩實驗室 <span aria-hidden="true">→</span></h3><p>轉動色輪看 6 種配色法，或從照片取色，馬上看到顏色套在畫面上的樣子。</p></div></a>
+      <a class="card" href="index.html#map"><div class="pic"><img src="img/landing/gallery.webp" width="1812" height="1195" loading="lazy" alt="資源畫廊：依 L1 到 L8 分層的設計資源"></div><div class="body"><h3>資源畫廊 L1–L8 <span aria-hidden="true">→</span></h3><p>35 個設計資源分成 8 層，從找靈感到設計系統。挑到喜歡的作品就加進素材匣。</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">搭配 AI</p>
+      <h2><span class="nb">提示詞寫好了，</span><span class="nb"><em>貼給你慣用的 AI</em></span></h2>
+      <p class="lede">Atlas 自己不生成設計。它把你的回答和素材整理成提示詞，由你貼到 AI 對話，再把結果帶回來。</p>
+    </div>
+    <div class="pipe" id="pipe">
+      <div class="node"><small>01　在 Atlas</small><h3>回答問題、收集素材</h3><p>需求稿、參考網站、截圖和 PDF 都會寫進提示詞。</p><code>你是資深網站設計師。
+以下是我的需求與 3 個參考…</code></div>
+      <div class="link" aria-hidden="true"></div>
+      <div class="node"><small>02　在 AI 對話</small><h3>貼上，取得設計</h3><p>提示詞不綁定特定工具，複製後貼上即可。</p><div class="chips"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Stitch</span></div></div>
+      <div class="link" aria-hidden="true"></div>
+      <div class="node"><small>03　回到 Atlas</small><h3>匯入成果，繼續下一步</h3><p>貼回需求稿或匯入設計稿 ZIP，工作板會記住進度。</p><div class="chips"><span>DESIGN.md</span><span>設計稿 ZIP</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="start">
+  <div class="wrap">
+    <p class="eyebrow">不用註冊，打開就能用</p>
+    <h2>從<em>第一步</em>開始</h2>
+    <p class="lede">先選一種網站類型，回答第一個問題。進度存在這台電腦的瀏覽器裡，下次打開接著做。</p>
+    <a class="btn" href="index.html#start">開始第一步 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Atlas — 整理自〈AI 時代的網站設計資源地圖〉</span><a href="index.html#start">開啟工作板</a></div></footer>
+
+<script>
+(() => {
+  "use strict";
+  const tabs = [...document.querySelectorAll(".steps [role=tab]")];
+  const select = index => {
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.setAttribute("aria-selected", on);
+      tab.tabIndex = on ? 0 : -1;
+      tab.classList.toggle("past", i < index);
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", e => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = (i + step + tabs.length) % tabs.length;
+      select(next); tabs[next].focus();
+    });
+  });
+  const pipe = document.getElementById("pipe");
+  if (pipe && "IntersectionObserver" in window) {
+    new IntersectionObserver((entries, io) => {
+      if (entries.some(e => e.isIntersecting)) { pipe.classList.add("run"); io.disconnect(); }
+    }, { threshold: .6 }).observe(pipe);
+  }
+})();
+</script>
+</body>
+</html>
