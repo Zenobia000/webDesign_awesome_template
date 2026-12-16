@@ -708,7 +708,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
         <li>說說你的想法　回答八題，只談網站目的、對象和行動。</li>
         <li>AI 訪談　把訪談指令貼給 Claude，逐題確認內容與行銷流程。</li>
         <li>整理成 Brief　把 AI 回傳的 JSON 貼回 Atlas。這三步都不討論視覺。</li>
-        <li>風格定調　收參考網址、截圖、配色和字體，交給 AI 做 2–3 張情緒板，來回修改到選定，把定調紀錄貼回 Atlas。</li>
+        <li>風格定調　收參考網址、截圖、配色和字體，交給 AI 做一張情緒板，並排 2–3 個網站樣品。來回修改到選定，把定調紀錄貼回 Atlas。</li>
         <li>寫設計提示詞　開新對話，讓高階模型深度分析被借用的素材，寫出完整的設計提示詞。</li>
         <li>畫面與設計系統　把設計提示詞貼進 Claude Design 或 Stitch，一次產出桌機、手機畫面與 DESIGN.md。</li>
         <li>建置與上線　交給 Claude Code 逐區塊實作，驗收無障礙、效能與文案事實後上線。</li>
@@ -717,7 +717,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
   </section>
   <section hidden class="zone wrap" id="research">
     <div class="zone-head"><div><div class="eyebrow">STEP 4　Style research</div><h2>風格研究</h2></div>
-    <p class="lede">現在才開始談視覺。收集喜歡的網站、截圖、配色和字體，標出每個素材想借用的地方。AI 會綜合這些素材做出幾張情緒板，你選定後把「定調紀錄」貼回來。</p></div>
+    <p class="lede">現在才開始談視覺。收集喜歡的網站、截圖、配色和字體，標出每個素材想借用的地方。AI 會綜合這些素材做出一張情緒板，把你的網站用幾種風格並排呈現。你選定後把「定調紀錄」貼回來。</p></div>
     <div class="block" id="styleNotes">
       <h3>你想要的感覺</h3>
       <label class="field">喜歡的網站與原因<textarea id="principles" rows="3" placeholder="例如：喜歡 Airbnb 體驗頁的大照片和輕鬆的文案節奏"></textarea></label>
@@ -735,7 +735,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     </div></div>
     <div class="block" id="directionBlock">
       <h3>風格定調</h3>
-      <p>把指令貼給能產生圖片的 AI（ChatGPT、Gemini），或貼給 Claude（它會用 HTML 做風格板），並附上素材截圖。AI 會給 2–3 張情緒板。不滿意就直接說要改哪裡，來回幾輪都可以；選定後說「就這個」，它會輸出定調紀錄。</p>
+      <p>把指令貼給能產生圖片的 AI（ChatGPT、Gemini），或貼給 Claude（它會用 HTML 呈現），並附上素材截圖。AI 會給一張情緒板，裡面並排 2–3 個網站首屏樣品：內容相同，風格不同。不滿意就直接說要改哪裡，來回幾輪都可以；選定後說「就這個」，它會輸出定調紀錄。</p>
       <div class="line"><button id="copyDirection" class="btn" type="button">複製定調指令</button><button id="copyDirectionData" class="chip" type="button">已安裝 Skill：只複製專案資料</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><button class="chip" type="button" data-skill="direction">下載定調 Skill ↓</button></div>
       <details><summary>預覽定調指令</summary><textarea id="directionTask" readonly rows="8" aria-label="定調指令"></textarea></details>
       <label class="field">貼回定調紀錄<textarea id="directionInput" rows="4" aria-describedby="directionValidation" placeholder="選定後對 AI 說「就這個」，把它輸出的定調紀錄貼在這裡…"></textarea></label>
@@ -752,7 +752,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
       <p id="directionState" role="status"></p>
       <ol class="output-steps">
         <li><b>開一個新對話</b><p>用高階模型：Claude Opus，或 ChatGPT、Gemini 的高階版本。新對話裡沒有被否決的情緒板，寫出來的提示詞比較乾淨。</p></li>
-        <li><b>貼上指令與附件</b><p>附上選定的情緒板，以及定調紀錄「借自」提到的素材截圖。</p></li>
+        <li><b>貼上指令與附件</b><p>附上情緒板圖片，以及定調紀錄「借自」提到的素材截圖。</p></li>
         <li><b>取得設計提示詞</b><p>它會先深度分析被借用的素材，再輸出一段可以整段複製的設計提示詞。</p></li>
       </ol>
       <div class="line"><button id="copyPromptTask" class="btn" type="button">複製寫提示詞指令</button><button id="copyPromptData" class="chip" type="button">已安裝 Skill：只複製專案資料</button><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><button class="chip" type="button" data-skill="prompt">下載提示詞 Skill ↓</button></div>
@@ -2096,7 +2096,7 @@ ${esc(context)}
   // Steps 4–5: two skills, two conversations. Finding a direction can take many rounds,
   // so the design prompt is written in a fresh conversation from the direction record alone.
   const SKILLS={
-    direction:{name:"atlas-style-direction",files:["SKILL.md"],lead:"請依下方規則進行「Atlas 風格定調」。從快速看素材和情緒板開始。"},
+    direction:{name:"atlas-style-direction",files:["SKILL.md"],lead:"請依下方規則進行「Atlas 風格定調」。從快速看素材和情緒板開始。情緒板是一張圖，並排幾個網站樣品。"},
     prompt:{name:"atlas-design-prompt",files:["SKILL.md","references/analysis.md","references/deliverable.md"],lead:"請依下方規則進行「Atlas 設計提示詞」。這是全新的對話，方向已經選定。"}
   };
   const skillFiles={},skillText={};
@@ -2234,7 +2234,7 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
       toast("先貼回定調紀錄，才能寫設計提示詞");location.hash="research";return;
     }
     if(full&&!skillText[key]){toast("讀不到 Skill 檔。請透過 http 網址開啟 Atlas 後再試");return}
-    copy(stylePrompt(key,full),key==="direction"?"已複製定調指令。"+attach:"已複製。貼進新的對話，並附上選定的情緒板");
+    copy(stylePrompt(key,full),key==="direction"?"已複製定調指令。"+attach:"已複製。貼進新的對話，並附上情緒板圖片");
   }
   on("#copyDirection",()=>copyStyle("direction",true));
   on("#copyDirectionData",()=>copyStyle("direction",false));
@@ -2891,9 +2891,9 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
         "",
         "第 4 步　風格定調",
         "   把 prompts/1-style-direction.txt 貼給能產生圖片的 AI，附上 references/ 裡的截圖。",
-        "   它會給 2–3 張情緒板。選定後把它輸出的定調紀錄貼回 Atlas（已貼回的話，這裡會有 atlas-direction 檔）。",
+        "   它會給一張情緒板，並排 2–3 個網站樣品。選定後把它輸出的定調紀錄貼回 Atlas（已貼回的話，這裡會有 atlas-direction 檔）。",
         "第 5 步　寫設計提示詞",
-        "   開新對話，把 prompts/2-design-prompt.txt 貼給高階模型，附上選定的情緒板與被借用的素材。尚未貼回定調紀錄時不會有這個檔。",
+        "   開新對話，把 prompts/2-design-prompt.txt 貼給高階模型，附上情緒板圖片與被借用的素材。尚未貼回定調紀錄時不會有這個檔。",
         "第 6 步　畫面與設計系統",
         "   把模型寫好的設計提示詞貼進 Claude Design 或 Google Stitch，附上 brand_assets/。它會產出桌機與手機畫面、DESIGN.md，並打包成 ZIP。",
         "   設計工具沒有產出 DESIGN.md 時，在同一個對話貼上 prompts/design-md-fallback.txt。",

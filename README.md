@@ -101,7 +101,7 @@
 - **色彩實驗室**：OKLCH 色相環、五種色彩和諧、角色分配、明度距離實驗、對比檢查
 - **六步專案工作流**：內容和視覺分開處理
   1. 說說你的想法 → 2. AI 訪談 → 3. 整理成 Brief：只談內容與行銷流程，不談 UI
-  4. 風格定調：收集參考網址與截圖，交給 AI 做 2–3 張情緒板，來回修改到選定，把「定調紀錄」貼回 Atlas（skill：`atlas/skills/atlas-style-direction`）
+  4. 風格定調：收集參考網址與截圖，交給 AI 做一張情緒板（並排 2–3 個網站樣品），來回修改到選定，把「定調紀錄」貼回 Atlas（skill：`atlas/skills/atlas-style-direction`）
   5. 寫設計提示詞：開新對話，讓高階模型深度分析被借用的素材，寫出完整的設計提示詞（skill：`atlas/skills/atlas-design-prompt`）
   6. 把設計提示詞貼進 Claude Design 或 Google Stitch，一次產出桌機、手機畫面與 DESIGN.md（依 [Stitch DESIGN.md 規格](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md)），匯出 ZIP 後回到「專案成果」預覽
 
