@@ -387,6 +387,16 @@ input[type=file]{max-width:100%;font-size:14px}
 .brief-followups{display:grid;gap:8px}
 .brief-followup small{display:block;margin-bottom:5px}
 .brief-followup textarea{margin-top:6px}
+.asset-plan-grid{display:grid;gap:12px;margin-top:12px}
+.asset-plan-card{border:1px solid var(--line);background:var(--raise);padding:16px;display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
+.asset-plan-card h4{font-size:18px;margin:0}
+.asset-plan-card p{margin:0}
+.asset-plan-card small{color:var(--dim)}
+.asset-plan-card select,.asset-plan-card input[type=file]{max-width:100%}
+.asset-plan-card img{width:min(100%,240px);max-height:160px;object-fit:contain;justify-self:start}
+.asset-plan-card video{width:min(100%,480px);max-height:300px}
+.asset-plan-card pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+#assetPlanStatus.fail{color:var(--bad)}
 @media(max-width:680px){.brief-summary{grid-template-columns:minmax(0,1fr)}}
 #tplPanel{margin-top:30px}
 #tplPanel h3{font-size:20px}
@@ -726,7 +736,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     <div id="refHome"><div class="block" id="refTools">
       <div class="line"><h3>我的參考素材</h3><small>網址提供研究線索，截圖保留你喜歡的畫面，品牌照片可以用在成品裡。</small></div>
       <form class="line" id="addUrl"><input type="url" id="url" required aria-label="作品網址" placeholder="https://…　產品 demo 或作品頁"><button class="btn">加入網址</button></form>
-      <div class="upload" id="upload"><label class="btn ghost" for="upFile">＋ 加入素材</label><input type="file" id="upFile" multiple accept="image/*,.pdf,.woff,.woff2,.ttf,.otf"><span>拖入圖片、PDF 或字型。檔案保存在此瀏覽器，下載設計包時會一併打包。</span></div>
+      <div class="upload" id="upload"><label class="btn ghost" for="upFile">＋ 加入素材</label><input type="file" id="upFile" multiple accept="image/*,.pdf,.woff,.woff2,.ttf,.otf,.mp4,.webm,.glb"><span>拖入圖片、PDF、字型、MP4、WebM 或 GLB。檔案保存在此瀏覽器，下載設計包時會一併打包。</span></div>
       <div class="line"><a href="#gallery">從 L1–L8 找網站 ↗</a><a href="#recipes">看風格配方 ↗</a><a href="#dna">DNA 拆解臺</a><a href="#color">色彩實驗室</a></div>
       <div class="line" id="favTools"></div>
       <details><summary>從 57 張站內範本挑選</summary><div class="search"><input id="refQ" type="search" placeholder="搜尋範本，如 glass、bento…" aria-label="搜尋範本"></div><div class="refpick" id="refPick"></div></details>
@@ -747,6 +757,17 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
   <section hidden class="zone wrap" id="generate">
     <div class="zone-head"><div><div class="eyebrow">STEP 5–6　Generate</div><h2>設計生成</h2></div>
     <p class="lede">方向定了。開一個新的對話，讓高階模型寫出完整的設計提示詞，再貼進設計工具，一次產出畫面與設計系統 DESIGN.md。</p></div>
+    <div class="block" id="assetStudio">
+      <div class="rowline"><h3>AI 素材工作臺</h3><small>有需要時使用</small></div>
+      <p>依內容 Brief 與選定風格，請 AI 規劃每個區塊需要的照片、影片或 3D 素材。已有品牌素材的專案可以直接使用下方第 5 步。</p>
+      <details id="assetTools"><summary>規劃及生成素材</summary>
+        <p>先複製素材規劃指令。將 AI 回傳的 JSON 貼回，選用素材匣中的成品或上傳生成結果。需要生圖時，用卡片上的指令交給圖片或影片工具。</p>
+        <div class="line"><button class="btn" id="copyAssetPlan" type="button">複製素材規劃指令</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a></div>
+        <label class="field">貼回素材規劃 JSON<textarea id="assetPlanInput" rows="4" aria-describedby="assetPlanStatus" placeholder="貼上 AI 回傳的 atlasAssets JSON…"></textarea></label>
+        <small id="assetPlanStatus" role="status"></small>
+        <div id="assetPlanCards" class="asset-plan-grid"></div>
+      </details>
+    </div>
     <div class="block output-guide">
       <h3><span class="stepno">STEP 5</span>寫出設計提示詞</h3>
       <p id="directionState" role="status"></p>
@@ -762,7 +783,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
       <h3><span class="stepno">STEP 6</span>產出畫面與 DESIGN.md</h3>
       <ol class="output-steps">
         <li><b>貼進設計工具</b><p>把設計提示詞整段貼進 Claude Design 或 Google Stitch，附上品牌素材。</p><div class="line"><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><a href="https://stitch.withgoogle.com/" target="_blank" rel="noopener">Stitch ↗</a></div></li>
-        <li><b>畫面與設計系統一起產出</b><p>提示詞已包含交付要求：先出桌機 1440 與手機 390 兩張畫面，再從畫面整理 DESIGN.md。</p></li>
+        <li><b>畫面、設計系統與交接規格</b><p>提示詞已包含交付要求：先出桌機 1440 與手機 390 兩張畫面，再整理 DESIGN.md 和各區塊的 HANDOFF.md 實作驗收規格。</p></li>
         <li><b>匯出 ZIP</b><p>請設計工具把成果打包成 ZIP，再到「專案成果」匯入。</p></li>
       </ol>
       <div class="line"><button id="researchZip" class="chip" type="button">下載設計包 .zip ↓</button></div>
@@ -883,6 +904,11 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
         <img id="outputImage" alt="" hidden>
       </div>
     </div>
+    <div class="block" id="buildHandoff">
+      <h3>交給 Claude Code</h3>
+      <p>解壓設計定稿，交給開發工具。從 Atlas 複製建置指令，它會附上當前 Brief 的主要行動、驗收條件與素材規劃。</p>
+      <div class="line"><button class="btn" id="copyBuildHandoff" type="button">複製實作交接指令</button><button class="chip" id="copyHandoffMd" type="button">複製需求交接草稿</button></div>
+    </div>
     <a href="#generate">← 設計生成</a>
   </section>
 
@@ -933,6 +959,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
 <script src="demo/pages.js"></script>
 <script src="vendor/markdown-it-15.1.0.min.js"></script>
 <script src="brief.js"></script>
+<script src="production.js"></script>
 <script>
 (() => {
   const IMG = "img/";
@@ -1361,6 +1388,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
 - **首版對象**：誰、在什麼情境
 - **核心價值**：為什麼選這個服務
 - **主要行動**：使用者要做什麼、完成後得到什麼
+- **驗收**：主要行動如何操作、看到什麼才算完成
 
 ### 頁面順序
 1. 區塊：這一區要讓訪客知道什麼
@@ -1376,13 +1404,13 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
 
 最後一行：要我把這一版整理成可以貼回 Atlas 的 Brief 嗎？`;
   const briefOutputRules=`## 匯出規格
-依共識整理產品策略與首版網站內容。strategy 記錄優先受眾、情境、定位與首版範圍。summary 寫一個清楚的專案目的。audiences 列出已知身分、動機與顧慮。只保留一個主要 CTA，次要行動有共識才加入。sections 按閱讀順序書寫必要內容與流程。value 記錄有依據的價值與信任證據。visual 只記品牌語氣與感受，例如形容詞和文案口吻，不寫配色、字體或版面。constraints 保留實作限制與經同意的假設，標記「（暫定）」。
+依共識整理產品策略與首版網站內容。strategy 記錄優先受眾、情境、定位與首版範圍。summary 寫一個清楚的專案目的。audiences 列出已知身分、動機與顧慮。只保留一個主要 CTA，次要行動有共識才加入。sections 按閱讀順序書寫必要內容與流程。acceptance 記錄學生確認的功能驗收條件，用「功能｜實際操作｜預期結果」描述，未知結果保留待確認。value 記錄有依據的價值與信任證據。visual 只記品牌語氣與感受，例如形容詞和文案口吻，不寫配色、字體或版面。constraints 保留實作限制與經同意的假設，標記「（暫定）」。
 
 materials 每項用 name、purpose、status 三個字串。references 每項用 url、note 兩個字串，僅放學生指定的 HTTP 或 HTTPS 網址。pending 最多三項，每項用 question、stage、material 三個字串。stage 只用 draft（影響首版）或 launch（上線前確認）。找不到對應素材時，material 留空。
 
 匯出前檢查 JSON 語法、欄位、型別、CTA 是否符合已確認流程，以及暫定與待確認事項是否有標記。未確認的產品、定價、供應、客戶、素材與營運承諾保留未知。修正格式時沿用已有的證據和決策。
 
-只輸出一個有效的 JSON 物件。atlasBrief 固定為整數 1，沿用下方欄位。siteType、summary、primaryCta、secondaryCta 為字串，strategy、audiences、value、sections、visual、constraints 為字串陣列。內容用繁體中文。無資料的欄位使用空字串或空陣列。
+只輸出一個有效的 JSON 物件。atlasBrief 固定為整數 1，沿用下方欄位。siteType、summary、primaryCta、secondaryCta 為字串，strategy、audiences、value、sections、acceptance、visual、constraints 為字串陣列。內容用繁體中文。無資料的欄位使用空字串或空陣列。
 
 ${JSON.stringify(briefFormat,null,2)}`;
   function interviewPrompt(context){
@@ -1405,7 +1433,7 @@ ${esc(context)}
     const files=project.refs.filter(ref=>fileKind(ref)&&(ref.asset||fileKind(ref)==="pdf"));
     const sections=[];
     if(files.length)sections.push("## Atlas 素材匣的檔案清單\n"+files.map(r=>{
-      const kind={pdf:"PDF",image:"圖片",font:"字型"}[fileKind(r)];
+      const kind=kindLabels[fileKind(r)];
       return `- ${fileName(r)}（${kind}${r.asset?"・我的品牌素材":"・資料"}）${r.note?"：我的備註「"+r.note+"」":""}`;
     }).join("\n"));
     return sections.length?"\n\n"+sections.join("\n\n"):"";
@@ -1525,7 +1553,7 @@ ${esc(context)}
       const list=key==="sections"?"ol":"ul";
       const contents=items.length===1?`<p>${esc(items[0])}</p>`:
         `<${list}>${items.map(item=>`<li>${esc(item)}</li>`).join("")}</${list}>`;
-      const group=["summary","strategy","audiences","primaryCta"].includes(key)?summary:details;
+      const group=["summary","strategy","audiences","primaryCta","acceptance"].includes(key)?summary:details;
       group.push(`<article><h4>${label}</h4>${contents}</article>`);
     }
     if(references.length)details.push(`<article><h4>Brief 裡的參考網址</h4><ul>${references.map(item=>
@@ -1986,13 +2014,18 @@ ${esc(context)}
     if(!n)return "";
     if(n.endsWith(".pdf"))return "pdf";
     if(/\.(woff2?|otf|ttf)$/.test(n))return "font";
+    if(/\.(mp4|webm)$/.test(n))return "video";
+    if(n.endsWith(".glb"))return "model";
     return "image";
   };
+  const kindLabels={...AtlasProduction.kinds,pdf:"PDF",font:"字型"};
   // How the AI should use each attached file. Text prompts cannot carry the files themselves.
   const fileUse={
     image:r=>r.asset?"可直接用在頁面的圖片，請描述內容並決定擺放位置":"請看圖中的"+(r.dims.map(d=>dims[DIMS.indexOf(d)]).join("、")||"版面與風格")+"，說明可以借用的做法",
     pdf:()=>"請閱讀 PDF 全文，摘錄品牌名稱、色彩、字體、文案、規格與限制，並標註頁碼",
-    font:()=>"字型檔，請在設計系統中指定為標題或內文字體"
+    font:()=>"字型檔，請在設計系統中指定為標題或內文字體",
+    video:r=>r.asset?"網站影片素材，依素材規劃指定區塊使用":"參考影片，研究已標註的動效",
+    model:r=>r.asset?"GLB 立體素材，依素材規劃指定區塊使用":"參考 GLB，研究形體與材質"
   };
   function researchAttachment(ref,index){
     if(!fileName(ref))return "";
@@ -2032,7 +2065,8 @@ ${esc(context)}
     const source=result.brief?applyBriefAnswers(result.brief,followupAnswers()):
       {...structuredClone(briefFormat),siteType:current().name};
     return {
-      source,refs,kind:result.kind,preferences:designPreferences(),
+      source,refs,kind:result.kind,preferences:designPreferences(),direction:parseDirection(),
+      assetPlan:AtlasProduction.parse(assetPlanState().raw),assetLinks:{...assetPlanState().links},assetApprovals:{...assetPlanState().approvals},
       draft:result.brief?"":briefText()
     };
   }
@@ -2111,14 +2145,14 @@ ${esc(context)}
     skillText[key]=[main.replace(/^---[\s\S]*?---\s*/,"").trim(),
       ...refs.map(([file,text])=>"---\n\n附錄 `"+file+"`\n\n"+text.trim())].join("\n\n");
   })).catch(()=>{});
-  function styleMaterials(){
-    return project.refs.map((r,i)=>{
+  function styleMaterials(refs=project.refs,missing=new Set()){
+    return refs.map((r,i)=>{
       const recipe=recipeById[r.recipeId],file=researchAttachment(r,i);
       const kind=recipe?"風格配方":r.asset?"我的品牌素材（頁面內容，不是風格參考）":
-        ({pdf:"PDF",font:"字型檔",image:"截圖"})[fileKind(r)]||"網址";
+        (fileKind(r)==="image"?"截圖":kindLabels[fileKind(r)])||"網址";
       const lines=[`${i+1}. ${r.name}｜${kind}`];
       if(r.url)lines.push("   網址："+r.url);
-      if(file)lines.push("   附件："+file);
+      if(file)lines.push("   附件："+(missing.has(i)?"待補 "+fileName(r):file));
       if(recipe)recipeGuidance(recipe).forEach(([label,value])=>lines.push(`   ${label}：${value}`));
       else if(!r.asset&&r.dims?.length)lines.push("   想借用："+r.dims.map(d=>dims[DIMS.indexOf(d)]).join("、"));
       if(r.observation)lines.push("   Atlas 觀察："+r.observation);
@@ -2145,18 +2179,114 @@ ${esc(context)}
     }
   }
   const directionReady=result=>result.kind==="direction"||result.kind==="text";
-  function styleProjectData(record=""){
+  function assetPlanState(){
+    const state=(project.assetPlans??={})[project.site]??={raw:"",links:{}};
+    state.approvals??={};
+    return state;
+  }
+  function resolvedAssets(snapshot,missing=new Set()){
+    if(snapshot.assetPlan.kind!=="plan")return [];
+    return snapshot.assetPlan.items.map(item=>{
+      const index=snapshot.refs.findIndex(ref=>ref.key===snapshot.assetLinks[item.id]&&ref.asset&&fileKind(ref)===item.kind);
+      const file=index>=0&&!missing.has(index)?researchAttachment(snapshot.refs[index],index):"";
+      return {...item,file,approved:!!file&&snapshot.assetApprovals[item.id]===snapshot.refs[index].key};
+    });
+  }
+  function handoffMarkdown(snapshot){
+    const direction=snapshot.direction;
+    const selected=direction.kind==="direction"?[direction.data.name,direction.data.summary,direction.data.motion].filter(Boolean).join(" · "):
+      direction.kind==="text"?direction.text:"";
+    return AtlasProduction.handoff(snapshot.source,snapshot.kind,selected,snapshot.assetPlan.kind==="plan"&&snapshot.assetPlan.items.length>0);
+  }
+  function styleProjectData(record="",snapshot=designSnapshot(),includePlan=false,missing=new Set(),zip=false){
+    const assets=includePlan&&snapshot.assetPlan.kind==="plan"?AtlasProduction.assetsMarkdown(resolvedAssets(snapshot,missing)):"";
     return ["# 專案資料",
       record?"## 定調紀錄（已選定，直接採用）\n"+record:"",
-      "## 素材清單\n"+styleMaterials(),
-      "## 內容 Brief（頁面內容以此為準）\n"+designDocuments(designSnapshot()).markdown.trim()
+      "## 素材清單\n"+styleMaterials(snapshot.refs,missing),
+      "## 內容 Brief（頁面內容以此為準）\n"+designDocuments(snapshot,missing,zip).markdown.trim(),
+      assets
     ].filter(Boolean).join("\n\n")+"\n";
   }
-  function stylePrompt(key,full=true){
-    const result=parseDirection();
-    const data=styleProjectData(key==="prompt"&&directionReady(result)?result.text:"");
+  function stylePrompt(key,full=true,snapshot=designSnapshot(),missing=new Set(),zip=false){
+    const result=snapshot.direction;
+    const data=styleProjectData(key==="prompt"&&directionReady(result)?result.text:"",snapshot,key==="prompt",missing,zip);
     return full?`${SKILLS[key].lead}\n\n${skillText[key]}\n\n---\n\n${data}`:`使用 ${SKILLS[key].name} skill。\n\n${data}`;
   }
+  function renderAssetPlan(snapshot){
+    const state=assetPlanState(),result=snapshot.assetPlan,input=$("#assetPlanInput");
+    if(document.activeElement!==input)input.value=state.raw;
+    const status=$("#assetPlanStatus");
+    status.classList.toggle("fail",result.kind==="invalid");
+    input.setAttribute("aria-invalid",String(result.kind==="invalid"));
+    const items=resolvedAssets(snapshot);
+    status.textContent=result.kind==="invalid"?result.error:result.kind==="plan"?`已備妥 ${items.filter(item=>item.file).length}／${items.length} 項素材`:"附上現有素材即可繼續設計。";
+    $("#assetPlanCards").innerHTML=items.map(item=>{
+      const refs=snapshot.refs.filter(ref=>ref.asset&&fileKind(ref)===item.kind);
+      const selected=refs.find(ref=>ref.key===snapshot.assetLinks[item.id]);
+      return `<article class="asset-plan-card" data-asset="${esc(item.id)}">
+        <div class="rowline"><h4>${esc(item.name)}</h4><small>${esc(item.section)} · ${AtlasProduction.kinds[item.kind]}</small></div>
+        <p>${esc(item.purpose)}</p><p>${esc(item.spec)}</p>
+        ${item.prompt?`<details><summary>查看生成提示詞</summary><pre>${esc(item.prompt)}</pre><button class="chip" type="button" data-asset-prompt>複製生成提示詞</button></details>`:""}
+        ${item.acceptance.length?`<details><summary>素材驗收</summary><ul>${item.acceptance.map(value=>`<li>${esc(value)}</li>`).join("")}</ul></details>`:""}
+        ${selected?.img?`<img src="${esc(selected.img)}" alt="${esc(item.name)} 的成品">`:""}
+        ${selected&&item.kind==="video"?`<button class="chip" data-asset-preview type="button">預覽影片</button><video controls preload="metadata" hidden></video>`:""}
+        <label class="field">選用素材匣成品<select data-asset-link aria-label="選用 ${esc(item.name)} 素材"><option value="">待補素材</option>${refs.map(ref=>`<option value="${esc(ref.key)}" ${selected===ref?"selected":""}>${esc(ref.name)}</option>`).join("")}</select></label>
+        <label class="field">上傳成品<input type="file" data-asset-upload accept="${AtlasProduction.accepts[item.kind]}" aria-label="上傳 ${esc(item.name)} 成品"></label>
+        ${selected?`<label><input type="checkbox" data-asset-approve ${item.approved?"checked":""}> 我已核對此成品符合用途與驗收條件</label>`:""}
+        <small>${selected?"已加入設計包 · "+esc(selected.name):"待提供 · "+(item.source==="generate"?"AI 生成":"現有素材")}</small>
+      </article>`;
+    }).join("");
+  }
+  on("#copyAssetPlan",()=>{
+    const snapshot=designSnapshot();
+    if(!directionReady(snapshot.direction))return toast("先完成風格定調，才能依方向規劃素材。");
+    copy(AtlasProduction.prompt(styleProjectData(snapshot.direction.text,snapshot)),"已複製素材規劃指令");
+  });
+  $("#assetPlanInput").oninput=e=>{
+    const state=assetPlanState();state.raw=e.target.value;state.approvals={};save(false);renderTask();
+  };
+  on("#assetPlanCards",e=>{
+    const button=e.target.closest("button"),card=e.target.closest("[data-asset]");
+    if(!button||!card)return;
+    if(button.hasAttribute("data-asset-preview")){
+      const ref=project.refs.find(ref=>ref.key===assetPlanState().links[card.dataset.asset]);
+      const video=card.querySelector("video");
+      if(ref?.data&&video){video.src=ref.data;video.hidden=false;button.hidden=true;}
+      return;
+    }
+    if(!button.hasAttribute("data-asset-prompt"))return;
+    const result=AtlasProduction.parse(assetPlanState().raw);
+    const item=result.items?.find(item=>item.id===card.dataset.asset);
+    if(item)copy(item.prompt,"已複製生成提示詞");
+  });
+  $("#assetPlanCards").onchange=async e=>{
+    const input=e.target,card=input.closest("[data-asset]");
+    if(!card)return;
+    const state=assetPlanState(),id=card.dataset.asset;
+    if(input.hasAttribute("data-asset-link")){
+      state.links[id]=input.value;delete state.approvals[id];save(false);renderTask();return;
+    }
+    if(input.hasAttribute("data-asset-approve")){
+      if(input.checked)state.approvals[id]=state.links[id];else delete state.approvals[id];
+      save(false);renderTask();return;
+    }
+    const file=input.files?.[0];
+    const item=AtlasProduction.parse(state.raw).items?.find(item=>item.id===id);
+    if(!file||!item)return;
+    if(uploadKind(file)!==item.kind){input.value="";return toast("請上傳符合規劃類型的檔案。");}
+    try{
+      const ref=await uploadReference(file);
+      ref.asset=true;ref.note=item.section+"｜"+item.purpose;
+      project.refs.push(ref);state.links[id]=ref.key;delete state.approvals[id];
+      refsChanged();renderTask();toast("素材已加入素材匣");
+    }catch{toast("無法讀取素材，請重試")}
+  };
+  on("#copyHandoffMd",()=>copy(handoffMarkdown(designSnapshot()),"已複製實作交接規格"));
+  on("#copyBuildHandoff",()=>{
+    const snapshot=designSnapshot();
+    const assets=resolvedAssets(snapshot);
+    copy(["請讀取我提供的設計定稿資料夾、README.md、DESIGN.md、HANDOFF.md 和核可畫面。依本案的需求與設計逐區實作、操作驗收並回報結果。最新確認的決策優先，遇到重要衝突請先確認。",handoffMarkdown(snapshot),assets.length?AtlasProduction.assetsMarkdown(assets):""].filter(Boolean).join("\n\n"),"已複製實作交接指令");
+  });
   // Fallback for design tools that did not return DESIGN.md with the screens.
   function designMdPrompt(inlineBrief=""){
     return `# Task
@@ -2165,6 +2295,7 @@ I have chosen one design direction. Write the design system for this website as 
 # Input
 - Use the desktop and mobile screens you designed in this conversation. If this is a new conversation, ask me to attach the final desktop and mobile screenshots before you start.
 - The content brief at the end of this prompt (or DESIGN_BRIEF.md if attached).
+- If available, read ASSETS.md and the draft HANDOFF.md, then update them to match the chosen screens and actual files.
 
 # Rules
 1. Measure, don't invent. Every value comes from the chosen screens. If a value cannot be read exactly, use the nearest consistent value and mark it 待確認 in the prose.
@@ -2189,6 +2320,7 @@ I have chosen one design direction. Write the design system for this website as 
 Keep the file names and relative paths the tool generates.
 - README.md at the root: system name, product, version, maintainer, entry points and features still to build. Mark unknowns as 待確認.
 - DESIGN.md at the root, as above, linking to the matching screens, components or files.
+- HANDOFF.md with the confirmed scope, primary action and acceptance conditions from the brief, plus per-section interaction triggers, states, timing or scroll stops, mobile and reduced-motion behavior. Identify unresolved decisions. Include ASSETS.md if a plan was provided and associate actual asset paths with their screens.
 - Screenshots of the final desktop and mobile screens, previews and source of the components actually used, brand assets and their licences. CSS tokens if available. If the team imports Figma Variables, also generate DTCG JSON from the same values.
 - Docs, component variants, CSS variables and screens must all describe the same version. Claude Code will read README.md and DESIGN.md first.
 ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
@@ -2212,7 +2344,7 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
     </div>`;
   }
   function renderTask(){
-    const result=parseDirection(),ready=directionReady(result);
+    const snapshot=designSnapshot(),result=snapshot.direction,ready=directionReady(result);
     const input=$("#directionInput");
     if(document.activeElement!==input)input.value=project.direction||"";
     const note=$("#directionValidation"),review=$("#directionReview");
@@ -2223,10 +2355,11 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
       result.kind==="text"?`<div class="brief-summary"><article><h4>已讀取文字版定調紀錄</h4><p>內容會原樣帶進寫提示詞的指令。</p></article></div>`:"";
     $("#directionState").innerHTML=ready?`已選定方向${result.kind==="direction"?"：<b>"+esc(result.data.name.trim())+"</b>":""}。指令會帶上這份定調紀錄、內容 Brief 與素材清單。`:
       `尚未貼回定調紀錄。先到<a href="#research">風格研究</a>完成風格定調。`;
-    $("#directionTask").value=skillText.direction?stylePrompt("direction"):"";
-    $("#task").value=skillText.prompt&&ready?stylePrompt("prompt"):"";
+    $("#directionTask").value=skillText.direction?stylePrompt("direction",true,snapshot):"";
+    $("#task").value=skillText.prompt&&ready?stylePrompt("prompt",true,snapshot):"";
+    renderAssetPlan(snapshot);
     const count=project.refs.filter(fileName).length;
-    $("#researchStatus").textContent="設計包會附上 Brief、兩份指令"+(ready?"、定調紀錄":"")+(count?"與 "+count+" 個素材檔。":"。加入素材後，檔案也會一併打包。");
+    $("#researchStatus").textContent="設計包會附上 Brief、交接草稿與設計指令"+(ready?"、定調紀錄":"")+(snapshot.assetPlan.kind==="plan"?"、素材規劃":"")+(count?"及 "+count+" 個素材檔。":"。加入素材後，檔案也會一併打包。");
   }
   function copyStyle(key,full){
     const attach=project.refs.some(fileName)?"記得附上素材截圖":"素材匣沒有截圖，AI 讀不到網址時會請你補";
@@ -2396,7 +2529,7 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
         </div><button class="x" aria-label="移除 ${esc(r.name)}">×</button>
       </div>`;
       return `<div class="chosen-item" data-i="${i}">
-      ${r.img?`<a href="${r.img}" download="${esc(r.upload?r.name:r.key+'.webp')}"><img src="${r.img}" alt="${esc(r.name)}">下載附圖 ↓</a>`:r.url?`<a target="_blank" rel="noopener" href="${esc(r.url)}">開啟 ↗</a>`:"<span>檔案</span>"}
+      ${r.img?`<a href="${r.img}" download="${esc(r.upload?r.name:r.key+'.webp')}"><img src="${r.img}" alt="${esc(r.name)}">下載附圖 ↓</a>`:r.data?`<button class="chip" data-ref-download>下載${kindLabels[fileKind(r)]} ↓</button>`:r.url?`<a target="_blank" rel="noopener" href="${esc(r.url)}">開啟 ↗</a>`:"<span>檔案</span>"}
       <div><div class="nm">${i+1} · ${esc(r.name)}</div>
         <div class="dims">${DIMS.map((d,j)=>chip(dims[j],"dim",d,r.dims.includes(d))).join("")}</div>
         ${r.observation?`<p class="recipe-observation">${esc(r.observation)}</p>`:""}
@@ -2440,6 +2573,9 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
   on("#chosen",e=>{
     const b=e.target.closest("button");if(!b)return;
     const i=+b.closest("[data-i]").dataset.i,r=project.refs[i],d=b.dataset.dim;
+    if(b.hasAttribute("data-ref-download")){
+      const link=document.createElement("a");link.href=r.data;link.download=fileName(r);link.click();return;
+    }
     if(b.hasAttribute("data-sample")){
       closeDrawer();learning=false;
       if(route==="color")renderStudio();else location.hash="color";
@@ -2452,12 +2588,20 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
   const readFile=f=>new Promise((resolve,reject)=>{
     const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(f);
   });
+  function uploadKind(file){
+    if(file.type.startsWith("image/")||/\.(jpe?g|png|webp|avif|gif|svg)$/i.test(file.name))return "image";
+    const kind=fileKind({upload:true,name:file.name});
+    return kind==="image"?"":kind;
+  }
+  async function uploadReference(file){
+    const kind=uploadKind(file),data=await readFile(file);
+    return {key:"upload"+Math.random(),upload:true,name:file.name,img:kind==="image"?data:"",data,dims:[kind==="video"?"Motion":"Imagery"],note:""};
+  }
   async function addFiles(files){
     for(const f of [...files]){
-      if(!f.type.startsWith("image/")&&!/\.(pdf|woff2?|otf|ttf)$/i.test(f.name)){toast("請選擇圖片、PDF 或字型");continue}
+      if(!uploadKind(f)){toast("請選擇圖片、PDF、字型、MP4、WebM 或 GLB");continue}
       try{
-        const data=await readFile(f);
-        project.refs.push({key:"upload"+Math.random(),upload:true,name:f.name,img:f.type.startsWith("image/")?data:"",data,dims:["Imagery"],note:""});
+        project.refs.push(await uploadReference(f));
       }catch{toast("無法讀取 "+f.name)}
     }
     refsChanged();
@@ -2467,7 +2611,11 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
   up.ondragover=e=>{e.preventDefault();up.classList.add("drag")};
   up.ondragleave=()=>up.classList.remove("drag");
   up.ondrop=e=>{e.preventDefault();up.classList.remove("drag");addFiles(e.dataTransfer.files)};
-  on("#copyTask",()=>copy(designMdPrompt(designDocuments(designSnapshot()).markdown),"已複製補救提示詞。貼到產出畫面的同一個對話"));
+  on("#copyTask",()=>{
+    const snapshot=designSnapshot();
+    const assets=resolvedAssets(snapshot);
+    copy(designMdPrompt([designDocuments(snapshot).markdown,handoffMarkdown(snapshot),assets.length?AtlasProduction.assetsMarkdown(assets):""].filter(Boolean).join("\n\n")),"已複製補救提示詞。貼到產出畫面的同一個對話");
+  });
 
 
   const lessons=[
@@ -2874,10 +3022,16 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
       const {brief,markdown}=designDocuments(snapshot,missing,true);
       if(brief)files["atlas-brief.json"]=JSON.stringify(brief,null,2)+"\n";
       files["DESIGN_BRIEF.md"]=markdown;
-      const slug=name=>name.replace(/^https?:\/\//,"").replace(/[^\w\u4e00-\u9fff-]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)||"reference";
-      const direction=parseDirection();
-      if(skillText.direction)files["prompts/1-style-direction.txt"]=stylePrompt("direction");
-      if(skillText.prompt&&directionReady(direction))files["prompts/2-design-prompt.txt"]=stylePrompt("prompt");
+      const direction=snapshot.direction;
+      const assets=resolvedAssets(snapshot,missing);
+      if(snapshot.assetPlan.kind==="plan"){
+        files["atlas-assets.json"]=JSON.stringify({atlasAssets:1,items:assets},null,2)+"\n";
+        files["ASSETS.md"]=AtlasProduction.assetsMarkdown(assets);
+      }
+      files["HANDOFF.md"]=handoffMarkdown(snapshot);
+      if(skillText.direction)files["prompts/1-style-direction.txt"]=stylePrompt("direction",true,snapshot,missing,true);
+      if(skillText.prompt&&directionReady(direction))files["prompts/2-design-prompt.txt"]=stylePrompt("prompt",true,snapshot,missing,true);
+      if(directionReady(direction))files["prompts/asset-plan.txt"]=AtlasProduction.prompt(styleProjectData(direction.text,snapshot,false,missing,true));
       if(directionReady(direction))files[direction.kind==="direction"?"atlas-direction.json":"atlas-direction.txt"]=direction.text+"\n";
       files["prompts/design-md-fallback.txt"]=designMdPrompt();
       files["README.txt"]=[
@@ -2888,14 +3042,17 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
         brief?"- DESIGN_BRIEF.md 與 atlas-brief.json：第 3 步確認的內容 Brief，兩者來自同一份資料。":
           "- DESIGN_BRIEF.md：內容需求草稿。回填格式正確的 Atlas Brief 後，設計包也會附上 atlas-brief.json。",
         "- references/：風格參考截圖。brand_assets/：可直接用在頁面的品牌素材。",
+        "- HANDOFF.md：依需求整理的建置與驗收草稿，定稿後由設計工具補足實際畫面的互動規格。",
+        ...(snapshot.assetPlan.kind==="plan"?["- ASSETS.md / atlas-assets.json：素材規劃與已附檔案的相對路徑。生成成品在 brand_assets/。"]:[]),
         "",
         "第 4 步　風格定調",
         "   把 prompts/1-style-direction.txt 貼給能產生圖片的 AI，附上 references/ 裡的截圖。",
         "   它會給一張情緒板，並排 2–3 個網站樣品。選定後把它輸出的定調紀錄貼回 Atlas（已貼回的話，這裡會有 atlas-direction 檔）。",
         "第 5 步　寫設計提示詞",
+        "   若需要額外的圖片、影片或 3D 素材，可先用 prompts/asset-plan.txt 規劃，再從 Atlas 素材工作臺加入成品。",
         "   開新對話，把 prompts/2-design-prompt.txt 貼給高階模型，附上情緒板圖片與被借用的素材。尚未貼回定調紀錄時不會有這個檔。",
         "第 6 步　畫面與設計系統",
-        "   把模型寫好的設計提示詞貼進 Claude Design 或 Google Stitch，附上 brand_assets/。它會產出桌機與手機畫面、DESIGN.md，並打包成 ZIP。",
+        "   把模型寫好的設計提示詞貼進 Claude Design 或 Google Stitch，附上 brand_assets/。請它依定稿產出 DESIGN.md、HANDOFF.md 並打包成 ZIP。",
         "   設計工具沒有產出 DESIGN.md 時，在同一個對話貼上 prompts/design-md-fallback.txt。",
         "   把 ZIP 匯入 Atlas 的「專案成果」。交給 Claude Code 時，交付整個解壓後的資料夾。",
         ...(skipped?["","需要手動補上的檔案："+skipped]:[])

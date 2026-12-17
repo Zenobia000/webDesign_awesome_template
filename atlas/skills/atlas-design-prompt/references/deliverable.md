@@ -25,5 +25,6 @@ Design the desktop and mobile screens first. Then, in this same conversation, wr
 Keep the file names and relative paths the tool generates.
 - README.md at the root: system name, product, version, maintainer, entry points and features still to build. Mark unknowns as 待確認.
 - DESIGN.md at the root, as above, linking to the matching screens, components or files.
+- HANDOFF.md with the confirmed page scope, primary action and acceptance conditions from the brief. For each actual interaction list section, trigger, initial/final state, duration or scroll stops, mobile and reduced-motion behavior, and the observable test. Keep pending decisions marked. Include ASSETS.md when provided, mapping each planned asset to its actual file or pending status.
 - Screenshots of the final desktop and mobile screens, previews and source of the components actually used, brand assets and their licences. CSS tokens if available. If the team imports Figma Variables, also generate DTCG JSON from the same values.
 - Docs, component variants, CSS variables and screens must all describe the same version. Claude Code will read README.md and DESIGN.md first.

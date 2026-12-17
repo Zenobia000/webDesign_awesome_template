@@ -51,6 +51,7 @@ description: 逐題訪談網站需求並產出 Atlas Brief（Atlas 第 2–3 步
 - **首版對象**：誰、在什麼情境
 - **核心價值**：為什麼選這個服務
 - **主要行動**：使用者要做什麼、完成後得到什麼
+- **驗收**：主要行動如何操作、看到什麼才算完成
 
 ### 頁面順序
 1. 區塊：這一區要讓訪客知道什麼
@@ -67,13 +68,13 @@ description: 逐題訪談網站需求並產出 Atlas Brief（Atlas 第 2–3 步
 最後一行：要我把這一版整理成可以貼回 Atlas 的 Brief 嗎？
 
 ## 匯出規格
-依共識整理產品策略與首版網站內容。strategy 記錄優先受眾、情境、定位與首版範圍。summary 寫一個清楚的專案目的。audiences 列出已知身分、動機與顧慮。只保留一個主要 CTA，次要行動有共識才加入。sections 按閱讀順序書寫必要內容與流程。value 記錄有依據的價值與信任證據。visual 只記品牌語氣與感受，例如形容詞和文案口吻，不寫配色、字體或版面。constraints 保留實作限制與經同意的假設，標記「（暫定）」。
+依共識整理產品策略與首版網站內容。strategy 記錄優先受眾、情境、定位與首版範圍。summary 寫一個清楚的專案目的。audiences 列出已知身分、動機與顧慮。只保留一個主要 CTA，次要行動有共識才加入。sections 按閱讀順序書寫必要內容與流程。acceptance 記錄學生確認的功能驗收條件，用「功能｜實際操作｜預期結果」描述，未知結果保留待確認。value 記錄有依據的價值與信任證據。visual 只記品牌語氣與感受，例如形容詞和文案口吻，不寫配色、字體或版面。constraints 保留實作限制與經同意的假設，標記「（暫定）」。
 
 materials 每項用 name、purpose、status 三個字串。references 每項用 url、note 兩個字串，僅放學生指定的 HTTP 或 HTTPS 網址。pending 最多三項，每項用 question、stage、material 三個字串。stage 只用 draft（影響首版）或 launch（上線前確認）。找不到對應素材時，material 留空。
 
 匯出前檢查 JSON 語法、欄位、型別、CTA 是否符合已確認流程，以及暫定與待確認事項是否有標記。未確認的產品、定價、供應、客戶、素材與營運承諾保留未知。修正格式時沿用已有的證據和決策。
 
-只輸出一個有效的 JSON 物件。atlasBrief 固定為整數 1，沿用下方欄位。siteType、summary、primaryCta、secondaryCta 為字串，strategy、audiences、value、sections、visual、constraints 為字串陣列。內容用繁體中文。無資料的欄位使用空字串或空陣列。
+只輸出一個有效的 JSON 物件。atlasBrief 固定為整數 1，沿用下方欄位。siteType、summary、primaryCta、secondaryCta 為字串，strategy、audiences、value、sections、acceptance、visual、constraints 為字串陣列。內容用繁體中文。無資料的欄位使用空字串或空陣列。
 
 ```json
 {
@@ -86,6 +87,7 @@ materials 每項用 name、purpose、status 三個字串。references 每項用 
   "secondaryCta": "",
   "value": [],
   "sections": [],
+  "acceptance": [],
   "visual": [],
   "constraints": [],
   "materials": [],

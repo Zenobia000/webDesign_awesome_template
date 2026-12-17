@@ -8,13 +8,14 @@
     ["secondaryCta", "次要行動"],
     ["value", "產品價值與信任依據"],
     ["sections", "頁面結構與行動流程"],
+    ["acceptance", "功能驗收條件"],
     ["visual", "品牌語氣與感受"],
     ["constraints", "限制與暫定決策"],
     ["materials", "已知素材"]
   ];
   const format = {
     atlasBrief: 1, siteType: "", summary: "", strategy: [], audiences: [],
-    primaryCta: "", secondaryCta: "", value: [], sections: [], visual: [],
+    primaryCta: "", secondaryCta: "", value: [], sections: [], acceptance: [], visual: [],
     constraints: [], materials: [], references: [], pending: []
   };
 

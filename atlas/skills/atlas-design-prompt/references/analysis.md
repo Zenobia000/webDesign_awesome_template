@@ -21,6 +21,8 @@ Write one prompt in English. All on-page copy stays in Traditional Chinese and c
 - Describe the page section by section in the brief's order. For each section give the layout, the exact copy from the brief (unknown numbers or dates written as 待確認), the imagery to generate or place (subject, composition, lighting, palette), and the components with hover / pressed / focus states.
 - Give concrete values for typography, color roles (hex), spacing, radius and shadows. Values from the direction record are used as given.
 - Describe motion: triggers, durations, easing, and a prefers-reduced-motion fallback.
+- When ASSETS is present, place its confirmed files in the matching sections and preserve the requested subject, composition and proportions. For unfinished media, show a clearly labeled placeholder and keep the missing specification. If scroll-linked storytelling is chosen, specify start/end states, key stop points, matching copy and mobile/static behavior.
+- Carry the confirmed acceptance conditions into the handoff. Describe the trigger, expected outcome and observable test of each primary interaction.
 - Ask for two frames: desktop 1440 px and mobile 390 px. On mobile the primary action must be visible on the first screen.
 - List what to avoid, taken from the direction record.
 - Borrow methods, not content: no logos, product names, copy or photos from the references.
