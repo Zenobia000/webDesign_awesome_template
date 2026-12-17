@@ -1,0 +1,134 @@
+name: Deploy Atlas to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "atlas/**"
+      - "styles/**"
+      - "index.html"
+      - "firebase.json"
+      - ".firebaserc"
+      - "scripts/build-site.sh"
+      - ".github/workflows/firebase-deploy.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "atlas/**"
+      - "styles/**"
+      - "index.html"
+      - "firebase.json"
+      - ".firebaserc"
+      - "scripts/build-site.sh"
+      - ".github/workflows/firebase-deploy.yml"
+  workflow_dispatch:
+
+# Only one deploy at a time per branch/PR; cancel superseded runs.
+concurrency:
+  group: firebase-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  id-token: write   # required for Workload Identity Federation OIDC
+  pull-requests: write  # required to comment preview URL on PRs
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  FIREBASE_PROJECT: sds-lab-prod-a52a1
+  # Must match "site" in firebase.json. The project's default site serves
+  # another product, so every command here names this site explicitly.
+  HOSTING_SITE: sds-design-atlas
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Skip PRs from forks — they cannot access WIF OIDC tokens anyway.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build site (allowlisted static files)
+        run: ./scripts/build-site.sh
+
+      - name: Verify firebase.json targets the dedicated site
+        run: |
+          SITE=$(jq -r '.hosting.site // empty' firebase.json)
+          if [ "$SITE" != "$HOSTING_SITE" ]; then
+            echo "::error::firebase.json hosting.site is '$SITE', expected '$HOSTING_SITE'. Deploy aborted so the project's default site is never overwritten."
+            exit 1
+          fi
+
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/420996909723/locations/global/workloadIdentityPools/github/providers/github
+          service_account: gh-actions-deploy@sds-lab-prod-a52a1.iam.gserviceaccount.com
+
+      - name: Create the hosting site on first run
+        run: |
+          if npx firebase-tools@latest hosting:sites:get "$HOSTING_SITE" --project "$FIREBASE_PROJECT" >/dev/null 2>&1; then
+            echo "Site $HOSTING_SITE exists."
+          else
+            npx firebase-tools@latest hosting:sites:create "$HOSTING_SITE" \
+              --project "$FIREBASE_PROJECT" --non-interactive
+          fi
+
+      # ─── Production deploy: only on push to main / manual dispatch ───
+      - name: Deploy to Firebase Hosting (production)
+        if: github.event_name != 'pull_request'
+        run: |
+          npx firebase-tools@latest deploy \
+            --only "hosting:$HOSTING_SITE" \
+            --project "$FIREBASE_PROJECT" \
+            --non-interactive \
+            --message "GH Actions ${{ github.sha }} on ${{ github.ref_name }}"
+
+      # ─── Preview deploy: PR → ephemeral channel that expires in 7 days ───
+      - name: Deploy to Firebase Hosting (PR preview channel)
+        if: github.event_name == 'pull_request'
+        id: preview
+        run: |
+          CHANNEL="pr-${{ github.event.number }}"
+          OUTPUT=$(npx firebase-tools@latest hosting:channel:deploy "$CHANNEL" \
+            --only "$HOSTING_SITE" \
+            --project "$FIREBASE_PROJECT" \
+            --expires 7d \
+            --non-interactive \
+            --json)
+          echo "$OUTPUT"
+          URL=$(echo "$OUTPUT" | jq -r '.result | to_entries[0].value.url // empty')
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview URL on PR
+        if: github.event_name == 'pull_request' && steps.preview.outputs.url != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const url = "${{ steps.preview.outputs.url }}";
+            const sha = context.sha.slice(0, 7);
+            const body = `🔥 **Firebase preview** for ${sha}: ${url}\n\n_Expires in 7 days. Pushes to this PR refresh the channel._`;
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.user.type === 'Bot' && c.body.startsWith('🔥 **Firebase preview**'));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                comment_id: existing.id, body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: context.issue.number, body,
+              });
+            }
