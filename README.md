@@ -1,186 +1,56 @@
-# UI Styles Showcase
+# Atlas：不會寫程式，也能做出一個好看的網站
 
-> 57 種現代 UI 設計風格的完整展示集，從 Minimalism 到 Gen Z Chaos，一次看完所有流行的 UI 設計趨勢。
+腦中有一家店、一個社團或一份作品集，想做成網站，卻卡在「不知道從哪開始」？
 
-![UI Styles](https://img.shields.io/badge/Styles-57-blue)
-![HTML](https://img.shields.io/badge/HTML-5-orange)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-CDN-38B2AC)
-![License](https://img.shields.io/badge/License-MIT-green)
+Atlas 帶你走一遍專業設計師的流程：先說清楚網站要講什麼，再找喜歡的參考網站、定出風格，最後交給 AI 做出真的能打開的網頁。寫程式的部分交給 AI，你負責決定它好不好看、對不對味。
 
-## 預覽
+## 三步開始
 
-每個風格都是一個獨立的 landing page，展示該設計風格的核心元素、配色、排版與互動效果。
+### 1. 下載這包專案
 
-## 風格列表
+在這個 GitHub 頁面按綠色的 **Code** → **Download ZIP**，下載後解壓縮，記得資料夾放在哪裡。
 
-### General Styles (1-19)
+### 2. 請 AI 幫你把專案跑起來
 
-| # | 風格名稱 | 說明 |
-|---|----------|------|
-| 01 | Minimalism | 極簡主義，少即是多 |
-| 02 | Neumorphism | 新擬態，柔和陰影與凸起效果 |
-| 03 | Glassmorphism | 玻璃擬態，毛玻璃透明效果 |
-| 04 | Dark Mode | 深色模式，護眼低對比 |
-| 05 | Gradient Mesh | 漸層網格，流體色彩 |
-| 06 | Claymorphism | 黏土擬態，3D 立體感 |
-| 07 | Aurora UI | 極光效果，夢幻漸層 |
-| 08 | Retro/Vintage | 復古風格，懷舊質感 |
-| 09 | Monochrome | 單色設計，黑白灰階 |
-| 10 | Maximalism | 極繁主義，豐富層次 |
-| 11 | Flat Design 2.0 | 扁平設計進化版 |
-| 12 | Material Design 3 | Google Material You |
-| 13 | Skeuomorphism | 擬物化設計，仿真質感 |
-| 14 | Frosted Glass | 霜化玻璃效果 |
-| 15 | Neon Glow | 霓虹發光效果 |
-| 16 | Paper/Card | 卡片式紙張質感 |
-| 17 | Duotone | 雙色調設計 |
-| 18 | Isometric | 等距 3D 插圖風格 |
-| 19 | Hand-drawn | 手繪塗鴉風格 |
+用 **Claude Code** 或 **Codex** 開啟剛剛解壓縮的資料夾，然後跟 AI 說：
 
-### Landing Page Styles (20-27)
+> 請閱讀 START-HERE.md，照著它幫我把專案跑起來。
 
-| # | 風格名稱 | 說明 |
-|---|----------|------|
-| 20 | Hero-Centric | 大圖主視覺為中心 |
-| 21 | Split Screen | 左右分割畫面 |
-| 22 | Video Background | 影片背景 |
-| 23 | Scroll-Driven | 捲動觸發動畫 |
-| 24 | Conversion-Focused | 轉換率優化設計 |
-| 25 | Interactive Demo | 互動式產品展示 |
-| 26 | Trust & Authority | 信任感與權威設計 |
-| 27 | Storytelling | 故事敘事型設計 |
+說明書是 [`START-HERE.md`](START-HERE.md)。AI 會自己完成啟動，最後給你兩個網址。過程中跳出要你允許的視窗，看一下內容再按同意。
 
-### BI/Analytics Styles (28-37)
+### 3. 打開兩個分頁，開始動手
 
-| # | 風格名稱 | 說明 |
-|---|----------|------|
-| 28 | Data-Dense Dashboard | 高密度數據儀表板 |
-| 29 | Heatmap & Density | 熱力圖與密度視覺化 |
-| 30 | Executive Summary | 高管摘要報表 |
-| 31 | Real-time Monitoring | 即時監控儀表板 |
-| 32 | Drill-Down Analytics | 層級式數據探索 |
-| 33 | Comparative Analytics | 比較分析 (YoY) |
-| 34 | Predictive Analytics | AI 預測分析 |
-| 35 | User Behavior Analytics | 用戶行為分析 |
-| 36 | Financial Analytics | 金融投資分析 |
-| 37 | Sales Intelligence | 銷售智慧儀表板 |
+| 分頁 | 網址 | 做什麼 |
+|---|---|---|
+| 工作坊講義 | `http://127.0.0.1:8000/02-website/guide/index.html` | 告訴你每一關要做什麼 |
+| Atlas 工作臺 | `http://127.0.0.1:8000/atlas/index.html` | 實際操作的地方 |
 
-### Modern Styles (38-57)
+從講義開始，照著一關一關做。今天的練習題是幫一家虛構的咖啡店「巷口烘豆所」做網站，做完你會有一個手機和電腦都能開的網站。
 
-| # | 風格名稱 | 說明 |
-|---|----------|------|
-| 38 | Neubrutalism | 新野獸派，粗框高對比 |
-| 39 | Bento Box | 便當盒非對稱網格 |
-| 40 | Y2K Revival | 千禧年復古 |
-| 41 | Cyberpunk | 賽博龐克，霓虹未來 |
-| 42 | Organic/Biophilic | 有機自然風格 |
-| 43 | AI-Native | AI 原生介面設計 |
-| 44 | Memphis Revival | 80s 曼菲斯復興 |
-| 45 | Vaporwave | 蒸氣波美學 |
-| 46 | Dimensional Layering | 多層次景深設計 |
-| 47 | Exaggerated Minimalism | 極端極簡主義 |
-| 48 | Kinetic Typography | 動態字體設計 |
-| 49 | Parallax Storytelling | 視差滾動敘事 |
-| 50 | Swiss Modernism 2.0 | 瑞士現代主義 |
-| 51 | HUD/Sci-Fi | 科幻 HUD 介面 |
-| 52 | Pixel Art | 像素復古遊戲風 |
-| 53 | Bento Grids | 便當格網格系統 |
-| 54 | Neubrutalism v2 | 新野獸派進化版 |
-| 55 | Spatial UI | 空間運算介面 (Vision Pro) |
-| 56 | E-Ink/Paper | 電子墨水紙張風格 |
-| 57 | Gen Z Chaos | Z 世代混亂美學 |
+## 你會學到
 
-## Design Reference Atlas
+- **先想內容，再想好看。** 跟 AI 聊一聊，把網站要說什麼整理成一份清楚的需求。
+- **用眼睛學設計。** 57 種網站風格範本、DNA 拆解臺、色彩實驗室，點一點就看懂排版、配色和陰影在做什麼。
+- **讓 AI 照你的品味做事。** 把參考網站和風格整理成 AI 看得懂的指令，做出來的東西才會像你要的。
 
-`atlas/index.html` 是一個獨立的工具頁，整理自〈AI 時代的網站設計資源地圖〉：
+## 卡住了？
 
-- **地圖**：6 個工作步驟 × L1–L8 資源層的對照表，點步驟就知道該開哪些工具、跳到哪一區
-- **資源畫廊 L1–L8**：35 個資源依層分組，封面用各網站自己的 og:image，可搜尋與篩選
-- **風格配方**：7 種風格各挑 3 張 `styles/` 範本截圖並排，標註每張該看什麼
-- **DNA 拆解台**：八個維度的標註由即時量測頁面元素產生，位置與數值都對得上
-- **色彩實驗室**：OKLCH 色相環、五種色彩和諧、角色分配、明度距離實驗、對比檢查
-- **六步專案工作流**：內容和視覺分開處理
-  1. 說說你的想法 → 2. AI 訪談 → 3. 整理成 Brief：只談內容與行銷流程，不談 UI
-  4. 風格定調：收集參考網址與截圖，交給 AI 做一張情緒板（並排 2–3 個網站樣品），來回修改到選定，把「定調紀錄」貼回 Atlas（skill：`atlas/skills/atlas-style-direction`）
-  5. 寫設計提示詞：開新對話，讓高階模型深度分析被借用的素材，寫出完整的設計提示詞（skill：`atlas/skills/atlas-design-prompt`）
-  6. 把設計提示詞貼進 Claude Design 或 Google Stitch，一次產出桌機、手機畫面與 DESIGN.md（依 [Stitch DESIGN.md 規格](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md)），匯出 ZIP 後回到「專案成果」預覽
+| 狀況 | 怎麼辦 |
+|---|---|
+| 雙擊 HTML 檔，有些功能不能用 | 正常。請改用 AI 給你的 `http://` 網址開啟 |
+| 網址打不開 | 跟 AI 說「請照 START-HERE.md 再啟動一次」 |
+| 之前做的進度不見了 | 確認網址跟上次一樣，進度存在瀏覽器裡，換網址就看不到 |
+| 下課要關掉 | 回到 AI 執行伺服器的視窗按 Ctrl+C，或直接跟 AI 說「幫我關掉伺服器」 |
 
-Atlas 必須用 `http://` 網址開啟，雙擊 HTML 會讀不到 Skill 檔。啟動步驟見 [`docs/run-atlas.md`](docs/run-atlas.md)，可以整份交給 Claude Code 或 Codex 執行。
+## 這包裡有什麼
 
-封面與截圖由 `python atlas/scripts/capture_covers.py` 產生（需要 Pillow 與 Chrome），加 `--force` 重抓。
-
-文字版：[`docs/ai-web-design-resource-map.md`](docs/ai-web-design-resource-map.md)、懶人包：[`docs/quick-start.md`](docs/quick-start.md)
-
-## 技術特點
-
-- **純靜態 HTML** - 無需建置，直接部署
-- **Tailwind CSS CDN** - 使用 CDN 引入，無需 npm install
-- **Google Fonts** - 各風格搭配適合的字體
-- **響應式設計** - 支援桌面與行動裝置
-- **CSS 動畫** - 豐富的互動效果
-
-## 快速開始
-
-### 本地預覽
-
-```bash
-# 複製專案
-git clone https://github.com/joshhu/uitest.git
-
-# 進入資料夾
-cd uitest
-
-# 用瀏覽器開啟 index.html
-open index.html
-# 或
-xdg-open index.html  # Linux
-start index.html     # Windows
-```
-
-### 部署到 Netlify
-
-1. 前往 [Netlify Drop](https://app.netlify.com/drop)
-2. 拖放整個資料夾
-3. 完成！
-
-### 部署到 GitHub Pages
-
-1. Fork 此 repo
-2. 到 Settings → Pages
-3. Source 選擇 `main` branch
-4. 儲存後等待部署完成
-
-## 專案結構
-
-```
-uitest/
-├── index.html              # 首頁索引
-├── README.md               # 說明文件
-└── styles/
-    ├── 01-minimalism.html
-    ├── 02-neumorphism.html
-    ├── 03-glassmorphism.html
-    ├── ...
-    └── 57-gen-z-chaos.html
-```
-
-## 使用場景
-
-- **設計師** - 快速參考不同 UI 風格的實作方式
-- **開發者** - 學習 Tailwind CSS 各種設計技巧
-- **產品經理** - 與團隊溝通設計方向時的參考
-- **學習者** - UI/UX 設計入門的實例教材
-
-## 授權
-
-MIT License - 歡迎自由使用、修改與分享。
-
-## 致謝
-
-本專案使用 [ui-ux-pro-max](https://github.com/anthropics/claude-code) skill 作為設計參考資料庫。
+| 資料夾 | 內容 |
+|---|---|
+| `02-website/` | 咖啡店工作坊：講義、文案、照片、完成範例 |
+| `atlas/` | Atlas 工作臺本體與 AI 使用的 Skill |
+| `styles/` | 57 種網站風格範本 |
+| `docs/` | 設計資源地圖與懶人包，想深入再看 |
 
 ---
 
-<p align="center">
-  <sub>Built with ❤️ using Claude Code</sub>
-</p>
+MIT License，歡迎自由使用、修改與分享。
