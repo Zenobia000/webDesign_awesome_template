@@ -3120,6 +3120,11 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
     const size=parts=>parts.reduce((sum,x)=>sum+x.length,0);
     // Mark Unix as the origin so unzip preserves UTF-8 filenames.
     const madeBy=u16((3<<8)|20);
+    // A Unix origin makes unzip apply the external attributes as the file mode: rw-r--r-- regular file.
+    const fileMode=u32((0o100644<<16)>>>0);
+    const now=new Date();
+    const dosTime=u16((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1));
+    const dosDate=u16(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate());
     for(const [path,content] of Object.entries(files)){
       const name=encode.encode(path),data=typeof content==="string"?encode.encode(content):content;
       let crc=-1;
@@ -3127,8 +3132,9 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
         crc^=byte;
         for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
       }
-      const meta=[u16(20),u16(2048),u16(0),u16(0),u16(33),u32(~crc),u32(data.length),u32(data.length),u16(name.length),u16(0)];
-      directory.push(u32(0x02014b50),madeBy,...meta,new Uint8Array(10),u32(size(body)),name);
+      const meta=[u16(20),u16(2048),u16(0),dosTime,dosDate,u32(~crc),u32(data.length),u32(data.length),u16(name.length),u16(0)];
+      // Comment length, disk number and internal attributes are zero; external attributes carry the mode.
+      directory.push(u32(0x02014b50),madeBy,...meta,u16(0),u16(0),u16(0),fileMode,u32(size(body)),name);
       body.push(u32(0x04034b50),...meta,name,data);
     }
     const count=u16(Object.keys(files).length);
@@ -3193,6 +3199,16 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
       if(skillText.asset&&directionReady(direction))files["prompts/asset-plan.txt"]=stylePrompt("asset",true,snapshot,missing,true);
       if(directionReady(direction))files[direction.kind==="direction"?"atlas-direction.json":"atlas-direction.txt"]=direction.text+"\n";
       files["prompts/design-md-fallback.txt"]=designMdPrompt();
+      // Describe only folders that were actually packed; URL-only references produce no files.
+      const packed=folder=>Object.keys(files).some(path=>path.startsWith(folder+"/"));
+      const hasReferences=packed("references"),hasBrandAssets=packed("brand_assets");
+      const folderLine=[
+        hasReferences?"references/：風格參考截圖。":"",
+        hasBrandAssets?"brand_assets/：可直接用在頁面的品牌素材。":""
+      ].join("");
+      const referenceShots=hasReferences?"，附上 references/ 裡的截圖。":
+        snapshot.referenceArchive?"，附上 atlas-reference-research.zip 裡 research/ 的截圖。":
+        "。素材清單只有網址、沒有截圖，請先完成參考研究並附上研究包 research/ 的截圖，或自行截圖後附上。";
       files["README.txt"]=[
         "Atlas 設計包",
         "",
@@ -3200,7 +3216,7 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
         "",
         brief?"- DESIGN_BRIEF.md 與 atlas-brief.json：第 3 步確認的內容 Brief，兩者來自同一份資料。":
           "- DESIGN_BRIEF.md：內容需求草稿。回填格式正確的 Atlas Brief 後，設計包也會附上 atlas-brief.json。",
-        "- references/：風格參考截圖。brand_assets/：可直接用在頁面的品牌素材。",
+        ...(folderLine?["- "+folderLine]:[]),
         "- HANDOFF.md：依需求整理的建置與驗收草稿，定稿後由設計工具補足實際畫面的互動規格。",
         ...(snapshot.referenceReport.trim()?["- REFERENCE_RESEARCH.md：供風格融合使用的實際研究摘要。"]:[]),
         ...(snapshot.referenceArchive?["- atlas-reference-research.zip：原始研究包，解壓後可查閱來源與截圖。research-notes/ 含逐來源的 DESIGN.md。"]:[]),
@@ -3209,14 +3225,14 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
         "",
         "第 4 步　參考研究與風格定調",
         "   需要完整研究網頁時，先在 Claude Code 或 Codex 中使用 prompts/0-reference-research.txt，產出 atlas-reference-research.zip，匯回 Atlas 視覺研究。",
-        "   把 prompts/1-style-direction.txt 貼給能產生圖片的 AI，附上 references/ 裡的截圖。",
+        "   把 prompts/1-style-direction.txt 貼給能產生圖片的 AI"+referenceShots,
         "   請先解壓縮，依素材清單將參考截圖實際附到對話。若 AI 只有文字資料，先補需要的渲染畫面。",
         "   確認參考後比較作品集式長頁設計提案。沒有直接生圖工具時，請 AI 輸出 MOODBOARD_PROMPT.md 和指定參考圖，再交給 Gemini 或 ChatGPT 生圖。選定後回 Atlas 上傳風格板、貼回定調紀錄。",
         "第 5 步　寫設計提示詞",
         "   若需要額外的圖片、影片或 3D 素材，可先用 prompts/asset-plan.txt 規劃，再從 Atlas 素材工作臺加入成品。",
         "   開新對話，把 prompts/2-design-prompt.txt 貼給高階模型，附上情緒板圖片與被借用的素材。尚未貼回定調紀錄時不會有這個檔。",
         "第 6 步　畫面與設計系統",
-        "   把模型寫好的設計提示詞貼進 Claude Design 或 Google Stitch，附上 brand_assets/。請它依定稿產出 DESIGN.md、HANDOFF.md 並打包成 ZIP。",
+        "   把模型寫好的設計提示詞貼進 Claude Design 或 Google Stitch，"+(hasBrandAssets?"附上 brand_assets/。":"有 Logo 或產品照時一併附上。")+"請它依定稿產出 DESIGN.md、HANDOFF.md 並打包成 ZIP。",
         "   設計工具沒有產出 DESIGN.md 時，在同一個對話貼上 prompts/design-md-fallback.txt。",
         "   把 ZIP 匯入 Atlas 的「專案成果」。交給 Claude Code 時，交付整個解壓後的資料夾。",
         ...(skipped?["","需要手動補上的檔案："+skipped]:[])
