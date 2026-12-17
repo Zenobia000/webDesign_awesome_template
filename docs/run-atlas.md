@@ -11,9 +11,9 @@
 
 ## 最快：直接用線上版
 
-老師已部署的網址：<https://sds-design-atlas.web.app/atlas/index.html>
+老師的正式站：<https://sds-design-atlas.web.app/atlas/index.html>
 
-能開就不用做下面的步驟。打不開、或要用自己改過的版本，再在本機啟動。
+AI 先檢查這個網址（`curl -s -o /dev/null -w "%{http_code}" <網址>`）。回應 `200` 就直接請學生用它，不用做下面的步驟。不是 `200`，或學生要用自己改過的版本，再在本機啟動。
 
 ## 本機啟動（AI 執行）
 
