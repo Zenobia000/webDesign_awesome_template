@@ -105,6 +105,8 @@
   5. 寫設計提示詞：開新對話，讓高階模型深度分析被借用的素材，寫出完整的設計提示詞（skill：`atlas/skills/atlas-design-prompt`）
   6. 把設計提示詞貼進 Claude Design 或 Google Stitch，一次產出桌機、手機畫面與 DESIGN.md（依 [Stitch DESIGN.md 規格](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md)），匯出 ZIP 後回到「專案成果」預覽
 
+Atlas 必須用 `http://` 網址開啟，雙擊 HTML 會讀不到 Skill 檔。啟動步驟見 [`docs/run-atlas.md`](docs/run-atlas.md)，可以整份交給 Claude Code 或 Codex 執行。
+
 封面與截圖由 `python atlas/scripts/capture_covers.py` 產生（需要 Pillow 與 Chrome），加 `--force` 重抓。
 
 文字版：[`docs/ai-web-design-resource-map.md`](docs/ai-web-design-resource-map.md)、懶人包：[`docs/quick-start.md`](docs/quick-start.md)
