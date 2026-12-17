@@ -234,12 +234,13 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
         <li>到 Atlas <b>風格研究</b>，展開「從 57 張站內範本挑選」，搜尋 <b>organic</b>，點選 Organic Biophilic。在加入的素材卡點選「顏色」，寫下「借米白背景和深綠按鈕，讓咖啡照片保持暖調」。也可以選自己找到的作品。</li>
         <li>按「加入素材」放入 <code>hero.jpg</code> 與 <code>roaster.jpg</code>，勾選兩張圖的 <b>我的品牌素材，可用於網頁</b>。範本截圖保持風格參考。</li>
         <li>在素材卡按「下載附圖」存下參考圖，再按 <b>複製定調指令</b>，貼給 ChatGPT、Gemini 或 Claude 並實際上傳截圖。也可下載素材與指令 ZIP，解壓後附上圖片。確認 AI 看到的畫面，再比較長頁設計提案。</li>
-        <li>選一版，說明它對咖啡店訪客有什麼幫助。例如「選 A。深綠按鈕在米白底好找，照片像店裡的自然光」。選定後保留該張情緒板，將 AI 輸出的 JSON 貼到 <b>貼回定調紀錄</b>。</li>
+        <li>選一版，說明它對咖啡店訪客有什麼幫助。例如「選 A。深綠按鈕在米白底好找，照片像店裡的自然光」。選定後用「加入選定的風格板」保存圖片，將 AI 輸出的 JSON 貼到 <b>貼回定調紀錄</b>。</li>
       </ol>
       <div class="actions"><a class="button" href="../../atlas/index.html#research" target="atlas-workshop">到 Atlas 風格研究 ↗</a></div>
       <details>
-        <summary>找不到參考或情緒板卡住</summary>
+        <summary>使用 Claude Code／Codex 研究網址與生圖</summary>
         <ul class="compact">
+          <li>想研究外部網址時，在 4B 下載資料包，解壓後開啟該資料夾，請 AI 閱讀 prompts/0-reference-research.txt 取得研究 ZIP，再匯回 Atlas。這堂課有站內截圖，可直接走 4C。若 AI 只產生 MOODBOARD_PROMPT.md，將它與指定截圖貼到 Gemini 或 ChatGPT 生圖。</li>
           <li>想看首屏的閱讀順序，開 <a href="../../atlas/index.html#dna" target="atlas-workshop">DNA 拆解臺</a>切換一種排版。想試照片配色，開 <a href="../../atlas/index.html#color" target="atlas-workshop">色彩實驗室</a>做一次取色。要找新案例，再開 <a href="../../atlas/index.html#gallery" target="atlas-workshop">資源 L1–L8</a>。</li>
           <li>圖片不好生成時，請 Claude 用 HTML 排出 A、B 兩張色票、字體和按鈕樣本，選完一樣可以請它輸出定調紀錄。</li>
         </ul>
@@ -268,7 +269,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
 
     <section class="section" id="s5">
       <div class="heading"><h2><span>Atlas 05</span>把方向寫成設計提示詞</h2><small>10 分鐘</small></div>
-      <details><summary>需要新的產品照片或影片嗎？</summary><p>若咖啡店還欠素材，可以在「設計生成」的素材工作臺規劃需要的圖片，複製生成指令並上傳成品。這堂課可以直接沿用課程照片。</p></details>
+      <details><summary>需要新的產品照片或影片嗎？</summary><p>若咖啡店還欠素材，可以在「設計生成」5A 的素材工作臺規劃需要的圖片，複製生成指令並上傳成品。這堂課可以直接沿用課程照片。</p></details>
       <ol class="steps">
         <li>到 Atlas <b>設計生成</b>，確認顯示「已選定方向」。按 <b>複製寫提示詞指令</b>。</li>
         <li>在 Claude 或其他聊天工具<b>另開一個對話</b>，貼上指令。附上選定的情緒板、定調紀錄「借自」的截圖，並附上已核對的咖啡店文案。可用較高能力的模型分析這些素材。</li>
@@ -279,7 +280,8 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
         <p>「下載設計包」會帶走 Brief、指令與附件。也可以直接用 Atlas 的複製按鈕。</p>
         <dl class="files">
           <dt><code>DESIGN_BRIEF.md</code></dt><dd>Atlas 整理好的需求。</dd>
-          <dt><code>atlas-direction.json</code></dt><dd>已選定並貼回的風格方向。</dd>
+          <dt><code>REFERENCE_RESEARCH.md</code></dt><dd>有使用研究工具時，保留實際的參考觀察。</dd>
+          <dt><code>atlas-direction.json</code> 與 <code>direction/</code></dt><dd>已貼回的風格方向與已上傳的風格板。</dd>
           <dt><code>prompts/2-design-prompt.txt</code></dt><dd>交給聊天 AI 寫設計提示詞的指令。</dd>
           <dt><code>references/</code>、<code>brand_assets/</code></dt><dd>參考圖及可用於網站的照片。選定的情緒板若還在 AI 對話，請自行存下。</dd>
         </dl>
@@ -292,7 +294,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
       <ol class="steps">
         <li>在 Claude 網頁版開 Design 畫布，貼入上一關的<b>設計提示詞</b>，附上咖啡照片與核對過的文案。有情緒板時也一起附上。</li>
         <li>看桌機和手機草稿。指定一處可驗收的修改，例如「手機首屏把『看本週豆單』移到主圖前，訪客先讀到按鈕」。</li>
-        <li>確認定稿和 <code>DESIGN.md</code> 一致。規範應可看出主按鈕顏色、標題字體、區塊間距與卡片樣式。缺規範時，到 Atlas「設計生成」展開 <b>設計工具沒有一併產出 DESIGN.md？</b>，複製補救提示詞貼回同一個設計對話。</li>
+        <li>確認定稿和 <code>DESIGN.md</code> 一致。規範應可看出主按鈕顏色、標題字體、區塊間距與卡片樣式。確認 HANDOFF.md 也有主要行動的驗收方式。缺規範時，到 Atlas「設計生成」展開 <b>設計工具沒有一併產出 DESIGN.md？</b>，複製補救提示詞貼回同一個設計對話。</li>
         <li>從設計畫布匯出定稿 ZIP。在 Atlas <b>專案成果</b> 選擇 ZIP，查看可預覽的畫面或檔案。保留這個 ZIP，下一關要交給 Claude Code。</li>
       </ol>
       <div class="actions">

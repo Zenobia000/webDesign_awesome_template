@@ -2,16 +2,6 @@
 (() => {
   const kinds = { image: "圖片", video: "影片", model: "3D 模型" };
   const accepts = { image: "image/*,.jpg,.jpeg,.png,.webp,.avif", video: ".mp4,.webm", model: ".glb" };
-  const example = {
-    atlasAssets: 1,
-    items: [{
-      id: "hero-image", section: "首屏", name: "主視覺", kind: "image",
-      source: "generate", purpose: "說明素材承載的產品訊息",
-      spec: "主體、構圖、比例、光線、格式",
-      prompt: "完整且符合定調紀錄的生成指令",
-      acceptance: ["可核對的素材驗收條件"]
-    }]
-  };
   const line = value => value.trim().replace(/\r?\n\s*/g, " ");
   function parse(raw) {
     const input = (raw || "").trim();
@@ -39,18 +29,6 @@
     } catch (error) {
       return { kind: "invalid", error: error instanceof SyntaxError ? "JSON 格式有誤，請貼上完整的素材規劃。" : error.message };
     }
-  }
-
-  function prompt(context) {
-    return [
-      "# 網頁素材規劃",
-      "依下方內容 Brief、定調紀錄與已備妥素材列出所需素材。現有品牌素材優先，只有確實缺少的素材才建議生成。靜態網站可以完全採用圖片；影片或 GLB 只在已選方向有相應需求時提出。先說清楚素材在頁面的區塊和用途，再選工具。維持本案產品、文字與已確認的品牌規範。",
-      "每項給出穩定 id、區塊、素材名稱、類型（image/video/model）、取得方式（existing/generate）、用途、可執行規格、完整生成提示詞與可測驗收條件。圖片規格含主體、比例、構圖、光線、留白及格式。影片含首尾畫面、時長、鏡頭及背景連續性，驗收時看連續畫面。3D 模型含實際參考角度、形體、材質及 GLB 交付。未確定的產品細節標待確認，不從參考站推測。",
-      "生成指令可採英文，其他內容用繁體中文。existing 的 prompt 可留空。清單可以為空。只輸出合法 JSON，使用下方結構。不要寫出虛構已完成的檔案。",
-      JSON.stringify(example,null,2),
-      "---",
-      context
-    ].join("\n\n");
   }
 
   function assetsMarkdown(items) {
@@ -85,5 +63,5 @@
       brief.pending.length ? "## 待確認事項\n"+brief.pending.map(item=>"- "+line(item.question)+"（"+item.stage+"）").join("\n") : ""
     ].filter(Boolean).join("\n\n")+"\n";
   }
-  globalThis.AtlasProduction = { kinds, accepts, parse, prompt, assetsMarkdown, handoff };
+  globalThis.AtlasProduction = { kinds, accepts, parse, assetsMarkdown, handoff };
 })();
