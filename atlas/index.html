@@ -671,7 +671,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     <ol>
       <li><b>進入網站，挑一個具體的作品</b><small>這是素材平台，首頁只是入口。點進某個元件、模板或頁面，找到你想參考的那一個。</small><a class="btn ghost" id="pickOpen" target="_blank" rel="noopener">開啟網站 ↗</a></li>
       <li><b>貼上那個作品的網址</b><input type="url" id="pickUrl" placeholder="https://…　作品頁的網址" aria-label="作品網址"></li>
-      <li><b>附上截圖或檔案</b><small>選填，但很推薦：截圖能讓 AI 看到你看到的畫面。</small>
+      <li><b>附上截圖或檔案</b><small>建議提供一張完整頁面與一、兩張你最喜歡的區塊，讓 AI 看得到構圖與設計細節。</small>
         <div id="pickDrop">貼上截圖（Ctrl+V）、拖入檔案，或 <label for="pickFile">選擇圖片／PDF</label><input type="file" id="pickFile" hidden multiple accept="image/*,.pdf"></div>
         <div id="pickFiles"></div></li>
       <li><b>喜歡它哪裡？</b><textarea id="pickNote" rows="2" placeholder="例如：卡片滑過時的光暈、Bento 格子的排列"></textarea></li>
@@ -740,13 +740,19 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
       <div class="line"><a href="#gallery">從 L1–L8 找網站 ↗</a><a href="#recipes">看風格配方 ↗</a><a href="#dna">DNA 拆解臺</a><a href="#color">色彩實驗室</a></div>
       <div class="line" id="favTools"></div>
       <details><summary>從 57 張站內範本挑選</summary><div class="search"><input id="refQ" type="search" placeholder="搜尋範本，如 glass、bento…" aria-label="搜尋範本"></div><div class="refpick" id="refPick"></div></details>
-      <p class="intro" id="analysisHint">素材是原料，不是方向。在每張卡片點亮想借用的面向，例如只借 1 號的字體、3 號的配色。標成品牌素材的檔案會直接用在頁面上。</p>
+      <p class="intro" id="analysisHint">貼網址後，可以直接在該素材卡補上截圖。點亮想借用的面向，例如字體或配色。品牌素材會用在自己的頁面。</p>
+      <details><summary>如何取得參考網站的完整畫面？</summary>
+        <p>在 Chrome 開啟實際作品，按 F12 → Ctrl+Shift+P（Mac 用 Command+Shift+P），搜尋 Capture full size screenshot 並下載 PNG。再為重要的首屏、商品區或報名區各截一張清楚的圖。</p>
+        <p>Pinterest 或設計作品集的參考圖也能加入素材匣。若你喜歡的是海報的展示方式，備註寫「只參考提案呈現」。一般網頁搜尋取得的資訊可能只有文字；請 AI 標明實際讀到的畫面。</p>
+      </details>
       <div id="chosen" class="chosen"></div>
     </div></div>
     <div class="block" id="directionBlock">
       <h3>風格定調</h3>
-      <p>把指令貼給能產生圖片的 AI（ChatGPT、Gemini），或貼給 Claude（它會用 HTML 呈現），並附上素材截圖。AI 會給一張情緒板，裡面並排 2–3 個網站首屏樣品：內容相同，風格不同。不滿意就直接說要改哪裡，來回幾輪都可以；選定後說「就這個」，它會輸出定調紀錄。</p>
+      <p>把指令和參考截圖一起交給 AI。先看它能否辨認實際的版面與重要細節，再比較兩個具有不同構圖、影像與頁面節奏的長頁設計方向。可在 ChatGPT、Gemini 以圖片呈現，也可在 Claude 中用可預覽 HTML 呈現。</p>
+      <small id="referenceEvidence" role="status"></small>
       <div class="line"><button id="copyDirection" class="btn" type="button">複製定調指令</button><button id="copyDirectionData" class="chip" type="button">已安裝 Skill：只複製專案資料</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><button class="chip" type="button" data-skill="direction">下載定調 Skill ↓</button></div>
+      <div class="line"><button class="chip" id="directionZip" type="button">下載素材與指令 ZIP ↓</button><small id="directionZipStatus" role="status">解壓縮，把對應的圖片實際附到 AI 對話。</small></div>
       <details><summary>預覽定調指令</summary><textarea id="directionTask" readonly rows="8" aria-label="定調指令"></textarea></details>
       <label class="field">貼回定調紀錄<textarea id="directionInput" rows="4" aria-describedby="directionValidation" placeholder="選定後對 AI 說「就這個」，把它輸出的定調紀錄貼在這裡…"></textarea></label>
       <small id="directionValidation" class="fail" role="status" hidden></small>
@@ -2008,6 +2014,10 @@ ${esc(context)}
   }
   const dims=["版面","字體","顏色","形狀","留白","主視覺","動效","元件"];
   const templateRef=(slug,keys=["Layout"])=>({key:slug,name:tplBy[slug].name,img:tplBy[slug].img,dims:keys,note:""});
+  function refDisplayName(ref){
+    if(!ref.url||ref.name!==ref.url)return ref.name;
+    try{const url=new URL(ref.url);return url.hostname+url.pathname;}catch{return ref.name;}
+  }
   const fileName=r=>r.file||(r.upload?r.name:r.img?r.key+".webp":"");
   const fileKind=r=>{
     const n=fileName(r).toLowerCase();
@@ -2130,7 +2140,7 @@ ${esc(context)}
   // Steps 4–5: two skills, two conversations. Finding a direction can take many rounds,
   // so the design prompt is written in a fresh conversation from the direction record alone.
   const SKILLS={
-    direction:{name:"atlas-style-direction",files:["SKILL.md"],lead:"請依下方規則進行「Atlas 風格定調」。從快速看素材和情緒板開始。情緒板是一張圖，並排幾個網站樣品。"},
+    direction:{name:"atlas-style-direction",files:["SKILL.md"],lead:"請依下方規則進行「Atlas 風格定調」。先確認實際可見的參考畫面，再做作品集式長頁設計提案。"},
     prompt:{name:"atlas-design-prompt",files:["SKILL.md","references/analysis.md","references/deliverable.md"],lead:"請依下方規則進行「Atlas 設計提示詞」。這是全新的對話，方向已經選定。"}
   };
   const skillFiles={},skillText={};
@@ -2150,9 +2160,11 @@ ${esc(context)}
       const recipe=recipeById[r.recipeId],file=researchAttachment(r,i);
       const kind=recipe?"風格配方":r.asset?"我的品牌素材（頁面內容，不是風格參考）":
         (fileKind(r)==="image"?"截圖":kindLabels[fileKind(r)])||"網址";
-      const lines=[`${i+1}. ${r.name}｜${kind}`];
+      const lines=[`${i+1}. ${refDisplayName(r)}｜${kind}`];
       if(r.url)lines.push("   網址："+r.url);
-      if(file)lines.push("   附件："+(missing.has(i)?"待補 "+fileName(r):file));
+      if(file)lines.push("   附件："+(missing.has(i)?"待補 "+fileName(r):file+"（原檔名 "+fileName(r)+"）"));
+      if(!r.asset&&r.img)lines.push("   視覺證據："+(missing.has(i)?"截圖待補":"此素材有截圖檔，請確認對話中實際收到並讀到它"));
+      else if(r.url&&!r.asset)lines.push("   視覺證據：網址線索；需確認是否能看到實際渲染頁面及區塊");
       if(recipe)recipeGuidance(recipe).forEach(([label,value])=>lines.push(`   ${label}：${value}`));
       else if(!r.asset&&r.dims?.length)lines.push("   想借用："+r.dims.map(d=>dims[DIMS.indexOf(d)]).join("、"));
       if(r.observation)lines.push("   Atlas 觀察："+r.observation);
@@ -2329,16 +2341,19 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
     const list=items=>items.length?"<ul>"+items.map(item=>"<li>"+item+"</li>").join("")+"</ul>":"<p>未提供</p>";
     const text=value=>typeof value==="string"?value.trim():"";
     const colors=Object.entries(data.colors||{}).filter(([,value])=>HEX.test(text(value)));
-    const type=Object.entries({標題:data.typography?.heading,內文:data.typography?.body,中文:data.typography?.cjk,
+    const type=Object.entries({版面:data.layout,標題:data.typography?.heading,內文:data.typography?.body,中文:data.typography?.cjk,
       圓角:data.shape?.radius,邊框:data.shape?.border,陰影:data.shape?.shadow,圖像:data.imagery,留白:data.density,動效:data.motion})
       .filter(([,value])=>text(value)).map(([label,value])=>`<b>${label}</b>　${esc(text(value))}`);
     const borrowed=(Array.isArray(data.borrowed)?data.borrowed:[]).filter(item=>text(item?.source)||text(item?.what))
-      .map(item=>`<b>${esc(text(item.source))}</b>　${esc(text(item.what))}`);
+      .map(item=>`<b>${esc(text(item.source))}</b>　${esc(text(item.what))}${text(item.evidence)?`<br><small>視覺依據 · ${esc(text(item.evidence))}</small>`:""}`);
+    const sections=(Array.isArray(data.sectionPlan)?data.sectionPlan:[]).filter(item=>text(item?.section)&&text(item?.composition))
+      .map(item=>`<b>${esc(text(item.section))}</b>　${esc(text(item.composition))}`);
     const avoid=(Array.isArray(data.avoid)?data.avoid:[]).map(text).filter(Boolean).map(esc);
     return `<div class="brief-summary">
       <article><h4>${esc(data.name.trim())}</h4><p>${esc(text(data.summary))}</p>
         ${colors.length?`<span class="strip">${colors.map(([,value])=>`<i style="background:${value}"></i>`).join("")}</span><small>${colors.map(([key,value])=>esc(key)+" "+value.toUpperCase()).join("　")}</small>`:""}</article>
       <article><h4>字體、形狀與氛圍</h4>${list(type)}</article>
+      ${sections.length?`<article><h4>頁面構圖</h4>${list(sections)}</article>`:""}
       <article><h4>借自</h4>${list(borrowed)}</article>
       <article><h4>不要</h4>${list(avoid)}</article>
     </div>`;
@@ -2356,13 +2371,18 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
     $("#directionState").innerHTML=ready?`已選定方向${result.kind==="direction"?"：<b>"+esc(result.data.name.trim())+"</b>":""}。指令會帶上這份定調紀錄、內容 Brief 與素材清單。`:
       `尚未貼回定調紀錄。先到<a href="#research">風格研究</a>完成風格定調。`;
     $("#directionTask").value=skillText.direction?stylePrompt("direction",true,snapshot):"";
+    const urls=new Set(project.refs.filter(ref=>ref.url&&!ref.asset).map(ref=>ref.url));
+    const pictured=new Set(project.refs.filter(ref=>ref.url&&ref.img&&!ref.asset).map(ref=>ref.url));
+    const images=project.refs.filter(ref=>ref.img&&!ref.asset).length;
+    const missing=[...urls].filter(url=>!pictured.has(url)).length;
+    $("#referenceEvidence").textContent=`已收 ${images} 張參考截圖。${missing?`有 ${missing} 個作品網址尚未附圖，可從素材卡補上。`:"請將對應圖片實際附到 AI 對話。"}`;
     $("#task").value=skillText.prompt&&ready?stylePrompt("prompt",true,snapshot):"";
     renderAssetPlan(snapshot);
     const count=project.refs.filter(fileName).length;
     $("#researchStatus").textContent="設計包會附上 Brief、交接草稿與設計指令"+(ready?"、定調紀錄":"")+(snapshot.assetPlan.kind==="plan"?"、素材規劃":"")+(count?"及 "+count+" 個素材檔。":"。加入素材後，檔案也會一併打包。");
   }
   function copyStyle(key,full){
-    const attach=project.refs.some(fileName)?"記得附上素材截圖":"素材匣沒有截圖，AI 讀不到網址時會請你補";
+    const attach=project.refs.some(ref=>ref.img&&!ref.asset)?"將素材截圖一併附到對話":"目前只有網址或文字，請 AI 確認能否查看渲染頁面";
     if(key==="prompt"&&!directionReady(parseDirection())){
       toast("先貼回定調紀錄，才能寫設計提示詞");location.hash="research";return;
     }
@@ -2504,7 +2524,7 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
       ...(first?{file:first.name,data:first.data,img:first.img}:{})});
     rest.forEach(f=>project.refs.push({...base,key:"pick"+Math.random(),name:r.name+" · "+f.name,url,file:f.name,data:f.data,img:f.img}));
     pickDialog.close();refsChanged();
-    toast(`已加入風格研究：${files.length?files.length+" 個檔案":"作品網址"}。可以繼續挑下一個。`);
+    toast(`已加入風格研究：${files.length?files.length+" 個檔案":"作品網址"}。可從素材卡補更多截圖。`);
   };
 
   function renderRefPick(){
@@ -2529,11 +2549,12 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
         </div><button class="x" aria-label="移除 ${esc(r.name)}">×</button>
       </div>`;
       return `<div class="chosen-item" data-i="${i}">
-      ${r.img?`<a href="${r.img}" download="${esc(r.upload?r.name:r.key+'.webp')}"><img src="${r.img}" alt="${esc(r.name)}">下載附圖 ↓</a>`:r.data?`<button class="chip" data-ref-download>下載${kindLabels[fileKind(r)]} ↓</button>`:r.url?`<a target="_blank" rel="noopener" href="${esc(r.url)}">開啟 ↗</a>`:"<span>檔案</span>"}
-      <div><div class="nm">${i+1} · ${esc(r.name)}</div>
+      ${r.img?`<a href="${r.img}" download="${esc(fileName(r))}"><img src="${r.img}" alt="${esc(r.name)}">下載附圖 ↓</a>`:r.data?`<button class="chip" data-ref-download>下載${kindLabels[fileKind(r)]} ↓</button>`:r.url?`<a target="_blank" rel="noopener" href="${esc(r.url)}">開啟 ↗</a>`:"<span>檔案</span>"}
+      <div><div class="nm">${i+1} · ${esc(refDisplayName(r))}</div>
         <div class="dims">${DIMS.map((d,j)=>chip(dims[j],"dim",d,r.dims.includes(d))).join("")}</div>
         ${r.observation?`<p class="recipe-observation">${esc(r.observation)}</p>`:""}
         <textarea rows="2" aria-label="參考 ${i+1} 偏好" placeholder="喜歡哪裡？例如，採用首屏照片的比例和方案卡的排列，保留自己的配色。">${esc(r.note)}</textarea>
+        ${r.url&&!r.asset?`<div class="line"><small>${r.img?"已附截圖":"視覺待確認"}</small>${r.img?`<a target="_blank" rel="noopener" href="${esc(r.url)}">看原作品 ↗</a>`:""}<button class="chip" data-ref-attach type="button">${r.img?"再補截圖":"補上截圖"}</button><input type="file" hidden multiple accept="image/*" data-ref-screenshots aria-label="為參考 ${i+1} 補截圖"></div>`:""}
         ${r.upload?`<label><input type="checkbox" data-flag="asset" ${r.asset?"checked":""}> 我的品牌素材，可用於網頁</label>`:""}
         ${r.img?`<div class="line ana"><button class="chip" data-sample>取色 →</button></div>`:""}
       </div><button class="x" aria-label="移除 ${esc(r.name)}">×</button></div>`;
@@ -2564,15 +2585,31 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
   $("#chosen").oninput=e=>{
     const r=project.refs[e.target.closest("[data-i]").dataset.i];
     if(e.target.type==="checkbox"){r[e.target.dataset.flag]=e.target.checked;refsChanged();return}
+    if(e.target.tagName!=="TEXTAREA")return;
     r.note=e.target.value;
     save();renderTask();
   };
-  $("#chosen").onchange=()=>{
+  $("#chosen").onchange=async e=>{
+    if(e.target.hasAttribute("data-ref-screenshots")){
+      const ref=project.refs[+e.target.closest("[data-i]").dataset.i];
+      const files=[...e.target.files];e.target.value="";
+      for(const file of files){
+        if(uploadKind(file)!=="image")continue;
+        try{
+          const data=await readFile(file);
+          if(!project.refs.includes(ref))return;
+          if(!ref.data&&!ref.img){Object.assign(ref,{file:file.name,data,img:data});}
+          else project.refs.push({key:"pick"+Math.random(),name:refDisplayName(ref)+" · "+file.name,url:ref.url,from:ref.from,dims:[...ref.dims],note:ref.note,file:file.name,data,img:data});
+        }catch{toast("無法讀取 "+file.name)}
+      }
+      refsChanged();return;
+    }
     if(db&&saveTimer)flush();
   };
   on("#chosen",e=>{
     const b=e.target.closest("button");if(!b)return;
     const i=+b.closest("[data-i]").dataset.i,r=project.refs[i],d=b.dataset.dim;
+    if(b.hasAttribute("data-ref-attach")){b.closest("[data-i]").querySelector("[data-ref-screenshots]").click();return;}
     if(b.hasAttribute("data-ref-download")){
       const link=document.createElement("a");link.href=r.data;link.download=fileName(r);link.click();return;
     }
@@ -3047,7 +3084,8 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
         "",
         "第 4 步　風格定調",
         "   把 prompts/1-style-direction.txt 貼給能產生圖片的 AI，附上 references/ 裡的截圖。",
-        "   它會給一張情緒板，並排 2–3 個網站樣品。選定後把它輸出的定調紀錄貼回 Atlas（已貼回的話，這裡會有 atlas-direction 檔）。",
+        "   請先解壓縮，依素材清單將參考截圖實際附到對話。若 AI 只有文字資料，先補需要的渲染畫面。",
+        "   確認參考後比較作品集式長頁設計提案，選定後貼回定調紀錄（已貼回的話，這裡會有 atlas-direction 檔）。",
         "第 5 步　寫設計提示詞",
         "   若需要額外的圖片、影片或 3D 素材，可先用 prompts/asset-plan.txt 規劃，再從 Atlas 素材工作臺加入成品。",
         "   開新對話，把 prompts/2-design-prompt.txt 貼給高階模型，附上情緒板圖片與被借用的素材。尚未貼回定調紀錄時不會有這個檔。",
@@ -3066,6 +3104,7 @@ ${inlineBrief?"\n# Content brief\n"+inlineBrief:""}`;
     }
   }
   on("#researchZip",e=>exportDesignKit(e.currentTarget,$("#researchStatus")));
+  on("#directionZip",e=>exportDesignKit(e.currentTarget,$("#directionZipStatus")));
   // Read the ZIP directory without expanding the whole archive or assuming a Claude export schema.
   async function readZipIndex(file){
     const invalid="無法讀取 ZIP 目錄。請確認這是完整的 ZIP 檔。";

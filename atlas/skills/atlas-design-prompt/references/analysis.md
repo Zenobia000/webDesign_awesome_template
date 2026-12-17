@@ -18,7 +18,7 @@ Finish with "The 3 decisions that make this direction work": the few choices tha
 Write one prompt in English. All on-page copy stays in Traditional Chinese and comes from the content brief. The prompt must:
 
 - Open with a short art direction: mood, the borrowed visual language, and why it suits this audience and brand tone.
-- Describe the page section by section in the brief's order. For each section give the layout, the exact copy from the brief (unknown numbers or dates written as 待確認), the imagery to generate or place (subject, composition, lighting, palette), and the components with hover / pressed / focus states.
+- Describe the page section by section in the brief's order, preserving the selected layout and sectionPlan. For each section give the layout, the exact copy from the brief (unknown numbers or dates written as 待確認), the imagery to generate or place (subject, composition, lighting, palette), and the components with hover / pressed / focus states. Distinguish actually observed reference visuals from text-only research and creative recommendations.
 - Give concrete values for typography, color roles (hex), spacing, radius and shadows. Values from the direction record are used as given.
 - Describe motion: triggers, durations, easing, and a prefers-reduced-motion fallback.
 - When ASSETS is present, place its confirmed files in the matching sections and preserve the requested subject, composition and proportions. For unfinished media, show a clearly labeled placeholder and keep the missing specification. If scroll-linked storytelling is chosen, specify start/end states, key stop points, matching copy and mobile/static behavior.

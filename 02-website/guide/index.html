@@ -233,7 +233,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
       <ol class="steps">
         <li>到 Atlas <b>風格研究</b>，展開「從 57 張站內範本挑選」，搜尋 <b>organic</b>，點選 Organic Biophilic。在加入的素材卡點選「顏色」，寫下「借米白背景和深綠按鈕，讓咖啡照片保持暖調」。也可以選自己找到的作品。</li>
         <li>按「加入素材」放入 <code>hero.jpg</code> 與 <code>roaster.jpg</code>，勾選兩張圖的 <b>我的品牌素材，可用於網頁</b>。範本截圖保持風格參考。</li>
-        <li>在素材卡按「下載附圖」存下參考圖，再按 <b>複製定調指令</b>，貼給 ChatGPT、Gemini 或 Claude 並附上參考截圖。看 2–3 張情緒板。情緒板會示範色票、字體和按鈕，幫你判斷網站該給什麼感覺。</li>
+        <li>在素材卡按「下載附圖」存下參考圖，再按 <b>複製定調指令</b>，貼給 ChatGPT、Gemini 或 Claude 並實際上傳截圖。也可下載素材與指令 ZIP，解壓後附上圖片。確認 AI 看到的畫面，再比較長頁設計提案。</li>
         <li>選一版，說明它對咖啡店訪客有什麼幫助。例如「選 A。深綠按鈕在米白底好找，照片像店裡的自然光」。選定後保留該張情緒板，將 AI 輸出的 JSON 貼到 <b>貼回定調紀錄</b>。</li>
       </ol>
       <div class="actions"><a class="button" href="../../atlas/index.html#research" target="atlas-workshop">到 Atlas 風格研究 ↗</a></div>
@@ -250,13 +250,15 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
   "atlasDirection": 1,
   "name": "暖白與森林綠",
   "summary": "自然光的烘豆店，用深色按鈕和清楚的豆單幫助手機訪客快速挑選。",
+  "layout": "首屏左文右圖，豆單用易掃讀的三張卡片，故事區以大照片搭配短文。手機先呈現主按鈕，再放照片。",
+  "sectionPlan": [{"section":"本週豆單","composition":"同一列商品卡清楚對齊品名、風味與價格；手機改為直式排列。"}],
   "colors": {"background":"#F8F5EE","surface":"#FFFDF8","text":"#211D17","muted":"#655C51","primary":"#243C2E","accent":"#8B3D25"},
   "typography": {"heading":"Noto Serif TC","body":"Noto Sans TC","cjk":"Noto Sans TC"},
   "shape": {"radius":"4–8px","border":"1px 暖灰線","shadow":"平面"},
   "imagery": "以課程提供的暖光咖啡豆及烘豆機照片為主。",
   "density": "首屏舒展，豆單適中。",
   "motion": "安靜，按鈕有清楚的互動回饋。",
-  "borrowed": [{"source":"Organic Biophilic","what":"暖白背景與深綠按鈕"}],
+  "borrowed": [{"source":"Organic Biophilic","what":"暖白背景與深綠按鈕","evidence":"42-organic-biophilic.webp 的首屏"}],
   "avoid": ["滿版折扣標籤會分散對豆單的注意力。"]
 }</pre>
         </div>
