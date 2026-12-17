@@ -8,205 +8,257 @@
 <style>
 :root {
   color-scheme: light;
-  --paper: #f8f5ee;
-  --surface: #fffdf8;
-  --ink: #211d17;
-  --muted: #655c51;
-  --line: #dcd4c7;
-  --soft: #eee8dc;
-  --green: #243c2e;
-  --faint-green: #e5ebe2;
-  --rust: #8b3d25;
-  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --paper: #f5f3ed; --surface: #fffdf8; --ink: #252c26; --muted: #686b61;
+  --line: #dedfd5; --green: #254b37; --soft: #e9eee7; --rust: #a04e2c;
   --sans: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 1.25rem; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.7 var(--sans); }
+html { scroll-padding-top: 18px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.65 var(--sans); }
+a { color: var(--green); text-underline-offset: .2em; }
+button, a, summary { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #b36433; outline-offset: 3px; }
+h1,h2,h3,p,ol,ul,figure { margin: 0; }
+h1,h2,h3 { line-height: 1.3; }
+code,pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
 img { display: block; max-width: 100%; }
-a { color: var(--rust); text-underline-offset: .22em; }
-a, button, summary, input { touch-action: manipulation; }
-:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
-h1, h2, h3, p, figure, ol, ul, dl { margin: 0; }
-h1, h2 { font-family: var(--serif); line-height: 1.16; }
-h3 { line-height: 1.35; }
-code { font: .9em ui-monospace, monospace; overflow-wrap: anywhere; }
-p, li, dd, pre { overflow-wrap: anywhere; }
-.wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
-.skip { position: absolute; top: -100px; left: 12px; padding: .5rem 1rem; background: var(--surface); z-index: 3; }
-.skip:focus { top: 12px; }
-.mast { border-bottom: 1px solid var(--line); }
-.mast-inner { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: .9rem; flex-wrap: wrap; padding-block: .45rem; }
-.mast b { font-size: .9rem; letter-spacing: .06em; }
-.mast a { font-size: .87rem; font-weight: 700; }
-.hero { display: grid; grid-template-columns: 1.04fr 1fr; gap: clamp(1.3rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 6vw, 4.5rem); }
-.eyebrow { color: var(--rust); font-weight: 750; font-size: .8rem; letter-spacing: .08em; }
-.hero h1 { font-size: clamp(2.55rem, 6vw, 4.8rem); letter-spacing: -.035em; margin-block: .55rem .9rem; }
-.hero h1 span { display: block; }
-.hero p:not(.eyebrow) { max-width: 34em; color: var(--muted); }
-.hero figure { position: relative; }
-.hero img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 3px; background: var(--soft); }
-.hero figcaption { color: var(--muted); margin-top: .5rem; font-size: .8rem; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin-top: 1rem; }
-.button, .copy {
-  min-height: 44px; display: inline-flex; justify-content: center; align-items: center;
-  padding: .48rem .9rem; border: 1px solid var(--green); border-radius: 4px;
-  background: var(--green); color: white; font: 700 .86rem/1.4 var(--sans);
-  text-decoration: none; cursor: pointer;
-}
-.button:hover { background: #162c20; }
-.button.secondary, .copy { background: var(--surface); color: var(--green); }
-.button.secondary:hover, .copy:hover { background: var(--faint-green); }
-.course { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3.1rem); border-top: 1px solid var(--line); padding-block: 1.75rem 5rem; }
-.toc { align-self: start; position: sticky; top: 1rem; }
-.toc p { font-weight: 750; }
-.toc output { font-size: .82rem; color: var(--muted); }
-.toc progress { width: 100%; height: 7px; display: block; accent-color: var(--green); margin: .5rem 0 .8rem; }
-.toc ol { list-style: none; padding: 0; }
-.toc a { display: grid; grid-template-columns: 1.9rem 1fr; align-items: center; min-height: 42px; padding: .25rem .4rem; color: var(--ink); border-bottom: 1px solid var(--line); text-decoration: none; font-size: .9rem; }
-.toc a:hover { background: var(--soft); }
-.toc a span { color: var(--rust); font-variant-numeric: tabular-nums; }
-.toc a[data-done] span { color: var(--green); font-size: 0; }
-.toc a[data-done] span::after { content: "✓"; font-size: .95rem; }
-.section { border: 1px solid var(--line); background: var(--surface); padding: clamp(1.1rem, 4vw, 2rem); border-radius: 6px; }
-.section + .section { margin-top: 1rem; }
-.section > * + * { margin-top: .85rem; }
-.section > .heading { margin-bottom: .95rem; }
-.heading { display: flex; gap: .75rem; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
-.heading h2 { font-size: clamp(1.55rem, 4vw, 2.15rem); }
-.heading h2 span { display: block; margin-bottom: .4rem; font: 750 .85rem/1 var(--sans); color: var(--rust); }
-.heading small { color: var(--muted); font-size: .83rem; }
-ol.steps, ul.compact { padding-inline-start: 1.3rem; }
-.steps li + li, .compact li + li { margin-top: .38rem; }
-.examples { display: grid; gap: .6rem; }
-.example {
-  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: center;
-  padding: .65rem .8rem; gap: .6rem; border: 1px solid var(--line); border-radius: 4px;
-}
-.example span { color: var(--muted); font-size: .85rem; font-weight: 700; }
-.example .copy { min-height: 40px; white-space: nowrap; }
-.note, .check { padding: .8rem .95rem; border-radius: 4px; }
-.note { background: var(--soft); }
-.check { background: var(--faint-green); color: #203427; display: flex; align-items: start; gap: .7rem; font-weight: 650; }
-.check input { accent-color: var(--green); flex: none; width: 1.15rem; height: 1.15rem; margin: .22em 0 0; }
-details { border-top: 1px solid var(--line); padding-top: .7rem; }
-details summary { cursor: pointer; font-weight: 720; }
-details > :not(summary) { margin-top: .6rem; }
-.snippet { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--paper); }
-.snippet-head { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; justify-content: space-between; padding: .6rem .8rem; border-bottom: 1px solid var(--line); background: var(--soft); }
-.snippet pre { margin: 0; padding: .85rem; white-space: pre-wrap; font: .91rem/1.65 var(--sans); }
-.prompt-label { font-size: .88rem; }
-.resources { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; padding-left: 0; list-style: none; }
-.files { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; row-gap: .4rem; align-items: baseline; }
-.files dt { font-weight: 700; }
-.files dd { margin: 0; color: var(--muted); }
-footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 1.4rem 2.5rem; font-size: .9rem; }
 [hidden] { display: none !important; }
-@media (max-width: 820px) {
-  .course { grid-template-columns: minmax(0, 1fr); }
-  .toc { position: static; }
-  .toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .7rem; }
+.wrap { width: min(1380px, calc(100% - 64px)); margin-inline: auto; }
+.skip { position: absolute; left: 16px; top: -100px; padding: .5rem 1rem; background: white; z-index: 5; }
+.skip:focus { top: 8px; }
+.mast { border-bottom: 1px solid var(--line); }
+.mast .wrap { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 750; }
+.mark { display: grid; place-items: center; width: 28px; height: 28px; background: var(--green); color: white; border-radius: 7px; font-size: 17px; }
+.mast a { font-size: 13px; font-weight: 650; }
+.intro { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 28px; padding-block: 20px 17px; }
+.eyebrow { font-size: 12px; font-weight: 700; color: var(--rust); letter-spacing: .06em; }
+h1 { font-family: var(--serif); font-size: clamp(28px,3vw,43px); letter-spacing: -.04em; margin: 3px 0 6px; }
+.intro p:not(.eyebrow) { color: var(--muted); }
+.project { display: flex; align-items: center; gap: 13px; }
+.project img { width: 108px; height: 78px; object-fit: cover; border-radius: 8px; }
+.project b { display: block; font-size: 14px; }
+.project a { font-size: 13px; }
+.prep { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin-bottom: 16px; }
+.prep summary { padding: 10px 15px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 650; list-style: none; }
+.prep summary::before { content: "+"; width: 19px; font-size: 20px; color: var(--green); }
+.prep[open] summary::before { content: "−"; }
+.prep summary small { color: var(--muted); font-weight: 400; margin-left: auto; }
+.prep-body { border-top: 1px solid var(--line); padding: 14px 18px; display: grid; gap: 12px; }
+.downloads { display: flex; flex-wrap: wrap; gap: 8px; }
+.downloads a, .file { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--soft); border-radius: 5px; font-size: 12px; font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
+.map { border: 1px solid var(--line); background: var(--surface); border-radius: 13px; padding: 14px; }
+.map-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+.map-head h2 { font-size: 19px; }
+.progress { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
+progress { width: 104px; height: 7px; accent-color: var(--green); }
+.map[data-collapsed] .phases { display: none; }
+.phases { display: grid; grid-template-columns: 1.05fr 1.25fr .88fr 1fr 1fr; gap: 18px; }
+.phase { min-width: 0; position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 9px; background: #f8f9f4; padding: 10px; }
+.phase:not(:last-child)::after { content: "→"; position: absolute; right: -18px; top: 15px; width: 17px; text-align: center; line-height: 1; color: #7b877a; font-size: 18px; }
+.phase.current { border-color: #72917d; background: #f0f5ee; }
+.phase h3 { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-bottom: 10px; }
+.phase h3 span { font: 700 11px/1.2 ui-monospace,monospace; color: var(--muted); }
+.phase ol { list-style: none; display: grid; gap: 5px; padding: 0; }
+.phase li { min-width: 0; }
+.phase li + li::before { content: "↓"; display: block; font: 11px/8px var(--sans); text-align: center; color: #a0a89b; }
+.node { display: grid; grid-template-columns: 27px minmax(0,1fr); gap: 5px; align-items: center; min-height: 34px; padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; background: white; text-decoration: none; color: var(--ink); }
+.node:hover { border-color: #9fac9d; }
+.node[aria-current=step] { border: 1.5px solid var(--green); box-shadow: 0 0 0 2px #dce8dc; background: #fff; }
+.node .num { font: 700 11px/1 var(--sans); color: #6c786c; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 5px; background: #f0f2ed; }
+.node[data-state=done] .num { color: white; background: var(--green); }
+.node[data-state=skipped] .num { color: var(--muted); background: #ecebe5; }
+.node .node-info { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+.node b { font-size: 12px; line-height: 1.35; font-weight: 650; }
+.tool { display: inline-flex; align-items: center; gap: 5px; color: var(--tool-ink); background: var(--tool-bg); border-radius: 4px; padding: 2px 6px; font-size: 11px; line-height: 1.5; font-weight: 750; white-space: nowrap; }
+[data-tool=atlas] { --tool-ink: #264daf; --tool-bg: #e8eeff; }
+[data-tool=chat] { --tool-ink: #654689; --tool-bg: #f0e8f9; }
+[data-tool=cli] { --tool-ink: #185b4d; --tool-bg: #dceee8; }
+[data-tool=design] { --tool-ink: #a14b2c; --tool-bg: #fae7da; }
+[data-tool=browser] { --tool-ink: #73561b; --tool-bg: #f5edcd; }
+.phase-output { display: flex; align-items: flex-start; gap: 6px; padding-top: 10px; margin-top: auto; font-size: 11px; line-height: 1.4; color: var(--muted); }
+.phase-output::before { content: "↳"; font-weight: 800; color: var(--green); }
+.workspace { margin-block: 18px 0; }
+.stepbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+.stepbar a { color: var(--muted); }
+.task { border: 1px solid var(--line); border-radius: 13px; background: var(--surface); overflow: hidden; }
+.task-head { display: flex; align-items: center; gap: 15px; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+.task-number { font: 700 26px/1 ui-monospace,monospace; padding: 11px; min-width: 54px; text-align: center; background: var(--soft); border-radius: 9px; color: var(--green); }
+.task-head h2 { font-size: clamp(21px,2.4vw,29px); }
+.task-head .tool { font-size: 12px; margin-left: auto; }
+.task-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(220px,28%); }
+.task-body { padding: 20px 24px; min-width: 0; }
+.task-body > * + * { margin-top: 13px; }
+.task-body h3, .handoff h3 { font-size: 13px; }
+.steps { list-style: none; padding: 0; counter-reset: actions; display: grid; gap: 9px; }
+.steps li { counter-increment: actions; display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 9px; align-items: baseline; }
+.steps li::before { content: counter(actions); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: var(--green); background: var(--soft); font-size: 12px; font-weight: 750; }
+.steps li > div { min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.button, .copy, .minor { display: inline-flex; justify-content: center; align-items: center; gap: 6px; border: 1px solid var(--green); padding: 8px 14px; min-height: 42px; background: var(--green); border-radius: 7px; color: white; font: 650 13px/1.35 var(--sans); text-decoration: none; cursor: pointer; }
+.button:hover { background: #173626; }
+.button.secondary,.copy,.minor { background: var(--surface); color: var(--green); border-color: #b7c3b5; }
+.button.secondary:hover,.copy:hover,.minor:hover { background: var(--soft); }
+.copy { min-height: 34px; padding: 5px 10px; font-size: 12px; }
+.example { display: grid; grid-template-columns: 40px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.example:first-child { border-top: 1px solid var(--line); }
+.example span { color: var(--muted); font-weight: 700; }
+.examples { background: #f7f8f3; border-radius: 7px; }
+.details { border-top: 1px solid var(--line); padding-top: 9px; font-size: 13px; color: var(--muted); }
+.details summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.details > :not(summary) { margin-top: 9px; }
+.details ul { padding-left: 1.3rem; }
+.snippet { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--paper); }
+.snippet-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 10px; font-size: 12px; background: #ebece5; }
+.snippet pre { margin: 0; padding: 10px; font-size: 12px; line-height: 1.6; white-space: pre-wrap; max-height: 360px; overflow: auto; }
+.prompt-details { padding: 8px 10px; border-top: 0; }
+.handoff { min-width: 0; background: #eff2eb; border-left: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.handoff p { font-size: 13px; color: var(--muted); margin-top: 5px; overflow-wrap: anywhere; }
+.handoff .output { border-top: 1px solid #d3dcd0; padding-top: 13px; }
+.handoff .output h3 { color: var(--green); }
+.handoff code { display: block; max-width: 100%; font-size: 12px; color: var(--green); margin-top: 6px; padding: 8px; border: 1px solid #d2dcd0; border-radius: 6px; background: var(--surface); }
+.handoff .next { font-size: 12px; color: var(--muted); border-top: 1px dashed #becbbd; padding-top: 12px; margin-top: auto; }
+.handoff .next b { display: block; color: var(--ink); margin-top: 4px; }
+.note { padding: 9px 12px; background: #f1eee2; border-radius: 6px; font-size: 13px; }
+.task-foot { background: #fffdf8; border-top: 1px solid var(--line); padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.task-foot .advance { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.task-foot .minor { border-color: transparent; }
+.task-foot .minor:disabled { opacity: .4; cursor: default; }
+.task-foot .undo { border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; min-height: 40px; font: inherit; font-size: 12px; }
+.finish { background: var(--green); color: white; border-radius: 9px; padding: 14px 18px; margin-top: 15px; }
+.finish a { color: white; }
+footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 12px; padding-block: 20px 36px; }
+@media(max-width:1080px) {
+  .wrap { width: calc(100% - 36px); }
+  .phases { gap: 12px; grid-template-columns: 1fr 1.15fr .85fr 1fr 1fr; }
+  .phase { padding: 8px; }
+  .phase:not(:last-child)::after { right: -13px; width: 12px; font-size: 15px; }
+  .node .node-info { flex-direction: column; gap: 2px; }
 }
-@media (max-width: 580px) {
-  .wrap { width: calc(100% - 28px); }
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .hero img { aspect-ratio: 16 / 8; }
-  .example { grid-template-columns: minmax(0, 1fr) auto; }
-  .example span { grid-column: 1 / -1; }
-  .files { grid-template-columns: minmax(0, 1fr); }
-  .files dd + dt { margin-top: .32rem; }
+@media(max-width:820px) {
+  .intro { grid-template-columns: minmax(0,1fr); gap: 13px; padding-block: 20px 15px; }
+  .project img { width: 68px; height: 50px; }
+  .map { padding: 12px; }
+  .map-head { margin-bottom: 0; flex-wrap: wrap; gap: 8px; }
+  .map-toggle { display: inline-flex; }
+  .map .phases { margin-top: 12px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .map .phase::after { display: none; }
+  .map .node .node-info { flex-direction: row; }
+  .task-grid { grid-template-columns: minmax(0,1fr); }
+  .handoff { border-left: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; }
+  .handoff .output { border-top: 0; padding-top: 0; }
+  .handoff .next { grid-column: 1/-1; }
+  .task-head,.task-body,.task-foot { padding: 15px 16px; }
+  .task-head { flex-wrap: wrap; gap: 8px; }
+  .task-head .tool { margin-left: 0; }
+}
+@media(max-width:460px) {
+  .wrap { width: calc(100% - 24px); }
+  .mast .wrap { min-height: 52px; }
+  .intro p:not(.eyebrow) { font-size: 13px; }
+  .prep summary { flex-wrap: wrap; gap: 5px; }
+  .prep summary small { margin-left: 24px; }
+  .map-head h2 { font-size: 16px; }
+  .progress { gap: 5px; }
+  progress { width: 52px; }
+  .map-toggle { padding: 5px 8px; min-height: 34px; font-size: 12px; }
+  .example { grid-template-columns: minmax(0,1fr) auto; }
+  .example span { grid-column: 1/-1; }
+  .task-foot .advance { width: 100%; }
+  .task-foot .advance .button { flex: 1; }
+  .task-number { font-size: 20px; min-width: 46px; }
+  .task-head h2 { font-size: 20px; }
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#before">跳到課堂步驟</a>
-<header class="mast"><div class="mast-inner wrap">
-  <b>ATLAS 建站工作坊</b>
-  <a href="../../atlas/index.html#start" target="atlas-workshop">開啟 Atlas ↗</a>
-</div></header>
-
-<div class="hero wrap">
-  <div>
-    <p class="eyebrow">課堂案例 · 約 100 分鐘</p>
-    <h1>替巷口烘豆所<span>做一頁網站</span></h1>
-    <p>讓下班後想在家沖咖啡的人快速找到本週豆單。從 Atlas 釐清需求、在 Claude Design 看畫面，再用 Claude Code 做出手機也能操作的網站。</p>
-    <div class="actions">
-      <a class="button" href="#before">開始上課 ↓</a>
-      <a class="button secondary" href="../starter/examples/coffee-website.html" target="_blank" rel="noopener">看完成範例 ↗</a>
-    </div>
+<a class="skip" href="#workspace">跳到目前操作</a>
+<header class="mast"><div class="wrap"><div class="brand"><span class="mark" aria-hidden="true">A</span> ATLAS 建站工作坊</div><a href="../../atlas/index.html#start" target="atlas-workshop">開啟 Atlas ↗</a></div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><p class="eyebrow">咖啡店案例 · 約 100 分鐘</p><h1>巷口烘豆所｜建站操作地圖</h1><p>跟著亮起的步驟操作。每完成一項，回到這裡，按「完成，下一步」。</p></div>
+    <div class="project"><img src="../starter/assets/hero.jpg" alt="咖啡豆與金屬量勺"><div><b>今天的完成品</b><a href="../starter/examples/coffee-website.html" target="_blank" rel="noopener">看完成範例 ↗</a></div></div>
   </div>
-  <figure>
-    <img src="../starter/assets/hero.jpg" alt="金屬量勺放在一盤剛烘好的咖啡豆上" fetchpriority="high">
-    <figcaption>巷口烘豆所為虛構店家。<a href="../starter/assets/README.md">照片來源與授權</a></figcaption>
-  </figure>
-</div>
-
-<div class="course wrap">
-  <aside class="toc">
-    <nav aria-label="課堂進度">
-      <p>課堂進度</p>
-      <output id="progress-text" aria-live="polite">完成 0／7 步</output>
-      <progress id="progress-bar" value="0" max="7" aria-label="已完成的步驟"></progress>
-      <ol>
-        <li><a href="#before"><span>·</span>課前準備</a></li>
-        <li><a href="#s1"><span>01</span>說說你的想法</a></li>
-        <li><a href="#s2"><span>02</span>AI 訪談</a></li>
-        <li><a href="#s3"><span>03</span>整理成 Brief</a></li>
-        <li><a href="#s4"><span>04</span>風格研究與定調</a></li>
-        <li><a href="#s5"><span>05</span>寫設計提示詞</a></li>
-        <li><a href="#s6"><span>06</span>畫面與設計規範</a></li>
-        <li><a href="#build"><span>07</span>實作與驗收</a></li>
-      </ol>
-    </nav>
-  </aside>
-  <main id="course">
-    <section class="section" id="before">
-      <div class="heading"><h2>課前準備</h2><small>5 分鐘</small></div>
-      <ol class="steps">
-        <li>保留這份講義在一個分頁。講義中的 Atlas 連結會使用同一個工作分頁，請在那裡接續操作。</li>
-        <li>備妥 Claude 網頁版和 Claude Code。如果是助教提供的工作區，先確認能開啟 Design 畫布與本機資料夾。</li>
-        <li>將 <a href="../starter/examples/content-coffee.md" download>咖啡店文案</a>、<a href="../starter/assets/hero.jpg" download>咖啡豆主圖</a>和<a href="../starter/assets/roaster.jpg" download>烘豆機照片</a>存到電腦。文案可以沿用，也可以親自修訂。</li>
-      </ol>
-      <p id="file-mode" class="note" hidden>目前以本機檔案開啟。Atlas 會讀取同站的提示詞與素材。請用老師提供的站址，或從整份專案啟動 VS Code Live Server，再打開這份講義。</p>
-      <p class="note"><b>這堂課的完成品</b>是一個可開啟的靜態網站。主按鈕「看本週豆單」會跳到同頁商品區，學生能從頭到尾測完這個動作。</p>
-    </section>
-
-    <section class="section" id="s1">
-      <div class="heading"><h2><span>Atlas 01</span>說說你的想法</h2><small>7 分鐘</small></div>
-      <p>在 Atlas 的「需求」選 <b>行銷落地頁</b>。到「說說你的想法」依序填目的、對象、行動。可沿用下面的答案，也可以改成你想經營的咖啡店版本。</p>
-      <div class="examples">
-        <div class="example"><span>目的</span><p id="answer-purpose">替巷口烘豆所做一頁網站，介紹每週小批烘焙的咖啡豆，讓客人快速看懂本週有哪些豆子。</p><button class="copy" type="button" data-copy="answer-purpose" aria-label="複製目的範例">複製</button></div>
-        <div class="example"><span>對象</span><p id="answer-audience">下班後想在家沖咖啡的上班族，常用手機瀏覽。想快點挑到合口味的豆子，擔心看不懂烘焙和風味術語。</p><button class="copy" type="button" data-copy="answer-audience" aria-label="複製對象範例">複製</button></div>
-        <div class="example"><span>行動</span><p id="answer-action">主要按鈕寫「看本週豆單」，按下後跳到同頁豆單，能比較品名、口味與價格。</p><button class="copy" type="button" data-copy="answer-action" aria-label="複製行動範例">複製</button></div>
+  <details class="prep" id="before"><summary>課前準備 <small>下載文案與照片、確認 AI 工具</small></summary><div class="prep-body">
+    <p>保留本講義分頁。所有 Atlas 操作會使用同一個工作分頁。準備網頁版 AI、Claude Design 與 Claude Code 或 Codex。</p>
+    <div class="downloads"><a href="../starter/examples/content-coffee.md" download>↓ 咖啡店文案</a><a href="../starter/assets/hero.jpg" download>↓ 咖啡豆主圖</a><a href="../starter/assets/roaster.jpg" download>↓ 烘豆機照片</a><a href="../starter/CLAUDE.md" download>↓ 實作規則</a><a href="../starter/assets/README.md">照片授權</a></div>
+    <p id="file-mode" class="note" hidden>請用老師提供的站址，或從專案啟動 VS Code Live Server。Atlas 需要讀取同站素材。</p>
+  </div></details>
+  <nav class="map" id="map" aria-label="建站操作地圖">
+    <div class="map-head"><h2>從需求到網站</h2><div class="progress"><output id="progress-text" aria-live="polite">進度 0／12</output><progress id="progress-bar" value="0" max="12" aria-label="操作進度"></progress></div><button type="button" class="minor map-toggle" aria-controls="phases" aria-expanded="false">展開流程 ↓</button></div>
+    <div class="phases" id="phases">
+      <div class="phase"><h3><span>01–03</span> 需求</h3><ol>
+        <li><a class="node" href="#s1"><span class="num">1</span><span class="node-info"><span class="tool" data-tool="atlas">Atlas</span><b>填想法</b></span></a></li>
+        <li><a class="node" href="#s2"><span class="num">2</span><span class="node-info"><span class="tool" data-tool="chat">網頁 AI</span><b>訪談</b></span></a></li>
+        <li><a class="node" href="#s3"><span class="num">3</span><span class="node-info"><span class="tool" data-tool="atlas">Atlas</span><b>貼 Brief</b></span></a></li>
+      </ol><p class="phase-output">需求 Brief</p></div>
+      <div class="phase"><h3><span>04</span> 風格研究</h3><ol>
+        <li><a class="node" href="#s4"><span class="num">4A</span><span class="node-info"><span class="tool" data-tool="atlas">Atlas</span><b>收素材</b></span></a></li>
+        <li><a class="node" href="#research-cli"><span class="num">4B</span><span class="node-info"><span class="tool" data-tool="cli">CLI</span><b>研究（選做）</b></span></a></li>
+        <li><a class="node" href="#moodboard"><span class="num">4C</span><span class="node-info"><span class="tool" data-tool="chat">網頁 AI</span><b>生風格板</b></span></a></li>
+        <li><a class="node" href="#direction"><span class="num">4D</span><span class="node-info"><span class="tool" data-tool="atlas">Atlas</span><b>存定調</b></span></a></li>
+      </ol><p class="phase-output">選定風格板、定調紀錄</p></div>
+      <div class="phase"><h3><span>05</span> 設計準備</h3><ol>
+        <li><a class="node" href="#s5"><span class="num">5</span><span class="node-info"><span class="tool" data-tool="chat">網頁 AI</span><b>寫設計指令</b></span></a></li>
+      </ol><p class="phase-output">設計提示詞、素材</p></div>
+      <div class="phase"><h3><span>06</span> 設計定稿</h3><ol>
+        <li><a class="node" href="#s6"><span class="num">6A</span><span class="node-info"><span class="tool" data-tool="design">Design</span><b>出畫面</b></span></a></li>
+        <li><a class="node" href="#design-return"><span class="num">6B</span><span class="node-info"><span class="tool" data-tool="atlas">Atlas</span><b>匯入定稿</b></span></a></li>
+      </ol><p class="phase-output">定稿 ZIP、DESIGN.md</p></div>
+      <div class="phase"><h3><span>07</span> 網站實作</h3><ol>
+        <li><a class="node" href="#build"><span class="num">7A</span><span class="node-info"><span class="tool" data-tool="cli">CLI</span><b>建網站</b></span></a></li>
+        <li><a class="node" href="#verify"><span class="num">7B</span><span class="node-info"><span class="tool" data-tool="browser">瀏覽器</span><b>驗收</b></span></a></li>
+      </ol><p class="phase-output">可操作的網站</p></div>
+    </div>
+  </nav>
+  <div class="workspace" id="workspace">
+    <div class="stepbar"><span id="current-step" aria-live="polite">目前操作 1／12</span><a href="#map">↑ 回操作地圖</a></div>
+    <section class="task" id="s1">
+      <header class="task-head"><span class="task-number">1</span><h2 tabindex="-1">告訴 Atlas 你要做什麼</h2><span class="tool" data-tool="atlas">Atlas · 需求</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>開 Atlas，選「行銷落地頁」。</div></li>
+            <li><div>將下面三個答案依序貼進「說說你的想法」。</div></li>
+          </ol>
+          <div class="examples">
+            <div class="example"><span>目的</span><p id="answer-purpose">替巷口烘豆所做一頁網站，介紹每週小批烘焙的咖啡豆，讓客人快速看懂本週有哪些豆子。</p><button type="button" class="copy" data-copy="answer-purpose" aria-label="複製目的">複製</button></div>
+            <div class="example"><span>對象</span><p id="answer-audience">下班後想在家沖咖啡的上班族，常用手機瀏覽。想快點挑到合口味的豆子，擔心看不懂烘焙和風味術語。</p><button type="button" class="copy" data-copy="answer-audience" aria-label="複製對象">複製</button></div>
+            <div class="example"><span>行動</span><p id="answer-action">主要按鈕寫「看本週豆單」，按下後跳到同頁豆單，能比較品名、口味與價格。</p><button type="button" class="copy" data-copy="answer-action" aria-label="複製行動">複製</button></div>
+          </div>
+          <div class="actions"><a class="button" href="../../atlas/index.html#start" target="atlas-workshop">開 Atlas，開始填答 ↗</a></div>
+        </div>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>咖啡店案例</p></div><div class="output"><h3>完成後拿到</h3><code>三個需求答案</code><p>填完目的、對象、主要行動。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
-      <div class="actions"><a class="button" href="../../atlas/index.html#start" target="atlas-workshop">到 Atlas 填三題 ↗</a></div>
-      <label class="check"><input type="checkbox" data-step="s1">我填完三個必答題，說得出訪客會按哪一顆按鈕。</label>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
-
-    <section class="section" id="s2">
-      <div class="heading"><h2><span>Atlas 02</span>讓 AI 追問需求</h2><small>8 分鐘</small></div>
-      <ol class="steps">
-        <li>在 Atlas 按「直接開始 AI 訪談」或展開「開始 AI 訪談」，按 <b>複製訪談指令</b>，貼到 Claude 的對話。</li>
-        <li>一題一題回答。可以把咖啡店文案附上，請它沿用案例的品名、價格和口吻。這一段只討論內容、受眾和主要行動。</li>
-        <li>AI 提出「第一版方向」時，確認頁面順序與按鈕去向。若已符合你的想法，回覆「可以」，等 AI 輸出 Brief JSON。</li>
-      </ol>
-      <details><summary>AI 問「豆單看完要去哪裡？」</summary><p>咖啡案例可以回「首版把豆單、烘豆故事和挑選方式放在同一頁。訪客能看懂怎麼選豆。地址、下單聯絡方式以待確認處理。」</p></details>
-      <label class="check"><input type="checkbox" data-step="s2">我讀過第一版方向，已確認受眾、內容與主按鈕的結果。</label>
+    <section class="task" id="s2">
+      <header class="task-head"><span class="task-number">2</span><h2 tabindex="-1">和 AI 聊清楚需求</h2><span class="tool" data-tool="chat">網頁 AI · 對話</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>回 Atlas，按「複製訪談指令」。</div></li>
+            <li><div>貼到 Claude、ChatGPT 或 Gemini，逐題回答，可附上課程文案。</div></li>
+            <li><div>讀完 AI 建議的首版方向，回覆「可以整理成 Brief」。</div></li>
+          </ol>
+          <div class="actions"><a class="button" href="../../atlas/index.html#start/briefConvertHelp" target="atlas-workshop">取訪談指令 ↗</a><a class="button" href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><a class="button secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a class="button secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
+          <details class="details"><summary>AI 問豆單看完要去哪裡？</summary><p>首版做一頁靜態網站，主按鈕跳到同頁豆單。店家地址、下單聯絡方式待確認。</p></details>
+        </div>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>Atlas 訪談指令</p></div><div class="output"><h3>完成後拿到</h3><code>Brief JSON</code><p>AI 提出首版方向後，確認並取得 JSON。</p></div><div class="next">下一站<b></b></div></aside>
+      </div>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
-
-    <section class="section" id="s3">
-      <div class="heading"><h2><span>Atlas 03</span>把需求整理成 Brief</h2><small>5 分鐘</small></div>
-      <ol class="steps">
-        <li>把 AI 輸出的完整 JSON 貼進 Atlas 的 <b>貼回 AI 回傳的 Brief JSON</b>。看到「Atlas Brief 格式已確認」後核對主要行動和頁面內容。</li>
-        <li>有影響首版的待確認項目，就直接補答或回對話釐清。真實店家的地址、對外聯絡方式等資訊，留到確定後再上站。</li>
-        <li>按 <b>下一步：風格研究</b>。後續 Atlas 的指令會帶入這份內容 Brief。</li>
-      </ol>
-      <details>
-        <summary>訪談卡住時，查看咖啡店 Brief 範例</summary>
-        <p>先讀一遍，確認它符合你的版本，再貼回 Atlas 繼續練習。</p>
-        <div class="snippet">
-          <div class="snippet-head"><b class="prompt-label">巷口烘豆所 Brief JSON</b><button type="button" class="copy" data-copy="coffee-brief">複製</button></div>
-          <pre id="coffee-brief">{
+    <section class="task" id="s3">
+      <header class="task-head"><span class="task-number">3</span><h2 tabindex="-1">把需求 Brief 貼回 Atlas</h2><span class="tool" data-tool="atlas">Atlas · 需求</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>複製 AI 的完整 JSON，貼進「貼回 AI 回傳的 Brief JSON」。</div></li>
+            <li><div>確認主要行動是「看本週豆單」。有影響首版的問題就補答。</div></li>
+          </ol>
+          <div class="actions"><a class="button" href="../../atlas/index.html#start/briefPrompt" target="atlas-workshop">貼回 Brief ↗</a></div>
+          <details class="details"><summary>卡住了？直接使用咖啡案例 Brief</summary><div class="snippet"><div class="snippet-head"><b>咖啡店 Brief JSON</b><button type="button" class="copy" data-copy="coffee-brief">複製</button></div><pre id="coffee-brief">{
   "atlasBrief": 1,
   "siteType": "行銷落地頁",
   "summary": "替虛構店家巷口烘豆所做一頁網站，讓想在家沖咖啡的人快速比較本週豆單。",
@@ -222,32 +274,74 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
   "materials": [{"name":"hero.jpg","purpose":"主視覺","status":"課程素材"}, {"name":"roaster.jpg","purpose":"烘豆故事","status":"課程素材"}],
   "references": [],
   "pending": []
-}</pre>
+}</pre></div></details>
         </div>
-      </details>
-      <label class="check"><input type="checkbox" data-step="s3">Atlas 已讀取我的 Brief，我核對了主要按鈕和頁面順序。</label>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>上一步的 JSON</p></div><div class="output"><h3>完成後拿到</h3><code>atlas-brief.json</code><p>Atlas 顯示格式已確認，後續提示詞會使用它。</p></div><div class="next">下一站<b></b></div></aside>
+      </div>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
-
-    <section class="section" id="s4">
-      <div class="heading"><h2><span>Atlas 04</span>收參考、選情緒板</h2><small>18 分鐘</small></div>
-      <ol class="steps">
-        <li>到 Atlas <b>風格研究</b>，展開「從 57 張站內範本挑選」，搜尋 <b>organic</b>，點選 Organic Biophilic。在加入的素材卡點選「顏色」，寫下「借米白背景和深綠按鈕，讓咖啡照片保持暖調」。也可以選自己找到的作品。</li>
-        <li>按「加入素材」放入 <code>hero.jpg</code> 與 <code>roaster.jpg</code>，勾選兩張圖的 <b>我的品牌素材，可用於網頁</b>。範本截圖保持風格參考。</li>
-        <li>在素材卡按「下載附圖」存下參考圖，再按 <b>複製定調指令</b>，貼給 ChatGPT、Gemini 或 Claude 並實際上傳截圖。也可下載素材與指令 ZIP，解壓後附上圖片。確認 AI 看到的畫面，再比較長頁設計提案。</li>
-        <li>選一版，說明它對咖啡店訪客有什麼幫助。例如「選 A。深綠按鈕在米白底好找，照片像店裡的自然光」。選定後用「加入選定的風格板」保存圖片，將 AI 輸出的 JSON 貼到 <b>貼回定調紀錄</b>。</li>
-      </ol>
-      <div class="actions"><a class="button" href="../../atlas/index.html#research" target="atlas-workshop">到 Atlas 風格研究 ↗</a></div>
-      <details>
-        <summary>使用 Claude Code／Codex 研究網址與生圖</summary>
-        <ul class="compact">
-          <li>想研究外部網址時，在 4B 下載資料包，解壓後開啟該資料夾，請 AI 閱讀 prompts/0-reference-research.txt 取得研究 ZIP，再匯回 Atlas。這堂課有站內截圖，可直接走 4C。若 AI 只產生 MOODBOARD_PROMPT.md，將它與指定截圖貼到 Gemini 或 ChatGPT 生圖。</li>
-          <li>想看首屏的閱讀順序，開 <a href="../../atlas/index.html#dna" target="atlas-workshop">DNA 拆解臺</a>切換一種排版。想試照片配色，開 <a href="../../atlas/index.html#color" target="atlas-workshop">色彩實驗室</a>做一次取色。要找新案例，再開 <a href="../../atlas/index.html#gallery" target="atlas-workshop">資源 L1–L8</a>。</li>
-          <li>圖片不好生成時，請 Claude 用 HTML 排出 A、B 兩張色票、字體和按鈕樣本，選完一樣可以請它輸出定調紀錄。</li>
-        </ul>
-        <p>已選「暖白 × 森林綠」方向的同學，可核對下面的範例再貼回。</p>
-        <div class="snippet">
-          <div class="snippet-head"><b class="prompt-label">咖啡店定調紀錄範例</b><button type="button" class="copy" data-copy="coffee-direction">複製</button></div>
-          <pre id="coffee-direction">{
+    <section class="task" id="s4">
+      <header class="task-head"><span class="task-number">4A</span><h2 tabindex="-1">收集喜歡的風格與照片</h2><span class="tool" data-tool="atlas">Atlas · 風格研究</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>展開「從 57 張站內範本挑選」，搜尋 organic，選 Organic Biophilic。</div></li>
+            <li><div>勾選「顏色」，寫下「借米白背景與深綠按鈕」。</div></li>
+            <li><div>上傳 hero.jpg、roaster.jpg，勾選「我的品牌素材，可用於網頁」。</div></li>
+          </ol>
+          <div class="actions"><a class="button" href="../../atlas/index.html#research/refTools" target="atlas-workshop">收集參考素材 ↗</a></div>
+          <div class="downloads"><a href="../starter/assets/hero.jpg" download>↓ hero.jpg</a><a href="../starter/assets/roaster.jpg" download>↓ roaster.jpg</a><a href="../../atlas/img/styles/42-organic-biophilic.webp" download>↓ 參考截圖</a></div>
+          <details class="details"><summary>想找其他設計或試色？</summary><p><a href="../../atlas/index.html#gallery" target="atlas-workshop">L1–L8 資源</a>　<a href="../../atlas/index.html#dna" target="atlas-workshop">DNA 拆解臺</a>　<a href="../../atlas/index.html#color" target="atlas-workshop">色彩實驗室</a></p></details>
+        </div>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>已確認的 Brief、課程照片</p></div><div class="output"><h3>完成後拿到</h3><code>參考素材＋品牌照片</code><p>至少一張設計參考圖，以及可用於網站的照片。</p></div><div class="next">下一站<b></b></div></aside>
+      </div>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
+    </section>
+    <section class="task" id="research-cli" data-optional>
+      <header class="task-head"><span class="task-number">4B</span><h2 tabindex="-1">讓 AI 研究實際網站</h2><span class="tool" data-tool="cli">CLI · Claude Code / Codex</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <p class="note">咖啡課已有站內截圖，可以按下方「已有截圖，略過」。有外部作品網址、需要完整研究時才做此步。</p>
+          <ol class="steps">
+            <li><div>在 Atlas 4B 按「下載素材與指令 ZIP」，解壓縮。</div></li>
+            <li><div>用 Claude Code 或 Codex 開啟解壓後的資料夾，貼下方指令。</div></li>
+            <li><div>取得研究 ZIP 後，回 Atlas 4B「匯入研究結果 ZIP」。</div></li>
+          </ol>
+          <div class="actions"><a class="button" href="../../atlas/index.html#research/referenceResearch" target="atlas-workshop">下載／匯入研究包 ↗</a></div>
+          <div class="snippet"><div class="snippet-head"><b>貼到 CLI</b><button type="button" class="copy" data-copy="research-prompt">複製</button></div><pre id="research-prompt">請讀取並執行 prompts/0-reference-research.txt。完成後產出 atlas-reference-research.zip。</pre></div>
+          <details class="details"><summary>CLI 怎麼開？</summary><p>在 Claude Code 或 Codex 的本機工作區選擇解壓後的資料夾。使用終端機的同學，可在該資料夾開啟終端機，執行 <code>claude</code> 或 <code>codex</code>，再貼指令。</p></details>
+        </div>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>Atlas 4B 研究資料包</p></div><div class="output"><h3>完成後拿到</h3><code>atlas-reference-research.zip</code><p>截圖、各站 DESIGN.md 與研究摘要，匯入 Atlas 後繼續。</p></div><div class="next">下一站<b></b></div></aside>
+      </div>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button secondary skip-task" type="button">已有截圖，略過</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
+    </section>
+    <section class="task" id="moodboard">
+      <header class="task-head"><span class="task-number">4C</span><h2 tabindex="-1">生成可以比較的風格板</h2><span class="tool" data-tool="chat">網頁 AI · 生圖對話</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>在 Atlas 4C 複製「定調指令」。</div></li>
+            <li><div>開 ChatGPT 或 Gemini，貼指令並附上實際參考截圖。</div></li>
+            <li><div>比較 A／B，告訴 AI 你選哪一版、喜歡哪裡，請它輸出定調紀錄 JSON。</div></li>
+          </ol>
+          <div class="actions"><a class="button" href="../../atlas/index.html#research/directionBlock" target="atlas-workshop">取定調指令 ↗</a><a class="button" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a class="button secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
+          <div class="downloads"><a href="../../atlas/img/styles/42-organic-biophilic.webp" download>↓ 課程參考截圖</a></div>
+          <details class="details"><summary>用 CLI 研究或生圖時怎麼接？</summary><p>有生圖工具的 AI 可直接生成風格板。若它只產出 MOODBOARD_PROMPT.md，將該文件與指定截圖貼到 ChatGPT 或 Gemini 生圖，再把風格板交回原對話確認。</p></details>
+        </div>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>Brief、參考截圖、定調指令</p></div><div class="output"><h3>完成後拿到</h3><code>A／B 風格提案圖</code><p>挑出喜歡的長頁設計，存下風格板。</p></div><div class="next">下一站<b></b></div></aside>
+      </div>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
+    </section>
+    <section class="task" id="direction">
+      <header class="task-head"><span class="task-number">4D</span><h2 tabindex="-1">把選好的風格存回 Atlas</h2><span class="tool" data-tool="atlas">Atlas · 風格研究</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>在 4D「加入選定的風格板」上傳剛存的圖片。</div></li>
+            <li><div>將 AI 給的 JSON 貼入「貼回定調紀錄」。</div></li>
+          </ol>
+          <div class="actions"><a class="button" href="../../atlas/index.html#research/directionSave" target="atlas-workshop">保存選定方向 ↗</a></div>
+          <details class="details"><summary>卡住了？咖啡案例定調範例</summary><div class="snippet"><div class="snippet-head"><b>暖白與森林綠</b><button type="button" class="copy" data-copy="coffee-direction">複製</button></div><pre id="coffee-direction">{
   "atlasDirection": 1,
   "name": "暖白與森林綠",
   "summary": "自然光的烘豆店，用深色按鈕和清楚的豆單幫助手機訪客快速挑選。",
@@ -261,126 +355,218 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
   "motion": "安靜，按鈕有清楚的互動回饋。",
   "borrowed": [{"source":"Organic Biophilic","what":"暖白背景與深綠按鈕","evidence":"42-organic-biophilic.webp 的首屏"}],
   "avoid": ["滿版折扣標籤會分散對豆單的注意力。"]
-}</pre>
+}</pre></div></details>
         </div>
-      </details>
-      <label class="check"><input type="checkbox" data-step="s4">Atlas 顯示我選定的方向，我能用一句話說出選它的理由。</label>
-    </section>
-
-    <section class="section" id="s5">
-      <div class="heading"><h2><span>Atlas 05</span>把方向寫成設計提示詞</h2><small>10 分鐘</small></div>
-      <details><summary>需要新的產品照片或影片嗎？</summary><p>若咖啡店還欠素材，可以在「設計生成」5A 的素材工作臺規劃需要的圖片，複製生成指令並上傳成品。這堂課可以直接沿用課程照片。</p></details>
-      <ol class="steps">
-        <li>到 Atlas <b>設計生成</b>，確認顯示「已選定方向」。按 <b>複製寫提示詞指令</b>。</li>
-        <li>在 Claude 或其他聊天工具<b>另開一個對話</b>，貼上指令。附上選定的情緒板、定調紀錄「借自」的截圖，並附上已核對的咖啡店文案。可用較高能力的模型分析這些素材。</li>
-        <li>AI 會先分析，再把給設計工具的提示詞放在一個程式碼區塊。確認內容提到「看本週豆單」、桌機 1440、手機 390 和 <code>DESIGN.md</code>。複製該段，下一步貼到 Design。</li>
-      </ol>
-      <div class="actions"><a class="button" href="../../atlas/index.html#generate" target="atlas-workshop">到 Atlas 設計生成 ↗</a></div>
-      <details><summary>設計包裡要拿哪份檔案？</summary>
-        <p>「下載設計包」會帶走 Brief、指令與附件。也可以直接用 Atlas 的複製按鈕。</p>
-        <dl class="files">
-          <dt><code>DESIGN_BRIEF.md</code></dt><dd>Atlas 整理好的需求。</dd>
-          <dt><code>REFERENCE_RESEARCH.md</code></dt><dd>有使用研究工具時，保留實際的參考觀察。</dd>
-          <dt><code>atlas-direction.json</code> 與 <code>direction/</code></dt><dd>已貼回的風格方向與已上傳的風格板。</dd>
-          <dt><code>prompts/2-design-prompt.txt</code></dt><dd>交給聊天 AI 寫設計提示詞的指令。</dd>
-          <dt><code>references/</code>、<code>brand_assets/</code></dt><dd>參考圖及可用於網站的照片。選定的情緒板若還在 AI 對話，請自行存下。</dd>
-        </dl>
-      </details>
-      <label class="check"><input type="checkbox" data-step="s5">我已取得一整段可貼到設計工具的提示詞，並核對主要按鈕與交付要求。</label>
-    </section>
-
-    <section class="section" id="s6">
-      <div class="heading"><h2><span>Atlas 06</span>做出畫面與設計規範</h2><small>16 分鐘</small></div>
-      <ol class="steps">
-        <li>在 Claude 網頁版開 Design 畫布，貼入上一關的<b>設計提示詞</b>，附上咖啡照片與核對過的文案。有情緒板時也一起附上。</li>
-        <li>看桌機和手機草稿。指定一處可驗收的修改，例如「手機首屏把『看本週豆單』移到主圖前，訪客先讀到按鈕」。</li>
-        <li>確認定稿和 <code>DESIGN.md</code> 一致。規範應可看出主按鈕顏色、標題字體、區塊間距與卡片樣式。確認 HANDOFF.md 也有主要行動的驗收方式。缺規範時，到 Atlas「設計生成」展開 <b>設計工具沒有一併產出 DESIGN.md？</b>，複製補救提示詞貼回同一個設計對話。</li>
-        <li>從設計畫布匯出定稿 ZIP。在 Atlas <b>專案成果</b> 選擇 ZIP，查看可預覽的畫面或檔案。保留這個 ZIP，下一關要交給 Claude Code。</li>
-      </ol>
-      <div class="actions">
-        <a class="button" href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude 網頁版 ↗</a>
-        <a href="../../atlas/index.html#system" target="atlas-workshop">到 Atlas 專案成果 ↗</a>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>選定的風格板、AI 定調 JSON</p></div><div class="output"><h3>完成後拿到</h3><code>atlas-direction.json ＋ 圖片</code><p>Atlas 顯示選定方向，後續設計會依照這版。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
-      <details><summary>畫布或匯出暫時卡住</summary><p>也可用 Google Stitch 生成畫面。若工具無法匯出同一包 ZIP，先把桌機和手機畫面、<code>DESIGN.md</code>、文案與照片存進同一資料夾，讓 Claude Code 依據這些檔案繼續實作。</p></details>
-      <label class="check"><input type="checkbox" data-step="s6">我有確認過的桌機與手機畫面和 DESIGN.md，並已存成可交接的檔案。</label>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
-
-    <section class="section" id="build">
-      <div class="heading"><h2><span>Claude Code 07</span>實作、互測、交付</h2><small>31 分鐘</small></div>
-      <ol class="steps">
-        <li>在電腦建一個 <code>coffee-workshop</code> 資料夾。解壓設計定稿放進 <code>design/</code>。將已核對的咖啡店文案存成 <code>content.md</code>，課程照片放進 <code>assets/</code>，可將<a href="../starter/CLAUDE.md" download>實作規則 CLAUDE.md</a>一起放到最上層。</li>
-        <li>在 Claude Code 開啟 <code>coffee-workshop</code>，貼下面的建站指令。先在瀏覽器打開它產出的 <code>site/index.html</code>，再請它補完其他區塊。</li>
-      </ol>
-      <div class="snippet">
-        <div class="snippet-head"><b class="prompt-label">貼給 Claude Code</b><button type="button" class="copy" data-copy="build-prompt">複製建站指令</button></div>
-        <pre id="build-prompt">請先讀 design/ 的 README、DESIGN.md、桌機與手機定稿，再讀 content.md 與 assets/。依定稿在 site/ 做出巷口烘豆所的響應式靜態網站，入口是 site/index.html。把網頁用到的 CSS 與照片放進 site/，使用相對路徑。
+    <section class="task" id="s5">
+      <header class="task-head"><span class="task-number">5</span><h2 tabindex="-1">請 AI 寫正式設計指令</h2><span class="tool" data-tool="chat">網頁 AI · 新對話</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>到 Atlas 5B 按「複製寫提示詞指令」。</div></li>
+            <li><div>開新的 AI 對話，貼指令，附上選定的風格板及參考截圖。</div></li>
+            <li><div>複製 AI 產出的完整設計提示詞，下一步要貼到 Design。</div></li>
+          </ol>
+          <div class="actions"><a class="button" href="../../atlas/index.html#generate/promptBlock" target="atlas-workshop">取寫提示詞指令 ↗</a><a class="button" href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><a class="button secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a class="button secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
+          <details class="details"><summary>還需要產品照片或其他素材？</summary><p>咖啡課可直接使用既有照片。自訂網站如需新增素材，先到 <a href="../../atlas/index.html#generate/assetStudio" target="atlas-workshop">Atlas 5A 素材工作臺</a>，規劃、生圖、上傳成品，再回 5B。</p></details>
+        </div>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>已選定的風格、素材與 Brief</p></div><div class="output"><h3>完成後拿到</h3><code>完整設計提示詞</code><p>含桌機、手機、頁面內容與 DESIGN.md 要求。</p></div><div class="next">下一站<b></b></div></aside>
+      </div>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
+    </section>
+    <section class="task" id="s6">
+      <header class="task-head"><span class="task-number">6A</span><h2 tabindex="-1">在設計畫布上看見網站</h2><span class="tool" data-tool="design">Claude Design · 網頁</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>開 Claude 網頁版的 Design 畫布，貼設計提示詞，附上文案、照片與風格板。</div></li>
+            <li><div>檢查桌機與手機。用「手機首屏先顯示看本週豆單」來修正設計。</div></li>
+            <li><div>確認畫面和規範後，從匯出選單下載 ZIP。</div></li>
+          </ol>
+          <div class="actions"><a class="button" href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude Design ↗</a><a class="button secondary" href="https://stitch.withgoogle.com/" target="_blank" rel="noopener">Google Stitch ↗</a></div>
+          <div class="downloads"><a href="../starter/examples/content-coffee.md" download>↓ 文案</a><a href="../starter/assets/hero.jpg" download>↓ 主圖</a><a href="../starter/assets/roaster.jpg" download>↓ 故事照片</a></div>
+          <details class="details"><summary>沒有 DESIGN.md 或無法匯出 ZIP？</summary><p>回到 <a href="../../atlas/index.html#generate/researchExport" target="atlas-workshop">Atlas 設計生成</a>複製 DESIGN.md 補救提示詞，貼回同一個設計對話。若工具不能匯出 ZIP，存下畫面及規範，與文案照片放在同一資料夾並壓成 ZIP。</p></details>
+        </div>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>正式設計提示詞、咖啡照片與文案</p></div><div class="output"><h3>完成後拿到</h3><code>設計定稿 ZIP</code><p>桌機與手機畫面、DESIGN.md、HANDOFF.md。</p></div><div class="next">下一站<b></b></div></aside>
+      </div>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
+    </section>
+    <section class="task" id="design-return">
+      <header class="task-head"><span class="task-number">6B</span><h2 tabindex="-1">匯入設計定稿與下載交接包</h2><span class="tool" data-tool="atlas">Atlas · 專案成果</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>到 Atlas 專案成果，按「選擇 ZIP」，匯入剛剛的設計定稿。</div></li>
+            <li><div>查看可預覽的畫面、DESIGN.md 與元件。</div></li>
+            <li><div>保留原始定稿 ZIP，再到設計生成下載 Atlas 設計包。</div></li>
+          </ol>
+          <div class="actions"><a class="button" href="../../atlas/index.html#system/outputDrop" target="atlas-workshop">匯入定稿 ZIP ↗</a><a class="button secondary" href="../../atlas/index.html#generate/researchExport" target="atlas-workshop">下載 Atlas 設計包 ↗</a></div>
+        </div>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>設計工具匯出的 ZIP</p></div><div class="output"><h3>完成後拿到</h3><code>設計定稿 ZIP ＋ Atlas 設計包</code><p>保留兩包檔案，下一步交給開發 AI。</p></div><div class="next">下一站<b></b></div></aside>
+      </div>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
+    </section>
+    <section class="task" id="build">
+      <header class="task-head"><span class="task-number">7A</span><h2 tabindex="-1">用 CLI 做出實際網站</h2><span class="tool" data-tool="cli">CLI · Claude Code / Codex</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>建一個 <b>coffee-workshop</b> 資料夾，放入設計定稿 ZIP、Atlas 設計包 ZIP。</div></li>
+            <li><div>下載下方文案與實作規則，也放進同一個資料夾。</div></li>
+            <li><div>在 Claude Code 或 Codex 開啟這個資料夾，貼建站指令，讓 AI 整理檔案並開始實作。</div></li>
+          </ol>
+          <div class="downloads"><a href="../starter/examples/content-coffee.md" download="content.md">↓ 咖啡文案 content.md</a><a href="../starter/CLAUDE.md" download>↓ 實作規則 CLAUDE.md</a></div>
+          <div class="snippet"><div class="snippet-head"><b>貼給 Claude Code / Codex</b><button type="button" class="copy" data-copy="build-prompt">複製建站指令</button></div><details class="details prompt-details"><summary>查看建站指令</summary><pre id="build-prompt">請先檢查目前資料夾。依 ZIP 的內容辨認設計定稿與 Atlas 設計包，分別解壓到 design/ 與 atlas/，保留原 ZIP。若已有解壓資料夾，沿用現有檔案。確認 content.md 或 content-coffee.md 是課程文案，將網站會使用的品牌照片從 Atlas 設計包的 brand_assets/ 或本機照片整理到 assets/。依文案需要核對 hero.jpg 和 roaster.jpg，即使檔名有序號前綴也應辨認正確檔案。
+讀 CLAUDE.md、design/ 內的 README、DESIGN.md、桌機與手機定稿（依實際目錄查找），再讀 atlas/DESIGN_BRIEF.md、文案與照片。若缺少關鍵檔案，告訴我具體缺哪一份。依定稿在 site/ 做出巷口烘豆所的響應式靜態網站，入口是 site/index.html。把網頁用到的 CSS 與照片放進 site/，使用相對路徑。
 先做首屏和豆單。「看本週豆單」按下後要跳到豆單區，照 content.md 使用品名、風味與價格。缺少的店家資訊請保留待確認。
-完成先告訴我怎麼開啟、要檢查什麼。等我看過首屏和豆單再補烘豆故事、挑豆方式與頁尾。</pre>
+完成先告訴我怎麼開啟、要檢查什麼。等我看過首屏和豆單再補烘豆故事、挑豆方式與頁尾。</pre></details></div>
+          <details class="details"><summary>照片有遺漏？</summary><p>Atlas 設計包內已有品牌照片。缺圖時再下載 <a href="../starter/assets/hero.jpg" download>hero.jpg</a> 與 <a href="../starter/assets/roaster.jpg" download>roaster.jpg</a>，放到目前的資料夾。</p></details>
+          <details class="details"><summary>如何開啟 CLI？</summary><p>在 coffee-workshop 資料夾開啟終端機，執行 <code>claude</code> 或 <code>codex</code>。也可直接在對應的桌面工具選擇該資料夾，再貼上建站指令。</p></details>
+        </div>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>兩包 ZIP、咖啡文案與照片</p></div><div class="output"><h3>完成後拿到</h3><code>site/index.html</code><p>在本機瀏覽器開啟可操作的網站。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
-      <h3>和隔壁同學互測</h3>
-      <ul class="compact">
-        <li>在桌機看五秒。請同學說出這家店賣什麼、要按哪裡。</li>
-        <li>在瀏覽器切到手機 390px 寬。點「看本週豆單」，確認頁面跳到豆單，照片可見，畫面沒有左右溢出。用 Tab 鍵找到主按鈕，按 Enter 再測一次。</li>
-        <li>核對品名、價格、照片和定稿。發現問題就附一張截圖，說清楚裝置、區塊和預期效果。</li>
-      </ul>
-      <div class="snippet">
-        <div class="snippet-head"><b class="prompt-label">可複製的修正範例</b><button type="button" class="copy" data-copy="review-prompt">複製</button></div>
-        <pre id="review-prompt">只檢查手機 390px 的首屏。現在按鈕被主圖推到下一屏，我希望打開網站就看得到「看本週豆單」。請調整手機版順序，然後重測按鈕是否能跳到豆單。</pre>
-      </div>
-      <details><summary>發布與繳交</summary>
-        <p>繳交含 <code>index.html</code> 的 <code>site/</code> 網站資料夾或預覽網址，另附設計定稿和一張修正後的手機截圖。要發布時，將 <code>site/</code> 部署到課程指定的靜態主機，再用手機從網址重測按鈕和照片。</p>
-      </details>
-      <label class="check"><input type="checkbox" data-step="build">網站可開啟，手機版及鍵盤能完成主要動作，我也核對過公開的文案。</label>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
-  </main>
-</div>
-
+    <section class="task" id="verify">
+      <header class="task-head"><span class="task-number">7B</span><h2 tabindex="-1">打開網站，完成三項驗收</h2><span class="tool" data-tool="browser">瀏覽器 · 桌機／手機</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>先看首屏、豆單，再請 CLI 補完烘豆故事、挑豆方式與頁尾。</div></li>
+            <li><div>用手機 390px 開啟，點「看本週豆單」，確認跳到正確位置。</div></li>
+            <li><div>核對照片、品名、價格，測鍵盤 Tab 和 Enter。回 Atlas 填入實際網站入口並勾選驗收。</div></li>
+          </ol>
+          <div class="actions"><a class="button" href="../../atlas/index.html#system/buildHandoff" target="atlas-workshop">記錄實作成果 ↗</a></div>
+          <details class="details"><summary>手機首屏有問題？</summary><div class="snippet"><div class="snippet-head"><b>貼給開發 AI</b><button type="button" class="copy" data-copy="review-prompt">複製</button></div><pre id="review-prompt">只檢查手機 390px 的首屏。現在按鈕被主圖推到下一屏，我希望打開網站就看得到「看本週豆單」。請調整手機版順序，然後重測按鈕是否能跳到豆單。</pre></div></details>
+          <details class="details"><summary>交付與發布</summary><p>繳交完整 site/ 資料夾或預覽網址、設計定稿與手機截圖。上線時部署 site/ 到課程指定的主機，再用手機重測。</p></details>
+        </div>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>site/index.html 或本機預覽網址</p></div><div class="output"><h3>完成後拿到</h3><code>可操作網站＋驗收結果</code><p>將網站入口與驗收狀態記錄到 Atlas。</p></div><div class="next">下一站<b></b></div></aside>
+      </div>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
+    </section>
+    <p class="finish" id="finish" hidden>✓ 已走完工作坊！確認你能開啟自己的網站，並把成果交給老師。<a href="../../atlas/index.html#system/buildHandoff" target="atlas-workshop"> 查看實作成果 ↗</a></p>
+  </div>
+  <footer><span>進度記錄在這個瀏覽器。完成每一步後請手動按「完成」。</span><span>巷口烘豆所 · 虛構課程案例</span></footer>
+</main>
 <script>
-const checks = [...document.querySelectorAll("[data-step]")];
-const storageKey = "atlas-coffee-workshop-progress";
-let saved = {};
+const tasks = [...document.querySelectorAll('.task')];
+const nodes = [...document.querySelectorAll('.node')];
+const storageKey = 'atlas-coffee-workshop-route-v2';
+let saved = { completed: {}, active: 's1' };
 try {
-  saved = JSON.parse(localStorage.getItem(storageKey)) || {};
+  const stored = JSON.parse(localStorage.getItem(storageKey));
+  if (stored && stored.completed) saved = stored;
+  else {
+    const legacy = JSON.parse(localStorage.getItem('atlas-coffee-workshop-progress')) || {};
+    const formerGroups = {s1:['s1'],s2:['s2'],s3:['s3'],s4:['s4','moodboard','direction'],s5:['s5'],s6:['s6','design-return'],build:['build','verify']};
+    for (const [group, ids] of Object.entries(formerGroups)) if (legacy[group] === true) {
+      ids.forEach(id => saved.completed[id] = 'done');
+      if (group === 's4') saved.completed['research-cli'] = 'skipped';
+    }
+    saved.active = tasks.find(task => !saved.completed[task.id])?.id || 'verify';
+  }
 } catch {}
-for (const check of checks) check.checked = saved[check.dataset.step] === true;
-
-function updateProgress() {
-  const completed = checks.filter(check => check.checked).length;
-  document.querySelector("#progress-text").value = "完成 " + completed + "／" + checks.length + " 步";
-  const progress = document.querySelector("#progress-bar");
-  progress.max = checks.length;
-  progress.value = completed;
-  for (const check of checks) {
-    document.querySelector('.toc a[href="#' + check.dataset.step + '"]').toggleAttribute("data-done", check.checked);
+const taskFor = id => tasks.find(task => task.id === id);
+let active = taskFor(saved.active) || tasks[0];
+const mobile = matchMedia('(max-width: 820px)');
+const map = document.querySelector('.map');
+const toggle = document.querySelector('.map-toggle');
+function showMap(open) {
+  map.toggleAttribute('data-collapsed', !open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.textContent = open ? '收起流程 ↑' : '展開流程 ↓';
+}
+showMap(!mobile.matches);
+mobile.addEventListener('change', event => showMap(!event.matches));
+toggle.addEventListener('click', () => showMap(map.hasAttribute('data-collapsed')));
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch {}
+}
+function render() {
+  const index = tasks.indexOf(active);
+  const skipped = tasks.filter(task => saved.completed[task.id] === 'skipped').length;
+  const count = tasks.filter(task => saved.completed[task.id] === 'done').length + skipped;
+  const status = saved.completed[active.id];
+  document.querySelector('#progress-text').value = `進度 ${count}／${tasks.length}${skipped ? ` · 略過 ${skipped}` : ''}`;
+  document.querySelector('#progress-bar').value = count;
+  document.querySelector('#current-step').textContent = `目前操作 ${index+1}／${tasks.length} · ${status === 'done' ? '已完成' : status === 'skipped' ? '已略過' : '進行中'}`;
+  for (const task of tasks) task.hidden = task !== active;
+  for (const node of nodes) {
+    const id = node.hash.slice(1);
+    const state = saved.completed[id] || '';
+    node.dataset.state = state;
+    node.querySelector('.num').textContent = state === 'done' ? '✓' : state === 'skipped' ? '−' : taskFor(id).querySelector('.task-number').textContent;
+    node.setAttribute('aria-label', `${taskFor(id).querySelector('.task-number').textContent} ${node.querySelector('.tool').textContent} ${node.querySelector('b').textContent}${state === 'done' ? '，已完成' : state === 'skipped' ? '，已略過' : ''}`);
+    if (id === active.id) node.setAttribute('aria-current','step');
+    else node.removeAttribute('aria-current');
+  }
+  for (const phase of document.querySelectorAll('.phase')) phase.classList.toggle('current', !!phase.querySelector('[aria-current=step]'));
+  active.querySelector('.prev').disabled = index === 0;
+  active.querySelector('.undo').hidden = !status;
+  active.querySelector('.complete').textContent = index === tasks.length-1 ? '完成驗收 ✓' : '完成，下一步 →';
+  const next = tasks[index+1];
+  active.querySelector('.next b').textContent = next ? `${next.querySelector('.tool').textContent} · ${next.querySelector('h2').textContent}` : '交付自己的網站';
+  document.querySelector('#finish').hidden = count !== tasks.length;
+  saved.active = active.id;
+  save();
+}
+function select(task, moveFocus = true) {
+  active = task;
+  render();
+  if (moveFocus) {
+    task.querySelector('h2').focus({preventScroll:true});
+    document.querySelector('#workspace').scrollIntoView({block:'start'});
   }
 }
-for (const check of checks) {
-  check.addEventListener("change", () => {
-    saved[check.dataset.step] = check.checked;
-    try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch {}
-    updateProgress();
-  });
+function go(task) {
+  if (location.hash === '#' + task.id) select(task);
+  else location.hash = task.id;
 }
-updateProgress();
-
-document.querySelector("#file-mode").hidden = location.protocol !== "file:";
-for (const button of document.querySelectorAll("[data-copy]")) {
+for (const task of tasks) {
+  task.querySelector('.prev').addEventListener('click', () => go(tasks[tasks.indexOf(task)-1]));
+  const complete = state => {
+    saved.completed[task.id] = state;
+    save();
+    const next = tasks[tasks.indexOf(task)+1] || tasks.find(item => !saved.completed[item.id]);
+    if (next) go(next);
+    else render();
+  };
+  task.querySelector('.complete').addEventListener('click', () => complete('done'));
+  task.querySelector('.skip-task')?.addEventListener('click', () => complete('skipped'));
+  task.querySelector('.undo').addEventListener('click', () => { delete saved.completed[task.id]; render(); });
+}
+function readHash() {
+  const task = taskFor(location.hash.slice(1));
+  if (task) select(task);
+  else if (location.hash === '#map') showMap(true);
+  else if (location.hash === '#before') document.querySelector('#before').open = true;
+}
+window.addEventListener('hashchange', readHash);
+if (taskFor(location.hash.slice(1))) active = taskFor(location.hash.slice(1));
+render();
+if (location.hash === '#before' || location.hash === '#map') readHash();
+if (!window.name) window.name = 'atlas-workshop-guide';
+document.querySelector('#file-mode').hidden = location.protocol !== 'file:';
+for (const button of document.querySelectorAll('[data-copy]')) {
   const original = button.textContent;
-  button.addEventListener("click", async () => {
+  button.addEventListener('click', async () => {
     const source = document.getElementById(button.dataset.copy);
     try {
       await navigator.clipboard.writeText(source.textContent.trim());
-      button.textContent = "已複製";
+      button.textContent = '已複製';
     } catch {
       const range = document.createRange();
       range.selectNodeContents(source);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      button.textContent = "已選取，請手動複製";
+      button.textContent = '已選取，請手動複製';
     }
     clearTimeout(button.copyTimer);
-    button.copyTimer = setTimeout(() => { button.textContent = original; }, 2000);
+    button.copyTimer = setTimeout(() => { button.textContent = original; }, 1800);
   });
 }
 </script>
