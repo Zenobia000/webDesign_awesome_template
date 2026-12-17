@@ -72,6 +72,16 @@ jobs:
           workload_identity_provider: projects/420996909723/locations/global/workloadIdentityPools/github/providers/github
           service_account: gh-actions-deploy@sds-lab-prod-a52a1.iam.gserviceaccount.com
 
+      # The auth step only writes a credential config. This forces the real
+      # token exchange so a refused repository shows Google's own reason here.
+      - name: Check Google Cloud access
+        run: |
+          if ! gcloud auth print-access-token >/dev/null 2>gcloud-auth.log; then
+            cat gcloud-auth.log
+            echo "::error::Google Cloud refused this repository. The identity pool or the service account does not allow ${{ github.repository }} yet."
+            exit 1
+          fi
+
       - name: Create the hosting site on first run
         run: |
           if npx firebase-tools@latest hosting:sites:get "$HOSTING_SITE" --project "$FIREBASE_PROJECT" >/dev/null 2>&1; then
