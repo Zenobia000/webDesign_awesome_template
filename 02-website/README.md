@@ -19,5 +19,5 @@
 | [starter/CLAUDE.md](starter/CLAUDE.md) | 交給 Claude Code 的建置規則 |
 | [starter/brief.md](starter/brief.md) | Atlas 貼回 Brief 後的核對清單 |
 | [starter/content.md](starter/content.md) | 自訂題目的文案表 |
-| [starter/library/](starter/library/README.md) | 第 4 步可借用的版面與風格範例 |
-| [homework-portfolio.md](homework-portfolio.md) | 課後用同樣流程做自己的作品集 |
+
+風格研究直接使用 [Atlas 的 57 張站內範本](../atlas/index.html#research)。[starter/library/](starter/library/README.md) 保留舊版課程的骨架及配色教學範例，供講師查閱。
