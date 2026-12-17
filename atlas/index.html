@@ -764,13 +764,13 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     </div></div>
     <div class="block" id="referenceResearch">
       <h3><span class="stepno">4B</span> 取得視覺研究規範</h3>
-      <p>建議把研究資料包交給 Claude Code 或 Codex，取得可查閱的視覺規範。使用網頁版 AI 的同學也可以在 4C 附上截圖，一起完成視覺研究。</p>
+      <p>建議把設計包交給 Claude Code 或 Codex，取得可查閱的視覺規範。使用網頁版 AI 的同學也可以在 4C 附上截圖，一起完成視覺研究。</p>
       <ol class="output-steps">
-        <li><b>下載研究資料包</b><p>解壓縮，以 Claude Code 或 Codex 開啟這個資料夾，請 AI 閱讀並執行 prompts/0-reference-research.txt 的指令。</p></li>
+        <li><b>下載設計包</b><p>按下方「下載設計包 .zip」取得 atlas-design-kit.zip。解壓縮後以 Claude Code 或 Codex 開啟資料夾，請 AI 閱讀並執行 prompts/0-reference-research.txt 的指令。</p></li>
         <li><b>讓 AI 實際研究網頁</b><p>使用可用的瀏覽器工具收集截圖，為每個來源寫研究用 DESIGN.md，整合成 REFERENCE_RESEARCH.md。</p></li>
         <li><b>帶回研究結果</b><p>匯入 atlas-reference-research.zip，或貼上整合後的研究 Markdown，再進入風格提案。</p></li>
       </ol>
-      <div class="line"><button class="btn" id="directionZip" type="button">下載素材與指令 ZIP ↓</button><button class="chip" id="copyReferenceResearch" type="button">複製視覺研究指令</button><button class="chip" type="button" data-skill="research">下載研究 Skill ↓</button></div>
+      <div class="line"><button class="btn" id="directionZip" type="button">下載設計包 .zip ↓</button><button class="chip" id="copyReferenceResearch" type="button">複製視覺研究指令</button><button class="chip" type="button" data-skill="research">下載研究 Skill ↓</button></div>
       <small id="directionZipStatus" role="status"></small>
       <div class="line"><label class="field">匯入研究結果 ZIP<input id="referenceResearchZip" type="file" accept=".zip,application/zip"></label><small id="referenceResearchStatus" role="status"></small></div>
       <label class="field">研究摘要 REFERENCE_RESEARCH.md<textarea id="referenceReport" rows="5" placeholder="也可直接貼上研究用設計規範與觀察…"></textarea></label>
@@ -1293,7 +1293,8 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
   sites.forEach(s=>s.page=AtlasDemo.page);
   const presets=[["單色 · 靛藍",260,.52,.18,0],["單色 · 松綠",171,.47,.1,0],["相鄰 · 海風",220,.5,.14,1],["相鄰 · 暮紅",20,.55,.2,1],["互補 · 林野",155,.43,.088,2],["互補 · 鈷橙",252,.52,.18,2]];
   const fonts={sans:["現代黑體",'"Inter","Noto Sans TC",system-ui,sans-serif',800],serif:["人文宋體",'Georgia,"Noto Serif TC","Songti TC",serif',600],mono:["等寬科技",'"JetBrains Mono","Noto Sans TC",monospace',700]};
-  const shadows=["none","0 5px 16px #00000014","0 12px 28px #00000030"];
+  // Two-layer shadows: a tight contact shadow plus a soft ambient one, so "lift" reads clearly against light backgrounds
+  const shadows=["none","0 1px 3px #0000001a, 0 8px 20px -6px #00000038","0 3px 8px #00000024, 0 24px 48px -12px #00000066"];
   const labels={bg:"頁面背景",surface:"卡片底色",text:"標題文字",muted:"說明文字",primary:"主按鈕",onPrimary:"按鈕文字",secondary:"主視覺底色",accent:"重點標記",border:"分隔線",success:"成功狀態",warning:"提醒狀態",error:"錯誤狀態",info:"資訊狀態"};
   const options={
     layout:{split:"文左圖右",reverse:"圖左文右",center:"置中"},
