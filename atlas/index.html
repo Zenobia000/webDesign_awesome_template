@@ -665,7 +665,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
   <div class="wrap">
     <a class="brand" href="landing.html" title="回到 Atlas 介紹頁"><i></i>REF.SYS / Atlas</a>
     <nav class="nav" aria-label="工作臺">
-      <span class="cap">流程</span><a class="step" href="#start"><i>1–3</i>需求</a><a class="step" href="#research"><i>4</i>風格研究</a><a class="step" href="#generate"><i>5–6</i>設計生成</a><a class="step end" href="#system"><i>7</i>專案成果</a><span class="cap">工具</span><a class="tool" href="#dna">DNA 拆解臺</a><a class="tool" href="#color">色彩實驗室</a><a class="tool" href="#map">資源 L1–L8 ↗</a><a class="tool" href="../02-website/guide/index.html" target="atlas-workshop-guide">咖啡工作坊 ↗</a>
+      <span class="cap">流程</span><a class="step" href="#start"><i>1–3</i>需求</a><a class="step" href="#research"><i>4</i>風格研究</a><a class="step" href="#generate"><i>5–6</i>設計生成</a><a class="step end" href="#system"><i>7</i>專案成果</a><span class="cap">工具</span><a class="tool" href="#dna">DNA 拆解臺</a><a class="tool" href="#color">色彩實驗室</a><a class="tool" href="#map">資源 L1–L8 ↗</a><a class="tool" href="../02-website/guide/index.html#practice" target="atlas-workshop-guide">咖啡工作坊 ↗</a>
     </nav>
     <button class="themebtn" id="themeBtn" aria-label="切換工作臺深淺色">◐</button>
   </div>
@@ -703,13 +703,13 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
       <p class="lede">前三步只談內容：網站為誰而做、要說什麼、訪客要做哪件事。配色、字體和版面留到第 4 步風格研究再決定。</p>
     </div>
     <nav id="workflowSteps" aria-label="從需求到網站的交付流程">
-      <a href="#start"><b>1–3 需求</b><span class="flow-tools">Atlas → 網頁 AI → Atlas</span><span>回答訪談、確認 Brief</span><small>atlas-brief.json</small><small id="flowBrief"></small></a>
-      <a href="#research"><b>4 研究與風格</b><span class="flow-tools">Atlas → CLI／網頁 AI → Atlas</span><span>搜集證據、生成並選定風格板</span><small>研究規範、定調 JSON、風格板</small><small id="flowResearch"></small></a>
-      <a href="#generate"><b>5–6 素材與設計</b><span class="flow-tools">Atlas → 網頁 AI → Design</span><span>生素材、出桌機與手機設計</span><small>DESIGN.md 初版、素材、定稿 ZIP</small><small id="flowDesign"></small></a>
-      <a href="#system"><b>7 實作與驗收</b><span class="flow-tools">Atlas → CLI → 瀏覽器</span><span>交給 Claude Code 或 Codex 建置</span><small>網站資料夾、可開啟的網址</small><small id="flowSite"></small></a>
+      <a href="#start"><b>1–3 想清楚 · 需求</b><span class="flow-tools">Atlas → 和 AI 聊天 → Atlas</span><span>說出想法，整理成需求清單</span><small id="flowBrief"></small></a>
+      <a href="#research"><b>4 選個性 · 風格</b><span class="flow-tools">Atlas → AI 看圖 → Atlas</span><span>找喜歡的畫面，選定網站的樣子</span><small id="flowResearch"></small></a>
+      <a href="#generate"><b>5–6 定樣式、先看圖</b><span class="flow-tools">Atlas → AI 畫圖</span><span>訂好共同樣式，確認電腦與手機設計</span><small id="flowDesign"></small></a>
+      <a href="#system"><b>7 做出來 · 實作</b><span class="flow-tools">Atlas → 開發 AI → 瀏覽器</span><span>做成真的網站，親自當客人測試</span><small id="flowSite"></small></a>
     </nav>
-    <details class="block skill-setup" id="skillSetup"><summary>AI 工具準備　Atlas Skills</summary>
-      <p>依你使用的工具下載即可。每個階段已配好對應 Skill。</p>
+    <details class="block skill-setup" id="skillSetup"><summary>進階準備：讓 AI 記住操作方法</summary>
+      <p>Skill 是給 AI 的操作指引。有需要時依使用的工具安裝，也可以直接複製各階段的完整指令。</p>
       <div class="output-steps"><div><b>Claude／Gemini 網頁版</b><p>下載共用 Skill ZIP，從該工具的 Skills 設定匯入。也可直接使用各階段的完整指令。</p><button class="chip" id="downloadWebSkills" type="button">下載網頁版 Skill ↓</button></div><div><b>Claude Code／Codex／Gemini CLI</b><p>每次下載設計包或開發交接包，解壓後即包含專案用 Skills。也可單獨下載 Skills 包。</p><button class="chip" id="downloadCliSkills" type="button">下載 CLI Skills ↓</button></div></div>
     </details>
     <div class="trio" id="sites"></div>
@@ -726,28 +726,29 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
       <div id="brief"></div>
     </div>
     <div class="block" id="briefAI">
-      <div class="rowline"><h3><span class="stepno">STEP 2</span>AI 訪談</h3><small id="ivReady"></small></div>
-      <p class="intro">AI 會逐題確認內容與行銷流程，不討論視覺。資訊足夠時，它會先提出第一版方向，再問你是否整理成 Brief。</p>
-      <details id="briefConvertHelp"><summary>開始 AI 訪談</summary>
+      <div class="rowline"><h3><span class="stepno">STEP 2</span>和 AI 聊一聊</h3><small id="ivReady"></small></div>
+      <p class="intro">讓 AI 像顧問一樣問你問題，幫忙想清楚客人需要什麼。覺得方向可以，就請它整理成一份需求清單。</p>
+      <details id="briefConvertHelp"><summary>開始和 AI 聊天</summary>
         <small>把指令貼給 Claude、ChatGPT 或 Gemini。AI 會沿用本次填答與原對話的素材。看到第一版方向後，可直接回答「可以」，也可以先說想改哪裡。</small>
-        <textarea id="convertTask" readonly rows="6" aria-label="AI 訪談指令"></textarea>
-        <div class="line"><button id="copyConvert" class="chip" type="button">複製訪談指令</button><button id="copyBriefData" class="chip" type="button">已安裝 Skill：複製訪談資料</button><a href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude ↗</a><button class="chip" type="button" data-skill="brief">下載訪談 Skill ↓</button></div>
+        <div class="line"><button id="copyConvert" class="btn" type="button">複製訪談指令</button><a href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude ↗</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
+        <details><summary>查看要貼給 AI 的內容</summary><textarea id="convertTask" readonly rows="6" aria-label="AI 訪談指令"></textarea></details>
+        <details><summary>進階工具（選用）</summary><div class="line"><button id="copyBriefData" class="chip" type="button">已安裝 Skill：複製訪談資料</button><button class="chip" type="button" data-skill="brief">下載訪談 Skill ↓</button></div></details>
       </details>
-      <h3 class="step-head"><span class="stepno">STEP 3</span>整理成 Brief</h3>
-      <label class="field">貼回 AI 回傳的 Brief JSON<textarea id="briefPrompt" rows="4" aria-describedby="briefValidation" placeholder="貼上確認後產出的 JSON，或你已有的 Markdown 需求稿…"></textarea></label>
+      <h3 class="step-head"><span class="stepno">STEP 3</span>存好需求</h3>
+      <label class="field">把 AI 整理的需求貼在這裡<textarea id="briefPrompt" rows="4" aria-describedby="briefValidation" placeholder="複製 AI 最後整理好的整段內容，貼在這裡…"></textarea></label>
       <small id="briefValidation" class="fail" role="status" hidden></small>
       <div id="briefReview" class="brief-review" hidden></div>
-      <small>可直接在訪談 AI 的對話中提供內容附件。回填 Brief 後，到風格研究的 4A 一次收集設計包要用的檔案與參考素材。</small>
-      <div class="stage-result">完成時，Atlas 已讀取需求 Brief，會將主要行動、驗收條件與內容帶進後續研究。<small>　輸出 atlas-brief.json</small></div>
-      <div class="line"><a class="btn" href="#research">下一步：風格研究 →</a><small>Brief 確認後，再開始找參考網站與素材。</small></div>
+      <small>需要的資料可以直接交給聊天的 AI。存好需求後，再到風格研究集中放入網站要用的照片與參考圖。</small>
+      <div class="stage-result">做好這一步，Atlas 就會記住你的客人、網站目的和頁面內容，接下來不用再重講一次。</div>
+      <div class="line"><a class="btn" href="#research">下一步：風格研究 →</a><small>需求確認後，再開始找喜歡的網站樣子。</small></div>
     </div>
     <details class="block"><summary>從想法到上線　／　七步流程</summary>
       <ol class="journey">
         <li>說說你的想法　回答三題，視需要補充，只談網站目的、對象和行動。</li>
         <li>AI 訪談　把訪談指令貼給 Claude，逐題確認內容與行銷流程。</li>
-        <li>整理成 Brief　把 AI 回傳的 JSON 貼回 Atlas。這三步都不討論視覺。</li>
+        <li>存好需求　把 AI 整理的整段內容貼回 Atlas。</li>
         <li>風格研究　用截圖或研究 Skill 取得可見證據，融合需求成風格板，選定後回填定調紀錄。</li>
-        <li>設計準備　先依選定方向建立 DESIGN.md 初版，再寫設計提示詞。</li>
+        <li>設計準備　先訂好全站共同樣式，再準備給設計工具的說明。</li>
         <li>畫面與設計系統　沿用初版規範產出桌機、手機畫面，核可後定版 DESIGN.md。</li>
         <li>建置與上線　交給 Claude Code 逐區塊實作，驗收無障礙、效能與文案事實後上線。</li>
       </ol>
@@ -784,23 +785,24 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
         <li><b>讓 AI 實際研究網頁</b><p>使用可用的瀏覽器工具收集截圖，為每個來源寫研究用 DESIGN.md，整合成 REFERENCE_RESEARCH.md。</p></li>
         <li><b>帶回研究結果</b><p>匯入 atlas-reference-research.zip，或貼上整合後的研究 Markdown，再進入風格提案。</p></li>
       </ol>
-      <div class="line"><button class="btn" id="directionZip" type="button">下載設計包 .zip ↓</button><button class="chip" id="copyReferenceResearch" type="button">複製視覺研究指令</button><button class="chip" type="button" data-skill="research">下載研究 Skill ↓</button></div>
+      <div class="line"><button class="btn" id="directionZip" type="button">下載設計包 .zip ↓</button><button class="chip" id="copyReferenceResearch" type="button">複製視覺研究指令</button></div><details><summary>進階工具（選用）</summary><button class="chip" type="button" data-skill="research">下載研究 Skill ↓</button></details>
       <small id="directionZipStatus" role="status"></small>
       <div class="line"><label class="field">匯入研究結果 ZIP<input id="referenceResearchZip" type="file" accept=".zip,application/zip"></label><small id="referenceResearchStatus" role="status"></small></div>
       <label class="field">研究摘要 REFERENCE_RESEARCH.md<textarea id="referenceReport" rows="5" placeholder="也可直接貼上研究用設計規範與觀察…"></textarea></label>
       <div class="stage-result">產出　<code>REFERENCE_RESEARCH.md</code>、逐來源研究用 DESIGN.md 與參考截圖。後續定調會使用這份研究。</div>
     </div>
     <div class="block" id="directionBlock">
-      <h3><span class="stepno">4C</span> 融合風格並生成提案</h3>
-      <p>依內容 Brief、研究規範與參考截圖生成兩個不同網站方向。Codex 或有生圖工具的 AI 可直接產圖；使用 Claude Code 的同學也可請它輸出 MOODBOARD_PROMPT.md，將指令與指定截圖帶到 Gemini 或 ChatGPT 生圖。</p>
+      <h3><span class="stepno">4C</span> 看看網站的不同樣子</h3>
+      <p>貼給能生圖的 AI，附上你喜歡的截圖，請它畫出同一網站的兩種樣子。如果 AI 只給你生圖指令，就把指令與指定截圖帶到 Gemini 或 ChatGPT 生圖。</p>
       <small id="referenceEvidence" role="status"></small>
-      <div class="line"><button id="copyDirection" class="btn" type="button">複製定調指令</button><button id="copyDirectionData" class="chip" type="button">已安裝 Skill：只複製專案資料</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><button class="chip" type="button" data-skill="direction">下載定調 Skill ↓</button></div>
+      <div class="line"><button id="copyDirection" class="btn" type="button">複製定調指令</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a></div>
+      <details><summary>進階工具（選用）</summary><div class="line"><button id="copyDirectionData" class="chip" type="button">已安裝 Skill：只複製專案資料</button><button class="chip" type="button" data-skill="direction">下載定調 Skill ↓</button></div></details>
       <details><summary>預覽定調指令</summary><textarea id="directionTask" readonly rows="8" aria-label="定調指令"></textarea></details>
       <h3 class="step-head" id="directionSave"><span class="stepno">4D</span> 選定方向並保存</h3>
       <p>比較生成的長頁提案，告訴剛才的設計 AI 選哪個方向。保存核可的風格板，並讓它產出 atlas-direction.json。</p>
       <div class="line"><label class="field">加入選定的風格板<input type="file" id="boardFile" accept="image/*"></label><small id="boardStatus" role="status"></small><button class="chip" type="button" id="removeBoard" hidden>移除風格板</button></div>
       <img id="boardPreview" hidden alt="已選定的風格板">
-      <label class="field">貼回定調紀錄<textarea id="directionInput" rows="4" aria-describedby="directionValidation" placeholder="選定後對 AI 說「就這個」，把它輸出的定調紀錄貼在這裡…"></textarea></label>
+      <label class="field">貼上 AI 整理好的風格決定<textarea id="directionInput" rows="4" aria-describedby="directionValidation" placeholder="選定後對 AI 說「就這個」，把它輸出的定調紀錄貼在這裡…"></textarea></label>
       <small id="directionValidation" class="fail" role="status" hidden></small>
       <div id="directionReview" class="brief-review" hidden></div>
       <div class="stage-result">產出　<code>atlas-direction.json</code> 與選定的風格板。這些會帶入第 5 步的素材與設計提示詞。</div>
@@ -815,7 +817,8 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
       <p>依內容 Brief 與選定風格，請 AI 規劃每個區塊需要的照片、影片或 3D 素材。已有品牌素材的專案可以直接使用下方第 5 步。</p>
       <details id="assetTools"><summary>規劃及生成素材</summary>
         <p>先複製素材規劃指令。將 AI 回傳的 JSON 貼回，選用素材匣中的成品或上傳生成結果。需要生圖時，用卡片上的指令交給圖片或影片工具。</p>
-        <div class="line"><button class="btn" id="copyAssetPlan" type="button">複製素材規劃指令</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><button class="chip" type="button" data-skill="asset">下載素材 Skill ↓</button></div>
+        <div class="line"><button class="btn" id="copyAssetPlan" type="button">複製素材規劃指令</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a></div>
+      <details><summary>進階工具（選用）</summary><div class="line"><button class="chip" type="button" data-skill="asset">下載素材 Skill ↓</button></div></details>
         <label class="field">貼回素材規劃 JSON<textarea id="assetPlanInput" rows="4" aria-describedby="assetPlanStatus" placeholder="貼上 AI 回傳的 atlasAssets JSON…"></textarea></label>
         <small id="assetPlanStatus" role="status"></small>
         <div id="assetPlanCards" class="asset-plan-grid"></div>
@@ -823,22 +826,24 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
       </details>
     </div>
     <div class="block output-guide" id="designSystem">
-      <h3><span class="stepno">5B</span>建立設計系統初版</h3>
-      <p>使用 atlas-design-system，將選定的風格板與內容 Brief 轉為共用的色彩、字體、間距、元件與互動規則。</p>
-      <div class="line"><button class="btn" id="copySystemTask" type="button">複製設計系統指令</button><button class="chip" id="copySystemData" type="button">已安裝 Skill：複製專案資料</button><button class="chip" data-skill="system" type="button">下載設計系統 Skill ↓</button><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
-      <label class="field">貼回 AI 產出的 DESIGN.md 初版<textarea id="designDraft" rows="6" placeholder="貼上完整 Markdown，包含色彩、字體、間距與元件規範…"></textarea></label>
+      <h3><span class="stepno">5B</span>訂好共同樣式（設計系統）</h3>
+      <p>就像一家店的招牌和菜單有共同風格，先請 AI 整理全站共用的顏色、字體、按鈕與留白。</p>
+      <div class="line"><button class="btn" id="copySystemTask" type="button">複製設計系統指令</button><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
+      <details><summary>進階工具（選用）</summary><div class="line"><button class="chip" id="copySystemData" type="button">已安裝 Skill：複製專案資料</button><button class="chip" data-skill="system" type="button">下載設計系統 Skill ↓</button></div></details>
+      <label class="field">貼上 AI 整理的共同樣式（DESIGN.md 初版）<textarea id="designDraft" rows="6" placeholder="貼上完整 Markdown，包含色彩、字體、間距與元件規範…"></textarea></label>
       <div class="line"><label class="field">或選擇 Markdown 檔<input id="designDraftFile" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain"></label><button class="chip" id="downloadDesignDraft" type="button" hidden>下載 DESIGN.md ↓</button><small id="designDraftStatus" role="status"></small></div>
       <div class="stage-result">產出　DESIGN.md 初版。第 5C 步會帶入規範；設計畫面核可後再定版。</div>
     </div>
     <div class="block output-guide" id="promptBlock">
-      <h3><span class="stepno">5C</span>寫出設計提示詞</h3>
+      <h3><span class="stepno">5C</span>整理給設計工具的說明</h3>
       <p id="directionState" role="status"></p>
       <ol class="output-steps">
         <li><b>開一個新對話</b><p>用高階模型：Claude Opus，或 ChatGPT、Gemini 的高階版本。新對話裡沒有被否決的情緒板，寫出來的提示詞比較乾淨。</p></li>
         <li><b>貼上指令與附件</b><p>帶入 DESIGN.md 初版，並附上選定的風格板及借用的素材截圖。</p></li>
         <li><b>取得設計提示詞</b><p>它會先深度分析被借用的素材，再輸出一段可以整段複製的設計提示詞。</p></li>
       </ol>
-      <div class="line"><button id="copyPromptTask" class="btn" type="button">複製寫提示詞指令</button><button id="copyPromptData" class="chip" type="button">已安裝 Skill：只複製專案資料</button><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><button class="chip" type="button" data-skill="prompt">下載提示詞 Skill ↓</button></div>
+      <div class="line"><button id="copyPromptTask" class="btn" type="button">複製寫提示詞指令</button><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a></div>
+      <details><summary>進階工具（選用）</summary><div class="line"><button id="copyPromptData" class="chip" type="button">已安裝 Skill：只複製專案資料</button><button class="chip" type="button" data-skill="prompt">下載提示詞 Skill ↓</button></div></details>
       <details><summary>預覽指令</summary><textarea id="task" readonly rows="8" aria-label="寫提示詞指令"></textarea></details>
       <div class="stage-result">產出　可整段貼入 Claude Design 或 Stitch 的設計提示詞，並帶入選定風格、素材與內容規格。</div>
     </div>
@@ -970,9 +975,10 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     <div class="block" id="buildHandoff">
       <h3><span class="stepno">STEP 7</span> 建置與驗收網站</h3>
       <ol class="output-steps"><li><b>下載開發交接包</b><p>解壓 ZIP，在 Claude Code、Codex 或 Gemini CLI 開啟資料夾，使用 atlas-build 實作。專案 Skills、定稿原 ZIP 和需求都在同一包。</p></li><li><b>開啟實作網站</b><p>請 AI 啟動本機網站，交付入口，沿用 DESIGN.md 與核可畫面。</p></li><li><b>操作驗收</b><p>使用 atlas-ui-review，在瀏覽器測主要 CTA、桌機、手機與鍵盤，取得 QA.md；後續可局部修改與重測。</p></li></ol>
-      <div class="line"><button class="btn" id="downloadBuildKit" type="button" disabled>下載開發交接包 ZIP ↓</button><button class="chip" id="copyBuildHandoff" type="button">複製實作交接指令</button><button class="chip" data-skill="build" type="button">下載實作 Skill ↓</button><button class="chip" id="copyHandoffMd" type="button">複製需求交接草稿</button></div>
+      <div class="line"><button class="btn" id="downloadBuildKit" type="button" disabled>下載開發交接包 ZIP ↓</button><button class="chip" id="copyBuildHandoff" type="button">複製實作交接指令</button><button class="chip" id="copyHandoffMd" type="button">複製需求交接草稿</button></div>
       <small id="buildKitStatus" role="status">先匯入設計定稿 ZIP。</small>
-      <div class="line"><button class="chip" id="copyUiReview" type="button">複製網站驗收指令</button><button class="chip" data-skill="review" type="button">下載驗收 Skill ↓</button></div>
+      <div class="line"><button class="chip" id="copyUiReview" type="button">複製網站驗收指令</button></div>
+      <details><summary>進階工具（選用）</summary><div class="line"><button class="chip" data-skill="build" type="button">下載實作 Skill ↓</button><button class="chip" data-skill="review" type="button">下載驗收 Skill ↓</button></div></details>
       <div class="stage-result">完成時，取得含網站入口的實作資料夾、可開啟的預覽或部署網址，以及主要功能驗收結果。</div>
       <label class="field">實際網站入口<input type="text" id="siteResult" placeholder="例如 http://localhost:3000 或 site/index.html"></label>
       <label><input type="checkbox" id="siteVerified"> 我已開啟實際網站並驗收主要操作、桌機與手機版</label>
@@ -1597,8 +1603,8 @@ ${esc(context)}
     const raw=refined();
     const result=parseBrief(raw);
     $("#convertTask").value=convertTask();
-    $("#ivReady").textContent={brief:"Atlas Brief 格式已確認",markdown:"已讀取文字需求稿",invalid:"JSON 格式待修正"}[result.kind]
-      ||(miss.length?"可貼上已有的 Brief":"已可開始 AI 訪談");
+    $("#ivReady").textContent={brief:"需求已讀取，可以繼續",markdown:"已讀取文字需求稿",invalid:"內容格式待修正"}[result.kind]
+      ||(miss.length?"可貼上已有的需求":"可以開始和 AI 聊天");
     const input=$("#briefPrompt");
     if(document.activeElement!==input)input.value=raw;
     const feedback=$("#briefValidation");
@@ -2301,7 +2307,7 @@ ${esc(context)}
   function updateWorkflowOverview(){
     const brief=parseBrief(refined()),state=workflowState(),direction=directionReady(parseDirection());
     const assets=AtlasProduction.parse(assetPlanState().raw);
-    $("#flowBrief").textContent=brief.kind==="brief"?"已取得 Brief":brief.kind==="markdown"?"已有文字草稿":"待確認需求";
+    $("#flowBrief").textContent=brief.kind==="brief"?"已整理需求":brief.kind==="markdown"?"已有文字草稿":"待確認需求";
     $("#flowResearch").textContent=direction?(state.board?"已選定風格與畫面":"已貼回定調紀錄"):state.report?"已取得視覺研究":project.refs.length?"已有參考素材":"開始收集參考";
     $("#flowDesign").textContent=state.designDraft?.text?"已有設計系統初版":assets.kind==="plan"?"已有素材規劃":direction?"可開始規劃設計系統":"等待選定方向";
     const outcome=siteOutcome();
@@ -2700,7 +2706,7 @@ ${esc(context)}
   }
   on("#importBriefRefs",()=>{
     const pending=briefRefsToImport();
-    project.refs.push(...pending.map(item=>({key:item.url,url:item.url,name:item.url,dims:["Layout"],note:item.note,from:"需求 Brief"})));
+    project.refs.push(...pending.map(item=>({key:item.url,url:item.url,name:item.url,dims:["Layout"],note:item.note,from:"需求清單"})));
     refsChanged();toast(`已帶入 ${pending.length} 個參考網址，可補上對應截圖。`);
   });
   function renderResearch(){
@@ -3617,13 +3623,13 @@ ${esc(context)}
     }else ({dna:renderDna,color:renderColor})[route]();
     paintPreview();
   }
-  const pageNames={start:"需求 Brief",research:"風格研究",generate:"設計生成",dna:"DNA 拆解臺",color:"色彩實驗室",system:"專案成果",map:"資源 L1–L8"};
+  const pageNames={start:"需求清單",research:"風格研究",generate:"設計生成",dna:"DNA 拆解臺",color:"色彩實驗室",system:"專案成果",map:"資源 L1–L8"};
   let libraryOrigin=null;
   const pageLabel=()=>practicing()?pageNames[route]+" · "+exercise()[0]:pageNames[route];
   function breadcrumbs(){
     const parts=[];
     const link=(hash,name)=>`<a href="#${hash}">${esc(name)}</a>`;
-    if(route!=="start")parts.push(link("start","需求 Brief"));
+    if(route!=="start")parts.push(link("start","需求清單"));
     if(route==="map"){
       if(libraryOrigin&&libraryOrigin.route!=="start")parts.push(link(libraryOrigin.route,"← "+libraryOrigin.label));
       const hash=location.hash.slice(1);

@@ -4,15 +4,15 @@
 
 ## 從這裡開始
 
-1. 從老師提供的站址開啟 [建站操作地圖](guide/index.html)，展開「課前準備」下載文案和照片。本機上課時，可從整份專案啟動 VS Code Live Server。
-2. 按地圖亮起的操作節點執行，完成後回講義按「完成，下一步」。每一關都有工具連結、操作、要帶入的資料及成果。已有截圖可略過 4B 的 CLI 視覺研究。
-3. 5B 建立 DESIGN.md 初版並回填，5C 帶入初版寫設計指令。6B 匯入定稿 ZIP 檢查缺件，下載含 Skills 的開發交接包；7A 用 Claude Code、Codex 或 Gemini CLI 實作，7B 在瀏覽器驗收。上線檔案放在 `site/`，並把網站入口記錄到 Atlas 專案成果。
+1. 開啟 [工作坊](guide/index.html)，先體驗一家好店如何讓人第一眼信任、順暢完成想做的事、感受到用心。
+2. 按「開始用 Atlas 做網站」，跟著「想清楚 → 選個性 → 定樣式 → 先看圖 → 做出來」逐步操作。現成照片與文案在「開始前」及各小任務中下載。
+3. 取得可操作的網站後，回到「當一次客人」親自檢查電腦與手機畫面、主要按鈕及內容。開啟 [建站練習](guide/index.html#practice) 可接續已保存的進度。
 
 ## 課堂檔案
 
 | 位置 | 用途 |
 |---|---|
-| [guide/index.html](guide/index.html) | 步驟、操作連結、可複製的範例與驗收 |
+| [guide/index.html](guide/index.html) | 建站心法、互動體驗、五個階段的操作引導與驗收 |
 | [starter/examples/coffee-website.html](starter/examples/coffee-website.html) | 可點按與檢查手機版的完成範例 |
 | [starter/examples/content-coffee.md](starter/examples/content-coffee.md) | 咖啡店的公開文案、價目、按鈕去向與照片 |
 | [starter/assets/](starter/assets/) | 咖啡店照片與授權來源 |
