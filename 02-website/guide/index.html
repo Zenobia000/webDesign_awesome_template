@@ -3,40 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="第一眼信任、順暢達成目標、感受到用心：從一家好店，理解好網站的設計心法。">
-<title>一個好網站，像一家好店｜Atlas 建站心法</title>
+<meta name="description" content="Atlas 建站工具書：從一家咖啡店理解 UI、UX 與用心服務，依七步操作完成網站。">
+<title>Atlas 建站工具書｜巷口烘豆所</title>
 <link rel="stylesheet" href="guide.css">
 <script src="guide.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#look">跳到第一個體驗</a>
-<header class="mast"><div class="wrap mast-inner">
-  <a class="brand" href="#mindset" aria-label="Atlas 建站心法，回到開場"><span class="brand-mark" aria-hidden="true">A</span> Atlas <span class="brand-detail">建站心法</span></a>
-  <nav aria-label="三個觀念"><a href="#look">第一眼</a><a href="#flow">找得到</a><a href="#care">被用心對待</a></nav>
-  <a class="launch" href="../../atlas/index.html#start/coffeeCase">開始使用 Atlas <span aria-hidden="true">↗</span></a>
-</div></header>
-<main id="mindset">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-photo"><img src="../starter/assets/sunlit-coffee.jpg" alt="陽光灑進來，一杯熱咖啡冒著蒸氣" fetchpriority="high"></div>
-    <div class="wrap hero-content">
-      <p class="hero-kicker">把網站想成一家店。</p>
-      <h1 id="hero-title"><span>一個好網站，</span><span>像一家<em>好店。</em></span></h1>
-      <blockquote><span>讓人在第一眼就<strong>喜歡並信任你</strong>，</span><span>接著能毫不費力地<strong>完成他想做的事</strong>，</span><span>並且在過程中感受到<strong>「被用心對待」</strong>。</span></blockquote>
-      <a class="round-link" href="#look"><span>現在，當一次客人。</span><b aria-hidden="true">↓</b></a>
+<a class="skip" href="#book-content">跳到教材內容</a>
+<header class="book-header">
+  <div class="header-inner">
+    <a class="brand" href="#mindset"><span class="brand-mark" aria-hidden="true">A</span><b>Atlas</b><span>建站工具書</span></a>
+    <div class="header-actions">
+      <button id="printManual" type="button" class="text-button">列印教材</button>
+      <a class="primary header-launch" href="../../atlas/index.html#start/coffeeCase" data-atlas>開啟 Atlas <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="hero-bottom wrap"><a href="#look"><small>UI · 門面</small><strong>第一眼信任</strong></a><a href="#flow"><small>UX · 動線</small><strong>順暢達成目標</strong></a><a href="#care"><small>Soul / Care · 服務</small><strong>感受到用心</strong></a></div>
-  </section>
+  </div>
+</header>
+<div class="mobile-chapter">
+  <label for="chapterSelect">章節</label>
+  <select id="chapterSelect" aria-label="選擇教材章節">
+    <option value="mindset">封面 · 閱讀地圖</option>
+    <optgroup label="心法 · 3 個觀念">
+      <option value="look">UI · 第一眼信任</option>
+      <option value="flow">UX · 順暢達成目標</option>
+      <option value="care">Care · 感受到用心</option>
+    </optgroup>
+    <optgroup label="動手做 · 7 個步驟">
+      <option value="step1">1 · 填三個問題</option>
+      <option value="step2">2 · 和 AI 聊一聊</option>
+      <option value="step3">3 · 存好需求</option>
+      <option value="step4">4 · 收素材、挑風格</option>
+      <option value="step5">5 · 訂好共同樣式</option>
+      <option value="step6">6 · 畫出完整網站</option>
+      <option value="step7">7 · 實作、操作驗收</option>
+    </optgroup>
+  </select>
+  <small id="mobileCount">封面</small>
+</div>
+<div class="book-layout">
+  <aside class="book-toc">
+    <nav aria-label="全書章節">
+      <div class="toc-title"><b>目錄</b><span id="stageCount">封面</span></div>
+      <a class="cover-tab" href="#mindset" data-page="mindset">閱讀地圖 <span aria-hidden="true">↗</span></a>
+      <div class="toc-theory">
+        <small>上篇 · 三個心法</small>
+        <a href="#look" data-page="look"><i>UI</i><span>第一眼信任</span></a>
+        <a href="#flow" data-page="flow"><i>UX</i><span>順暢達成目標</span></a>
+        <a href="#care" data-page="care"><i>♥</i><span>感受到用心</span></a>
+      </div>
+      <div class="toc-part">下篇 · 七步建站</div>
+    <div class="steps">
+      <div class="step-group">
+        <small>需求 · 想清楚</small>
+        <a href="#step1" data-page="step1" data-step="1"><i>1</i><span>填三個問題</span></a>
+        <a href="#step2" data-page="step2" data-step="2"><i>2</i><span>和 AI 聊一聊</span></a>
+        <a href="#step3" data-page="step3" data-step="3"><i>3</i><span>存好需求</span></a>
+      </div>
+      <div class="step-group">
+        <small>風格 · 選個性</small>
+        <a href="#step4" data-page="step4" data-step="4"><i>4</i><span>收素材、挑風格</span></a>
+      </div>
+      <div class="step-group">
+        <small>設計 · 先看圖</small>
+        <a href="#step5" data-page="step5" data-step="5"><i>5</i><span>訂好共同樣式</span></a>
+        <a href="#step6" data-page="step6" data-step="6"><i>6</i><span>畫出完整網站</span></a>
+      </div>
+      <div class="step-group">
+        <small>成果 · 做出來</small>
+        <a href="#step7" data-page="step7" data-step="7"><i>7</i><span>實作、操作驗收</span></a>
+      </div>
+    </div>
 
-  <section class="scene look-scene" id="look" aria-labelledby="look-title">
-    <div class="wrap scene-grid">
-      <div class="scene-copy" data-reveal>
-        <p class="chapter">01 / UI · 門面與裝潢</p>
+      <div class="nav-foot"><a href="../starter/examples/coffee-website.html" target="_blank" rel="noopener">看完成範例 ↗</a><a href="../starter/examples/content-coffee.md" download>下載課堂文案 ↓</a></div>
+    </nav>
+  </aside>
+  <main class="book-content" id="book-content">
+    <section class="book-page cover-page" id="mindset" aria-labelledby="cover-title">
+      <div class="book-cover">
+        <div class="cover-text">
+          <p class="cover-kicker">Atlas 建站工作坊 <span>巷口烘豆所</span></p>
+          <h1 id="cover-title">一個好網站，<br>像一家<span>好店。</span></h1>
+          <p class="cover-quote">讓人在第一眼就喜歡並信任你，接著能毫不費力地完成他想做的事，並且在過程中感受到「被用心對待」。</p>
+          <a class="primary cover-button" href="#look">翻開第一章 <span aria-hidden="true">→</span></a>
+          <a class="cover-other" href="#step1">直接開始七步建站 ↗</a>
+        </div>
+        <figure class="cover-art">
+          <img src="../starter/assets/sunlit-coffee.jpg" alt="窗邊陽光與冒著熱氣的咖啡" fetchpriority="high">
+          <figcaption>先當一次客人，再當一次老闆。</figcaption>
+        </figure>
+      </div>
+      <div class="roadmap">
+        <div class="roadmap-heading"><h2>這本書怎麼用？</h2><p>先用三個真的能操作的體驗學會判斷好網站，再跟著 Atlas 完成咖啡店案例。跟不上時，直接使用各步驟預備好的範例。</p></div>
+        <div class="concept-index">
+          <a href="#look"><span class="index-tag">UI</span><b>第一眼信任</b><small>選一家你想走進去的店。</small><span class="index-arrow">↗</span></a>
+          <a href="#flow"><span class="index-tag">UX</span><b>順暢達成目標</b><small>試試看能否快速找到豆單。</small><span class="index-arrow">↗</span></a>
+          <a href="#care"><span class="index-tag">CARE</span><b>感受到用心</b><small>讓店家幫你挑一包合口味的豆。</small><span class="index-arrow">↗</span></a>
+        </div>
+        <div class="roadmap-heading work-heading"><h2>七步開一間店</h2><p>每一步都有操作位置、可複製的文字、範例檔與完成條件。</p></div>
+        <div class="journey-map">
+          <div class="journey-group"><h3>需求 <span>想清楚</span></h3><a href="#step1"><i>1</i>填三個問題</a><a href="#step2"><i>2</i>和 AI 聊一聊</a><a href="#step3"><i>3</i>存好需求</a></div>
+          <div class="journey-group"><h3>風格 <span>選個性</span></h3><a href="#step4"><i>4</i>收素材、挑風格</a></div>
+          <div class="journey-group"><h3>設計 <span>先看圖</span></h3><a href="#step5"><i>5</i>訂好共同樣式</a><a href="#step6"><i>6</i>畫出完整網站</a></div>
+          <div class="journey-group"><h3>成果 <span>做出來</span></h3><a href="#step7"><i>7</i>實作、操作驗收</a></div>
+        </div>
+        <div class="case-preview">
+          <a href="../starter/examples/coffee-website.html" target="_blank" rel="noopener"><img src="../starter/examples/classroom/coffee-desktop.webp" alt="巷口烘豆所範例網站首屏與三款咖啡豆商品" loading="lazy"></a>
+          <div><h3>今天的練習題</h3><p>替虛構的巷口烘豆所做網站。讓想在家沖咖啡的客人，一眼看懂品牌，找到本週豆單，知道自己該選哪一包。</p><a href="../starter/examples/coffee-website.html" target="_blank" rel="noopener">打開完成範例 ↗</a></div>
+        </div>
+      </div>
+    </section>
+  <section class="book-page concept look-scene" id="look" aria-labelledby="look-title">
+    <div class="scene-grid">
+      <div class="scene-copy">
+        <p class="chapter"><span>心法 01</span> UI · 門面與裝潢</p>
         <h2 id="look-title">第一眼，<br><em>就想進門。</em></h2>
         <p>路過一家店，你會看招牌、裝潢和它給人的感覺。網站也一樣。清楚的文字、一致的色彩與合適的照片，讓人願意多看一眼。</p>
         <p class="audience-question">同一家咖啡店，這兩個店面，你想走進哪一個？</p>
-        <a class="next-scene" href="#flow">走進去看看 <span aria-hidden="true">↓</span></a>
+        <aside class="margin-note"><b>做網站時怎麼用？</b><p>到了 <a href="#step4">第 4 步風格研究</a>，把喜歡的招牌、色彩、照片與字體找出來，讓客人第一眼認得你的個性。</p></aside>
       </div>
-      <div class="look-interaction" data-reveal>
+      <div class="look-interaction">
         <div class="choice-grid" role="group" aria-label="選一個想進去的咖啡店網站">
           <button type="button" class="store-choice" data-store="a" aria-pressed="false">
             <span class="choice-bar"><span>店面 A</span><span aria-hidden="true">○</span></span>
@@ -56,16 +141,16 @@
     </div>
   </section>
 
-  <section class="scene flow-scene" id="flow" aria-labelledby="flow-title">
-    <div class="wrap scene-grid flow-grid">
-      <div class="scene-copy" data-reveal>
-        <p class="chapter">02 / UX · 動線與點餐</p>
+  <section class="book-page concept flow-scene" id="flow" aria-labelledby="flow-title">
+    <div class="scene-grid flow-grid">
+      <div class="scene-copy">
+        <p class="chapter"><span>心法 02</span> UX · 動線與點餐</p>
         <h2 id="flow-title">想做的事，<br><em>馬上找到。</em></h2>
         <p>走進餐廳，客人要找菜單、點餐、結帳。網站也該把客人想做的事安排在容易找到的位置。</p>
         <p class="audience-question">想買咖啡豆？試試看能不能快速找到這週的豆單。</p>
-        <a class="next-scene" href="#care">再多想一步 <span aria-hidden="true">↓</span></a>
+        <aside class="margin-note"><b>做網站時怎麼用？</b><p>在 <a href="#step1">第 1 步</a> 想清楚客人最想完成的事，到了 <a href="#step7">第 7 步</a>，親自按一次按鈕確認能到正確位置。</p></aside>
       </div>
-      <div class="flow-interaction" data-reveal>
+      <div class="flow-interaction">
         <ol class="flow-track" aria-label="找豆單的過程"><li data-step="arrive" class="active">進入網站</li><li data-step="action">看豆單</li><li data-step="result">找到咖啡豆</li></ol>
         <div class="demo-browser">
           <div class="demo-top"><b>巷口烘豆所</b><small>咖啡店示範</small></div>
@@ -77,17 +162,18 @@
     </div>
   </section>
 
-  <section class="scene care-scene" id="care" aria-labelledby="care-title">
-    <div class="care-photo" aria-hidden="true"><img src="../starter/assets/brewing.jpg" alt="" loading="lazy"></div>
-    <div class="wrap scene-grid care-grid">
-      <div class="scene-copy" data-reveal>
-        <p class="chapter">03 / SOUL & CARE · 個性與服務</p>
+  <section class="book-page concept care-scene" id="care" aria-labelledby="care-title">
+
+    <div class="scene-grid care-grid">
+      <div class="scene-copy">
+        <p class="chapter"><span>心法 03</span> Soul / Care · 個性與服務</p>
         <h2 id="care-title">被懂得，<br><em>才會記住。</em></h2>
         <p>每週小批烘焙，是這家店的個性。把自己的咖啡知識變成客人聽得懂的建議，是貼心服務。</p>
         <p class="audience-question">第一次買豆，不懂烘焙度也沒關係。說說你平常怎麼喝。</p>
-        <a class="next-scene" href="#begin">換你來設計 <span aria-hidden="true">↓</span></a>
+        <aside class="margin-note"><b>做網站時怎麼用？</b><p>在 <a href="#step3">第 3 步</a> 記下客人的顧慮，在 <a href="#step6">第 6 步</a> 看畫面時，確認內容與操作都解決了顧慮。</p></aside>
       </div>
-      <div class="care-interaction" data-reveal>
+      <div class="care-interaction">
+        <div class="care-image"><img src="../starter/assets/brewing.jpg" alt="木桌上的手沖咖啡與陶杯"><span>把專業變成客人聽得懂的建議。</span></div>
         <div class="taste-card">
           <div class="taste-head"><span>巷口烘豆所</span><span>挑豆小助手</span></div>
           <h3>你平常<br>怎麼喝咖啡？</h3>
@@ -103,17 +189,91 @@
     </div>
   </section>
 
-  <section class="closing" id="begin" aria-labelledby="closing-title">
-    <div class="wrap closing-content" data-reveal>
-      <p class="chapter">換你當老闆。</p>
-      <h2 id="closing-title"><span>喜歡。</span><span>好用。</span><span>用心。</span></h2>
-      <p class="closing-description">先想清楚客人要什麼，再決定店的樣子。<br>你負責做決定，Atlas 幫你整理，AI 幫你畫出來、做出來。</p>
-      <a class="closing-launch" href="../../atlas/index.html#start/coffeeCase">開始用 Atlas 做網站 <span aria-hidden="true">↗</span></a>
-      <a class="example-link" href="operations.html">需要跟課堂進度？開啟七步操作手冊 ↗</a>
-      <a class="example-link" href="../starter/examples/coffee-website.html" target="_blank" rel="noopener">看看今天的咖啡店網站 ↗</a>
-    </div>
-  </section>
-</main>
-<footer><div class="wrap"><span>Atlas 建站心法 · 巷口烘豆所為虛構課堂品牌</span><a href="../starter/assets/README.md">照片來源與授權</a></div></footer>
+    <section class="book-page lesson" id="step1">
+      <div class="lesson-head"><span class="step-label">STEP 1 / 7</span><h2>填三個問題</h2><div class="tool-path"><span>Atlas</span><span>需求</span><span>說說你的想法</span></div></div>
+      <ol class="instructions"><li>在 Atlas 展開「咖啡店課堂案例」，按「用咖啡店案例開始」。</li><li>選行銷落地頁，回答目的、對象、行動三題。你也可以直接點每題下面的範例。</li></ol>
+      <a class="primary" href="../../atlas/index.html#start/coffeeCase" data-atlas>到 Atlas 開始填答 ↗</a>
+      <div class="samples"><h3>卡住了？直接用這三個答案</h3>
+        <div class="sample"><div class="sample-head"><b>目的｜這個網站是為了什麼而做？</b><button data-copy="answer-purpose">複製答案</button></div><p id="answer-purpose">替巷口烘豆所做一頁網站，介紹每週小批烘焙的咖啡豆，讓客人快速看懂本週有哪些豆子。</p></div>
+        <div class="sample"><div class="sample-head"><b>對象｜誰會來看？</b><button data-copy="answer-audience">複製答案</button></div><p id="answer-audience">下班後想在家沖咖啡的上班族，常用手機瀏覽，想快點挑到合口味的豆子，擔心看不懂風味術語。</p></div>
+        <div class="sample"><div class="sample-head"><b>行動｜希望訪客做哪一件事？</b><button data-copy="answer-action">複製答案</button></div><p id="answer-action">看本週豆單。按下後跳到同頁豆單，讓客人比較品名、口味和價格。</p></div>
+      </div>
+      <p class="done"><b>這一步完成</b>｜Atlas 顯示「必答完成」。</p>
+    </section>
+    <section class="book-page lesson" id="step2">
+      <div class="lesson-head"><span class="step-label">STEP 2 / 7</span><h2>和 AI 聊一聊</h2><div class="tool-path"><span>Atlas</span><span>Claude / ChatGPT / Gemini</span></div></div>
+      <ol class="instructions"><li>到 Atlas STEP 2「和 AI 聊一聊」，展開「開始和 AI 聊天」，按「複製訪談指令」。</li><li>開啟任一聊天 AI，貼上指令並回答它的問題。看到第一版方向時，確認內容是否符合自己的想法。</li></ol>
+      <div class="actions"><a class="primary" href="../../atlas/index.html#start/briefConvertHelp" data-atlas>到 Atlas 複製訪談指令 ↗</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
+      <div class="samples"><h3>準備好的咖啡店訪談</h3>
+        <div class="sample"><div class="sample-head"><b>直接交給聊天 AI</b><button data-file="../starter/examples/classroom/INTERVIEW_PROMPT.md">複製訪談指令</button></div><p>已寫好咖啡店目標、客人、內容與整理格式。可搭配<a href="../starter/examples/content-coffee.md" download>課堂文案</a>。</p><details data-preview="../starter/examples/classroom/INTERVIEW_PROMPT.md"><summary>查看完整指令</summary><pre></pre></details></div>
+        <div class="sample"><div class="sample-head"><b>AI 問到網站功能時</b><button data-copy="answer-function">複製答覆</button></div><p id="answer-function">首版只做靜態展示，讓客人按「看本週豆單」跳到本頁豆單，品名、價格與推薦喝法依課堂文案。暫時不做會員、購物車或付款。</p></div>
+        <div class="sample"><div class="sample-head"><b>第一版方向確認後再貼</b><button data-copy="answer-confirm">複製答覆</button></div><p id="answer-confirm">可以，就用這一版。請整理成可以貼回 Atlas 的完整 Brief JSON。</p></div>
+      </div>
+      <p class="done"><b>這一步完成</b>｜聊天 AI 交付一份完整需求清單。</p>
+    </section>
+    <section class="book-page lesson" id="step3">
+      <div class="lesson-head"><span class="step-label">STEP 3 / 7</span><h2>存好需求</h2><div class="tool-path"><span>聊天 AI</span><span>Atlas · 需求</span></div></div>
+      <ol class="instructions"><li>複製 AI 最後產出的整份需求，回到 Atlas STEP 3「存好需求」。</li><li>貼進「把 AI 整理的需求貼在這裡」。檢查目的、對象、主要按鈕及頁面內容；需要改再回頭修正。</li></ol>
+      <div class="sample"><div class="sample-head"><b>咖啡店完整需求範例</b><button data-file="../starter/examples/classroom/atlas-brief.json" data-go="#start/briefPrompt">複製並前往貼回欄位 ↗</button></div><p>如果前面的 AI 訪談還沒完成，可以先使用這份已整理好的課堂需求。</p><details data-preview="../starter/examples/classroom/atlas-brief.json"><summary>查看完整需求（JSON）</summary><pre></pre></details><a href="../starter/examples/classroom/atlas-brief.json" download>下載需求檔 ↓</a></div>
+      <p class="done"><b>這一步完成</b>｜Atlas 顯示「需求已讀取」，可以看到整理後的需求卡片。</p>
+    </section>
+    <section class="book-page lesson" id="step4">
+      <div class="lesson-head"><span class="step-label">STEP 4 / 7</span><h2>收素材、挑風格</h2><div class="tool-path"><span>Atlas · 風格研究</span><span>AI 研究／生圖</span><span>Atlas</span></div></div>
+      <div class="substep"><h3>4A｜收集照片與參考</h3><p>在風格研究按「加入兩張咖啡店照片」。打開「從 57 張站內範本挑選」，搜尋並加入 Organic Biophilic、Minimalism。</p>
+        <div class="reference-pair"><a href="../../styles/42-organic-biophilic.html" target="_blank" rel="noopener"><img src="../../atlas/img/styles/42-organic-biophilic.webp" alt="暖白底、綠色按鈕、襯線字與自然色卡片"><b>42 Organic Biophilic</b><span>借配色、字體</span></a><a href="../../styles/01-minimalism.html" target="_blank" rel="noopener"><img src="../../atlas/img/styles/01-minimalism.webp" alt="黑色大標、白底與三欄內容"><b>01 Minimalism</b><span>借留白、版面</span></a></div>
+        <div class="actions"><a class="primary" href="../../atlas/index.html#research/refTools" data-atlas>到 Atlas 加素材 ↗</a><a href="../starter/assets/hero.jpg" download>首屏照片 ↓</a><a href="../starter/assets/roaster.jpg" download>故事照片 ↓</a><a href="../../atlas/img/styles/42-organic-biophilic.webp" download>參考圖 42 ↓</a><a href="../../atlas/img/styles/01-minimalism.webp" download>參考圖 01 ↓</a></div>
+      </div>
+      <div class="substep"><h3>4B｜讓 AI 看懂參考畫面</h3><p>下載設計包並解壓縮，交給 Claude Code 或 Codex 研究；若課堂時間不足，下面有依站內範本截圖整理的研究摘要。</p>
+        <div class="sample"><div class="sample-head"><b>給開發 AI 的研究指令</b><button data-copy="research-command">複製指令</button></div><p id="research-command">請讀取並執行 prompts/0-reference-research.txt，檢視實際參考畫面，將研究規範與可核對截圖打包成 atlas-reference-research.zip。</p></div>
+        <div class="sample"><div class="sample-head"><b>已完成的課堂研究摘要</b><button data-file="../starter/examples/classroom/REFERENCE_RESEARCH.md" data-go="#research/referenceReport">複製並前往貼回欄位 ↗</button></div><details data-preview="../starter/examples/classroom/REFERENCE_RESEARCH.md"><summary>查看研究摘要</summary><pre></pre></details></div>
+        <a href="../../atlas/index.html#research/referenceResearch" data-atlas>到 Atlas 4B ↗</a>
+      </div>
+      <div class="substep"><h3>4C｜比較兩種網站提案</h3><p>按 Atlas「複製定調指令」，將指令與參考圖交給 ChatGPT 或 Gemini，看 A、B 兩個長頁風格。也可直接使用課堂預備指令。</p>
+        <div class="sample"><div class="sample-head"><b>長頁風格板生圖指令</b><button data-file="../starter/examples/classroom/MOODBOARD_PROMPT.md">複製生圖指令</button></div><details data-preview="../starter/examples/classroom/MOODBOARD_PROMPT.md"><summary>查看完整指令</summary><pre></pre></details></div>
+        <a class="board-link" href="../starter/examples/classroom/coffee-style-options.webp" target="_blank" rel="noopener"><img src="../starter/examples/classroom/coffee-style-options.webp" alt="同樣的咖啡店內容，以暖白森林綠 A 與黑白編輯風 B 並排展示"><span>課堂預備風格板 · 點開看大圖 ↗</span></a>
+        <div class="actions"><a href="../../atlas/index.html#research/directionBlock" data-atlas>到 Atlas 4C ↗</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
+      </div>
+      <div class="substep"><h3>4D｜選好並保存方向</h3><p>選 A 或 B，告訴剛才的 AI，請它整理風格決定。把選定圖上傳，再貼回 AI 的風格紀錄。課堂預備範例選 A 暖白森林綠。</p>
+        <div class="sample"><div class="sample-head"><b>A｜暖白森林綠</b><button data-file="../starter/examples/classroom/atlas-direction.json" data-go="#research/directionInput">複製並前往貼回欄位 ↗</button></div><details data-preview="../starter/examples/classroom/atlas-direction.json"><summary>查看完整風格決定（JSON）</summary><pre></pre></details><a href="../starter/examples/classroom/coffee-desktop.webp" download>下載選定的 A 風格畫面 ↓</a></div>
+        <a href="../../atlas/index.html#research/directionSave" data-atlas>到 Atlas 4D 上傳圖片 ↗</a>
+      </div>
+      <p class="done"><b>這一步完成</b>｜Atlas 已顯示風格方向及選定圖片，照片也已加入素材匣。</p>
+    </section>
+    <section class="book-page lesson" id="step5">
+      <div class="lesson-head"><span class="step-label">STEP 5 / 7</span><h2>訂好共同樣式</h2><div class="tool-path"><span>Atlas · 設計生成</span><span>聊天 AI</span><span>Atlas</span></div></div>
+      <div class="substep"><h3>5A｜有需要才補素材</h3><p>咖啡店已有兩張照片，可直接進入 5B。若想練習素材規劃，貼上這份範例，在卡片指定素材匣中已加入的照片並確認。</p>
+        <div class="sample"><div class="sample-head"><b>咖啡店素材規劃</b><button data-file="../starter/examples/classroom/atlas-assets.json" data-go="#generate/assetTools">複製並前往貼回欄位 ↗</button></div><details data-preview="../starter/examples/classroom/atlas-assets.json"><summary>查看素材清單（JSON）</summary><pre></pre></details></div>
+      </div>
+      <div class="substep"><h3>5B｜全站用同一組樣式</h3><p>按「複製設計系統指令」，在 Claude 或 Gemini 請 AI 整理。把 AI 的 Markdown 放回 Atlas 的共同樣式欄位。</p><a class="primary" href="../../atlas/index.html#generate/designSystem" data-atlas>到 Atlas 5B ↗</a>
+        <div class="sample"><div class="sample-head"><b>課堂共同樣式初版</b><button data-file="../starter/examples/classroom/DESIGN.md" data-go="#generate/designDraft">複製並前往貼回欄位 ↗</button></div><p>已準備好色票、字體、間距、元件、手機規則及動效。</p><details data-preview="../starter/examples/classroom/DESIGN.md"><summary>查看完整 DESIGN.md</summary><pre></pre></details><a href="../starter/examples/classroom/DESIGN.md" download>下載 DESIGN.md ↓</a></div>
+      </div>
+      <div class="substep"><h3>5C｜整理給畫圖 AI 的說明</h3><p>按「複製寫提示詞指令」，開新聊天，附上選定圖及重要參考素材。取得可直接貼進設計工具的完整說明。</p><a href="../../atlas/index.html#generate/promptBlock" data-atlas>到 Atlas 5C ↗</a>
+        <div class="sample"><div class="sample-head"><b>預備好的完整畫圖指令</b><button data-file="../starter/examples/classroom/DESIGN_PROMPT.md">複製設計提示詞</button></div><details data-preview="../starter/examples/classroom/DESIGN_PROMPT.md"><summary>查看完整設計提示詞</summary><pre></pre></details></div>
+      </div>
+      <p class="done"><b>這一步完成</b>｜Atlas 已存共同樣式，手上有一份可直接給設計工具的指令。</p>
+    </section>
+    <section class="book-page lesson" id="step6">
+      <div class="lesson-head"><span class="step-label">STEP 6 / 7</span><h2>畫出完整網站</h2><div class="tool-path"><span>Claude Design / Stitch</span><span>Atlas · 專案成果</span></div></div>
+      <ol class="instructions"><li>開啟設計工具，把 STEP 5C 的結果貼進去，附上選定風格圖、共同樣式、咖啡照片及文案。</li><li>檢視電腦 1440px、手機 390px 兩種完整畫面，跟設計 AI 討論並確認。</li><li>請 AI 補齊規範、交接文件、截圖與素材，下載 ZIP，回 Atlas「專案成果」匯入。</li></ol>
+      <div class="actions"><button class="primary" data-file="../starter/examples/classroom/DESIGN_PROMPT.md">複製完整畫圖指令</button><a href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><a href="https://stitch.withgoogle.com/" target="_blank" rel="noopener">Stitch ↗</a></div>
+      <div class="downloads"><b>給設計 AI 的附件</b><a href="../starter/examples/classroom/DESIGN.md" download>共同樣式</a><a href="../starter/examples/classroom/coffee-desktop.webp" download>選定風格</a><a href="../starter/examples/content-coffee.md" download>文案</a><a href="../starter/assets/hero.jpg" download>首屏照片</a><a href="../starter/assets/roaster.jpg" download>故事照片</a></div>
+      <div class="sample"><div class="sample-head"><b>確認後，請設計 AI 整理交付</b><button data-copy="final-command">複製匯出指令</button></div><p id="final-command">我已確認目前的桌機與手機畫面。請依核可版本定稿 DESIGN.md，整理 HANDOFF.md、README、完整桌機及手機截圖、品牌素材與可用原型，打包成 ZIP 供我匯入 Atlas。若有工具無法提供的檔案，請說明替代交付方式。</p></div>
+      <div class="sample fallback"><div class="sample-head"><b>來不及畫完？用課堂示範定稿包</b><a class="download-btn" href="../starter/examples/classroom/coffee-design-final.zip" download>下載範例 ZIP ↓</a></div><p>包含實際課堂示範網站的桌機及手機畫面、規範、原型與照片，供練習匯入檢查及實作。完成自己的設計後再上傳自己的定稿。</p><a href="../../atlas/index.html#system/outputDrop" data-atlas>到 Atlas 匯入 ZIP ↗</a></div>
+      <p class="done"><b>這一步完成</b>｜有一份已核可或課堂示範的設計 ZIP，並已匯入 Atlas 檢查。</p>
+    </section>
+    <section class="book-page lesson" id="step7">
+      <div class="lesson-head"><span class="step-label">STEP 7 / 7</span><h2>實作、操作驗收</h2><div class="tool-path"><span>Atlas · 專案成果</span><span>Claude Code / Codex</span><span>瀏覽器</span></div></div>
+      <ol class="instructions"><li>在專案成果確認檢查清單。有缺件就按「複製缺件補救指令」，請設計 AI 補齊。</li><li>按「下載開發交接包 ZIP」，解壓縮。用 Claude Code 或 Codex 開啟解壓後的資料夾，貼下方實作指令。</li><li>開啟 AI 給的實際網站，測試手機、桌機與主要按鈕，再將入口及驗收結果記錄到 Atlas。</li></ol>
+      <a class="primary" href="../../atlas/index.html#system/buildHandoff" data-atlas>到 Atlas 下載開發交接包 ↗</a>
+      <div class="sample"><div class="sample-head"><b>給開發 AI｜做成真正的網站</b><button data-copy="build-command">複製實作指令</button></div><p id="build-command">請讀取並執行 prompts/3-build.txt。解壓 design-final.zip，依定稿 DESIGN.md、HANDOFF.md、核可畫面及根目錄的 DESIGN_BRIEF.md、content.md 實作。請沿用實際品牌照片與頁面內容，先做首屏與豆單，再完成故事、挑豆建議及頁尾。主要按鈕要能跳到本頁豆單。請啟動預覽，告訴我可以開啟的網站入口。</p></div>
+      <div class="sample"><div class="sample-head"><b>給開發 AI｜檢查完成品質</b><button data-copy="review-command">複製驗收指令</button></div><p id="review-command">請讀取 prompts/4-review.txt，對照定稿逐區檢查。用瀏覽器測試 1440px 桌機及 390px 手機，確認無水平溢出、圖片能載入、價格與文案正確。實際點擊「看本週豆單」與使用鍵盤操作。修正發現的問題並重新測試，輸出 QA.md 及實際網站入口。</p></div>
+      <div class="substep"><h3>親自當一次客人</h3><ul class="checks"><li>第一眼就看懂店家在賣什麼。</li><li>按「看本週豆單」找到三款豆子。手機可讀、無水平捲動。</li><li>選豆建議好懂，品名、風味、價格與文案一致。</li></ul><a href="../../atlas/index.html#system/siteResult" data-atlas>回 Atlas 記錄實際網站與驗收 ↗</a></div>
+      <p class="done"><b>完成作品</b>｜可開啟的網站入口、網站資料夾、設計 ZIP、桌機與手機畫面及驗收結果。</p>
+    </section>
+    <nav class="book-pager" aria-label="翻頁"><a id="prevStep" href="#mindset">← 上一章</a><span id="pageNumber"></span><a id="nextStep" class="primary" href="#look">下一章 →</a></nav>
+  </main>
+</div>
+<footer class="book-footer"><span>Atlas 建站工作坊 · 巷口烘豆所為虛構課堂品牌。</span><a href="../starter/assets/README.md">照片來源與授權</a></footer>
+<div id="copyStatus" role="status" aria-live="polite"></div>
 </body>
 </html>
