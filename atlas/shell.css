@@ -15,7 +15,7 @@ body:has(.isColor:not([hidden])) { background-color: var(--bg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 h1, h2, h3, h4 { letter-spacing: -.01em; }
 .zone-head h1, .zone-head h2 { letter-spacing: -.025em; font-weight: 700; }
-code, kbd, .urlrow code, #outputText, #outputPath, .role input, #readHex, #frameNo, #colorPlay .paint, #colorPlay output { font-family: var(--font-code); }
+code, kbd, .urlrow code, .role input, #readHex, #frameNo, #colorPlay .paint, #colorPlay output { font-family: var(--font-code); }
 
 /* ---------- floating bar ---------- */
 .bar { top: calc(env(safe-area-inset-top, 0px) + 10px); margin: 10px 10px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow-2); backdrop-filter: none; }
@@ -66,10 +66,10 @@ code, kbd, .urlrow code, #outputText, #outputPath, .role input, #readHex, #frame
 }
 
 /* ---------- surfaces ---------- */
-.panel, .block, .stage, .combo, .tpl, .option, .output-browser { border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); box-shadow: var(--shadow-1); }
-.option, .tpl, .output-browser { overflow: hidden; }
+.panel, .block, .stage, .combo, .tpl, .option { border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); box-shadow: var(--shadow-1); }
+.option, .tpl { overflow: hidden; }
 .corner::before, .corner::after { content: none; }
-.brief-summary article, .brief-followup, .recipe-guidance > div, .brief-read, #viewport, .glyph, #outputText, #practice .takeaway { border-radius: var(--r-m); }
+.brief-summary article, .brief-followup, .recipe-guidance > div, .brief-read, #viewport, .glyph, #practice .takeaway { border-radius: var(--r-m); }
 .brief-summary article, .brief-followup { border-color: var(--line); }
 #practice .takeaway { border-left: 0; box-shadow: inset 3px 0 var(--mark); }
 .rail .block { box-shadow: none; }
@@ -136,8 +136,6 @@ summary { border-radius: var(--r-s); }
 .matrix td i { border-radius: 2px; }
 .g-dna span, .g-comp div, .g-ai, .g-token .sw { border-radius: 6px; }
 .g-token .sw { overflow: hidden; }
-#outputFolders button { border-radius: var(--r-s); font-family: var(--font-body); }
-#outputFolders button[aria-pressed=true] { box-shadow: none; background: var(--accent-soft); color: var(--accent-text); }
 .output-steps li::before, .questions h4 span, .iv-meta, .stepno { font-family: var(--font-body); }
 
 /* ---------- overlays ---------- */

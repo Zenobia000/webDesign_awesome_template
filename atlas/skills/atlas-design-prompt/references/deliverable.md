@@ -1,9 +1,9 @@
-# After the screens: design system and deliverables
+# Design system, screens and final deliverables
 
-Design the desktop and mobile screens first. Then, in this same conversation, write the design system for this website as DESIGN.md, extracted from the screens you just designed, and package the deliverables.
+Start from the provided draft DESIGN.md and confirmed direction. Use its tokens and component rules across desktop and mobile screens. If the draft is not provided, establish the system before creating the screens. After the student approves the screens, reconcile the draft with the approved visual evidence and save the final DESIGN.md. Package the deliverables from that same version.
 
 ## Rules
-1. Measure, don't invent. Every value comes from the finished screens. If a value cannot be read exactly, use the nearest consistent value and mark it 待確認 in the prose.
+1. Measure, don't invent. Reconcile values with the approved draft and finished screens. If a value cannot be read exactly, use the nearest consistent value and mark it 待確認 in the prose.
 2. Follow the Stitch DESIGN.md spec (https://github.com/google-labs-code/design.md/blob/main/docs/spec.md, version alpha). YAML front matter between --- lines:
    - version: alpha, name, description
    - colors: must include primary. Also background, surface, on-primary, on-surface, muted, border, and secondary / tertiary / success / warning / error when used. Hex values.
@@ -26,5 +26,5 @@ Keep the file names and relative paths the tool generates.
 - README.md at the root: system name, product, version, maintainer, entry points and features still to build. Mark unknowns as 待確認.
 - DESIGN.md at the root, as above, linking to the matching screens, components or files.
 - HANDOFF.md with the confirmed page scope, primary action and acceptance conditions from the brief. For each actual interaction list section, trigger, initial/final state, duration or scroll stops, mobile and reduced-motion behavior, and the observable test. Keep pending decisions marked. Include ASSETS.md when provided, mapping each planned asset to its actual file or pending status.
-- Screenshots of the final desktop and mobile screens, previews and source of the components actually used, brand assets and their licences. CSS tokens if available. If the team imports Figma Variables, also generate DTCG JSON from the same values.
+- Screenshots of the final full desktop and mobile pages, with filenames indicating desktop/mobile (for example screenshots/home-desktop.png and screenshots/home-mobile.png), previews and source of the components actually used, brand assets and their licences. CSS tokens if available. If the team imports Figma Variables, also generate DTCG JSON from the same values.
 - Docs, component variants, CSS variables and screens must all describe the same version. Claude Code will read README.md and DESIGN.md first.

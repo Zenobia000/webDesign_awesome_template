@@ -6,7 +6,7 @@
 
 ## 為什麼不能直接雙擊 HTML
 
-用 `file:///…` 直接開啟時，瀏覽器不讓網頁讀取旁邊的檔案。Atlas 會讀不到 `atlas/skills/` 裡的 Skill，下載的設計包就會少了 `prompts/0-reference-research.txt` 等指令檔。
+用 `file:///…` 直接開啟時，瀏覽器不讓網頁讀取旁邊的檔案。Atlas 會讀不到 `atlas/skills/` 裡的 Skill，設計包也無法完整打包 Skills 與指令。
 
 所以要在本機起一個小伺服器，用 `http://127.0.0.1` 開頭的網址打開。
 
@@ -75,4 +75,4 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8000/02-website/guide/
 
 ## 確認設計包完整（選做）
 
-在 Atlas 第 4 步按「下載設計包 .zip」，解壓縮 `atlas-design-kit.zip`，`prompts/` 裡應該有 `0-reference-research.txt` 和 `1-style-direction.txt`。有這兩個檔，代表 Skill 讀取正常。
+在 Atlas 第 4 步按「下載設計包 .zip」，解壓縮 `atlas-design-kit.zip`，`prompts/` 裡應該有 `0-reference-research.txt` 和 `1-style-direction.txt`。另外應包含 `.agents/skills/` 與 `.claude/skills/` 中八個 Atlas Skill 資料夾。

@@ -148,7 +148,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
   .task-grid { grid-template-columns: minmax(0,1fr); }
   .handoff { border-left: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px; }
   .handoff .output { border-top: 0; padding-top: 0; }
-  .handoff .next { grid-column: 1/-1; }
+  .handoff .next, .handoff .skill-used { grid-column: 1/-1; }
   .task-head,.task-body,.task-foot { padding: 15px 16px; }
   .task-head { flex-wrap: wrap; gap: 8px; }
   .task-head .tool { margin-left: 0; }
@@ -181,12 +181,12 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
     <div class="project"><img src="../starter/assets/hero.jpg" alt="咖啡豆與金屬量勺"><div><b>今天的完成品</b><a href="../starter/examples/coffee-website.html" target="_blank" rel="noopener">看完成範例 ↗</a></div></div>
   </div>
   <details class="prep" id="before"><summary>課前準備 <small>下載文案與照片、確認 AI 工具</small></summary><div class="prep-body">
-    <p>保留本講義分頁。所有 Atlas 操作會使用同一個工作分頁。準備網頁版 AI、Claude Design 與 Claude Code 或 Codex。</p>
+    <p>保留本講義分頁。所有 Atlas 操作會使用同一個工作分頁。準備網頁版 AI、Claude Design 與 Claude Code、Codex 或 Gemini CLI。想先匯入共用 Skill，可在 <a href="../../atlas/index.html#start/skillSetup" target="atlas-workshop">Atlas 的 AI 工具準備</a> 下載。</p>
     <div class="downloads"><a href="../starter/examples/content-coffee.md" download>↓ 咖啡店文案</a><a href="../starter/assets/hero.jpg" download>↓ 咖啡豆主圖</a><a href="../starter/assets/roaster.jpg" download>↓ 烘豆機照片</a><a href="../starter/CLAUDE.md" download>↓ 實作規則</a><a href="../starter/assets/README.md">照片授權</a></div>
     <p id="file-mode" class="note" hidden>請用老師提供的站址，或從專案啟動 VS Code Live Server。Atlas 需要讀取同站素材。</p>
   </div></details>
   <nav class="map" id="map" aria-label="建站操作地圖">
-    <div class="map-head"><h2>從需求到網站</h2><div class="progress"><output id="progress-text" aria-live="polite">進度 0／12</output><progress id="progress-bar" value="0" max="12" aria-label="操作進度"></progress></div><button type="button" class="minor map-toggle" aria-controls="phases" aria-expanded="false">展開流程 ↓</button></div>
+    <div class="map-head"><h2>從需求到網站</h2><div class="progress"><output id="progress-text" aria-live="polite">進度 0／13</output><progress id="progress-bar" value="0" max="13" aria-label="操作進度"></progress></div><button type="button" class="minor map-toggle" aria-controls="phases" aria-expanded="false">展開流程 ↓</button></div>
     <div class="phases" id="phases">
       <div class="phase"><h3><span>01–03</span> 需求</h3><ol>
         <li><a class="node" href="#s1"><span class="num">1</span><span class="node-info"><span class="tool" data-tool="atlas">Atlas</span><b>填想法</b></span></a></li>
@@ -200,8 +200,9 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
         <li><a class="node" href="#direction"><span class="num">4D</span><span class="node-info"><span class="tool" data-tool="atlas">Atlas</span><b>存定調</b></span></a></li>
       </ol><p class="phase-output">選定風格板、定調紀錄</p></div>
       <div class="phase"><h3><span>05</span> 設計準備</h3><ol>
-        <li><a class="node" href="#s5"><span class="num">5</span><span class="node-info"><span class="tool" data-tool="chat">網頁 AI</span><b>寫設計指令</b></span></a></li>
-      </ol><p class="phase-output">設計提示詞、素材</p></div>
+        <li><a class="node" href="#design-system"><span class="num">5B</span><span class="node-info"><span class="tool" data-tool="chat">網頁 AI</span><b>定設計系統</b></span></a></li>
+        <li><a class="node" href="#s5"><span class="num">5C</span><span class="node-info"><span class="tool" data-tool="chat">網頁 AI</span><b>寫設計指令</b></span></a></li>
+      </ol><p class="phase-output">DESIGN.md 初版、提示詞</p></div>
       <div class="phase"><h3><span>06</span> 設計定稿</h3><ol>
         <li><a class="node" href="#s6"><span class="num">6A</span><span class="node-info"><span class="tool" data-tool="design">Design</span><b>出畫面</b></span></a></li>
         <li><a class="node" href="#design-return"><span class="num">6B</span><span class="node-info"><span class="tool" data-tool="atlas">Atlas</span><b>匯入定稿</b></span></a></li>
@@ -213,7 +214,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
     </div>
   </nav>
   <div class="workspace" id="workspace">
-    <div class="stepbar"><span id="current-step" aria-live="polite">目前操作 1／12</span><a href="#map">↑ 回操作地圖</a></div>
+    <div class="stepbar"><span id="current-step" aria-live="polite">目前操作 1／13</span><a href="#map">↑ 回操作地圖</a></div>
     <section class="task" id="s1">
       <header class="task-head"><span class="task-number">1</span><h2 tabindex="-1">告訴 Atlas 你要做什麼</h2><span class="tool" data-tool="atlas">Atlas · 需求</span></header>
       <div class="task-grid">
@@ -245,7 +246,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
           <div class="actions"><a class="button" href="../../atlas/index.html#start/briefConvertHelp" target="atlas-workshop">取訪談指令 ↗</a><a class="button" href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><a class="button secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a class="button secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
           <details class="details"><summary>AI 問豆單看完要去哪裡？</summary><p>首版做一頁靜態網站，主按鈕跳到同頁豆單。店家地址、下單聯絡方式待確認。</p></details>
         </div>
-        <aside class="handoff"><div><h3>帶入這一步</h3><p>Atlas 訪談指令</p></div><div class="output"><h3>完成後拿到</h3><code>Brief JSON</code><p>AI 提出首版方向後，確認並取得 JSON。</p></div><div class="next">下一站<b></b></div></aside>
+        <aside class="handoff"><div class="skill-used"><h3>本階段 Skill</h3><code>atlas-brief-interview</code></div><div><h3>帶入這一步</h3><p>Atlas 訪談指令</p></div><div class="output"><h3>完成後拿到</h3><code>Brief JSON</code><p>AI 提出首版方向後，確認並取得 JSON。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
       <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
@@ -276,7 +277,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
   "pending": []
 }</pre></div></details>
         </div>
-        <aside class="handoff"><div><h3>帶入這一步</h3><p>上一步的 JSON</p></div><div class="output"><h3>完成後拿到</h3><code>atlas-brief.json</code><p>Atlas 顯示格式已確認，後續提示詞會使用它。</p></div><div class="next">下一站<b></b></div></aside>
+        <aside class="handoff"><div class="skill-used"><h3>本階段 Skill</h3><code>atlas-brief-interview</code></div><div><h3>帶入這一步</h3><p>上一步的 JSON</p></div><div class="output"><h3>完成後拿到</h3><code>atlas-brief.json</code><p>Atlas 顯示格式已確認，後續提示詞會使用它。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
       <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
@@ -291,14 +292,14 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
           </ol>
           <div class="actions"><a class="button" href="../../atlas/index.html#research/refTools" target="atlas-workshop">收集參考素材 ↗</a></div>
           <div class="downloads"><a href="../starter/assets/hero.jpg" download>↓ hero.jpg</a><a href="../starter/assets/roaster.jpg" download>↓ roaster.jpg</a><a href="../../atlas/img/styles/42-organic-biophilic.webp" download>↓ 參考截圖</a></div>
-          <details class="details"><summary>想找其他設計或試色？</summary><p><a href="../../atlas/index.html#gallery" target="atlas-workshop">L1–L8 資源</a>　<a href="../../atlas/index.html#dna" target="atlas-workshop">DNA 拆解臺</a>　<a href="../../atlas/index.html#color" target="atlas-workshop">色彩實驗室</a></p></details>
+          <details class="details"><summary>想找其他設計或試色？</summary><p>訪談中提供過網址時，可在 Atlas 4A 按「帶入 Brief 的參考網址」，也會看到尚未附檔的素材提醒。</p><p><a href="../../atlas/index.html#gallery" target="atlas-workshop">L1–L8 資源</a>　<a href="../../atlas/index.html#dna" target="atlas-workshop">DNA 拆解臺</a>　<a href="../../atlas/index.html#color" target="atlas-workshop">色彩實驗室</a></p></details>
         </div>
         <aside class="handoff"><div><h3>帶入這一步</h3><p>已確認的 Brief、課程照片</p></div><div class="output"><h3>完成後拿到</h3><code>參考素材＋品牌照片</code><p>至少一張設計參考圖，以及可用於網站的照片。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
       <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
     <section class="task" id="research-cli" data-optional>
-      <header class="task-head"><span class="task-number">4B</span><h2 tabindex="-1">讓 AI 研究實際網站</h2><span class="tool" data-tool="cli">CLI · Claude Code / Codex</span></header>
+      <header class="task-head"><span class="task-number">4B</span><h2 tabindex="-1">讓 AI 研究實際網站</h2><span class="tool" data-tool="cli">CLI · Claude Code / Codex / Gemini CLI</span></header>
       <div class="task-grid">
         <div class="task-body">
           <p class="note">咖啡課已有站內截圖，可以按下方「已有截圖，略過」。有外部作品網址、需要完整研究時才做此步。</p>
@@ -311,7 +312,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
           <div class="snippet"><div class="snippet-head"><b>貼到 CLI</b><button type="button" class="copy" data-copy="research-prompt">複製</button></div><pre id="research-prompt">請讀取並執行 prompts/0-reference-research.txt。完成後產出 atlas-reference-research.zip。</pre></div>
           <details class="details"><summary>CLI 怎麼開？</summary><p>在 Claude Code 或 Codex 的本機工作區選擇解壓後的資料夾。使用終端機的同學，可在該資料夾開啟終端機，執行 <code>claude</code> 或 <code>codex</code>，再貼指令。</p></details>
         </div>
-        <aside class="handoff"><div><h3>帶入這一步</h3><p>Atlas 4B 研究資料包</p></div><div class="output"><h3>完成後拿到</h3><code>atlas-reference-research.zip</code><p>截圖、各站 DESIGN.md 與研究摘要，匯入 Atlas 後繼續。</p></div><div class="next">下一站<b></b></div></aside>
+        <aside class="handoff"><div class="skill-used"><h3>本階段 Skill</h3><code>atlas-reference-research</code></div><div><h3>帶入這一步</h3><p>Atlas 4B 研究資料包</p></div><div class="output"><h3>完成後拿到</h3><code>atlas-reference-research.zip</code><p>截圖、各站 DESIGN.md 與研究摘要，匯入 Atlas 後繼續。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
       <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button secondary skip-task" type="button">已有截圖，略過</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
@@ -328,7 +329,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
           <div class="downloads"><a href="../../atlas/img/styles/42-organic-biophilic.webp" download>↓ 課程參考截圖</a></div>
           <details class="details"><summary>用 CLI 研究或生圖時怎麼接？</summary><p>有生圖工具的 AI 可直接生成風格板。若它只產出 MOODBOARD_PROMPT.md，將該文件與指定截圖貼到 ChatGPT 或 Gemini 生圖，再把風格板交回原對話確認。</p></details>
         </div>
-        <aside class="handoff"><div><h3>帶入這一步</h3><p>Brief、參考截圖、定調指令</p></div><div class="output"><h3>完成後拿到</h3><code>A／B 風格提案圖</code><p>挑出喜歡的長頁設計，存下風格板。</p></div><div class="next">下一站<b></b></div></aside>
+        <aside class="handoff"><div class="skill-used"><h3>本階段 Skill</h3><code>atlas-style-direction</code></div><div><h3>帶入這一步</h3><p>Brief、參考截圖、定調指令</p></div><div class="output"><h3>完成後拿到</h3><code>A／B 風格提案圖</code><p>挑出喜歡的長頁設計，存下風格板。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
       <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
@@ -357,23 +358,39 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
   "avoid": ["滿版折扣標籤會分散對豆單的注意力。"]
 }</pre></div></details>
         </div>
-        <aside class="handoff"><div><h3>帶入這一步</h3><p>選定的風格板、AI 定調 JSON</p></div><div class="output"><h3>完成後拿到</h3><code>atlas-direction.json ＋ 圖片</code><p>Atlas 顯示選定方向，後續設計會依照這版。</p></div><div class="next">下一站<b></b></div></aside>
+        <aside class="handoff"><div class="skill-used"><h3>本階段 Skill</h3><code>atlas-style-direction</code></div><div><h3>帶入這一步</h3><p>選定的風格板、AI 定調 JSON</p></div><div class="output"><h3>完成後拿到</h3><code>atlas-direction.json ＋ 圖片</code><p>Atlas 顯示選定方向，後續設計會依照這版。</p></div><div class="next">下一站<b></b></div></aside>
+      </div>
+      <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
+    </section>
+    <section class="task" id="design-system">
+      <header class="task-head"><span class="task-number">5B</span><h2 tabindex="-1">先建立共用設計規範</h2><span class="tool" data-tool="chat">網頁 AI · atlas-design-system</span></header>
+      <div class="task-grid">
+        <div class="task-body">
+          <ol class="steps">
+            <li><div>到 Atlas 5B 複製設計系統指令，貼給 Claude 或 Gemini，附上選定的風格板。</div></li>
+            <li><div>取得 DESIGN.md 初版，確認暖白底、深綠按鈕、標題字體及間距符合選定方向。</div></li>
+            <li><div>回 Atlas 5B 貼上 Markdown 或上傳檔案。</div></li>
+          </ol>
+          <div class="actions"><a class="button" href="../../atlas/index.html#generate/designSystem" target="atlas-workshop">建立／貼回設計系統 ↗</a><a class="button secondary" href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><a class="button secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
+          <details class="details"><summary>還需要新素材？</summary><p>咖啡課可沿用照片。有需要時先到 <a href="../../atlas/index.html#generate/assetStudio" target="atlas-workshop">5A 素材工作臺</a> 使用 atlas-asset-generation 規劃、生成並上傳。</p></details>
+        </div>
+        <aside class="handoff"><div class="skill-used"><h3>本階段 Skill</h3><code>atlas-design-system</code></div><div><h3>帶入這一步</h3><p>風格板、定調紀錄、Brief</p></div><div class="output"><h3>完成後拿到</h3><code>DESIGN.md 初版</code><p>後續設計畫面共用同一套規則。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
       <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
     <section class="task" id="s5">
-      <header class="task-head"><span class="task-number">5</span><h2 tabindex="-1">請 AI 寫正式設計指令</h2><span class="tool" data-tool="chat">網頁 AI · 新對話</span></header>
+      <header class="task-head"><span class="task-number">5C</span><h2 tabindex="-1">請 AI 寫正式設計指令</h2><span class="tool" data-tool="chat">網頁 AI · 新對話</span></header>
       <div class="task-grid">
         <div class="task-body">
           <ol class="steps">
-            <li><div>到 Atlas 5B 按「複製寫提示詞指令」。</div></li>
+            <li><div>到 Atlas 5C 按「複製寫提示詞指令」，指令會帶入初版 DESIGN.md。</div></li>
             <li><div>開新的 AI 對話，貼指令，附上選定的風格板及參考截圖。</div></li>
             <li><div>複製 AI 產出的完整設計提示詞，下一步要貼到 Design。</div></li>
           </ol>
           <div class="actions"><a class="button" href="../../atlas/index.html#generate/promptBlock" target="atlas-workshop">取寫提示詞指令 ↗</a><a class="button" href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a><a class="button secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a><a class="button secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
-          <details class="details"><summary>還需要產品照片或其他素材？</summary><p>咖啡課可直接使用既有照片。自訂網站如需新增素材，先到 <a href="../../atlas/index.html#generate/assetStudio" target="atlas-workshop">Atlas 5A 素材工作臺</a>，規劃、生圖、上傳成品，再回 5B。</p></details>
+          <details class="details"><summary>還需要產品照片或其他素材？</summary><p>咖啡課可直接使用既有照片。自訂網站如需新增素材，先到 <a href="../../atlas/index.html#generate/assetStudio" target="atlas-workshop">Atlas 5A 素材工作臺</a>，規劃、生圖、上傳成品，再回 5C。</p></details>
         </div>
-        <aside class="handoff"><div><h3>帶入這一步</h3><p>已選定的風格、素材與 Brief</p></div><div class="output"><h3>完成後拿到</h3><code>完整設計提示詞</code><p>含桌機、手機、頁面內容與 DESIGN.md 要求。</p></div><div class="next">下一站<b></b></div></aside>
+        <aside class="handoff"><div class="skill-used"><h3>本階段 Skill</h3><code>atlas-design-prompt</code></div><div><h3>帶入這一步</h3><p>已選定的風格、DESIGN.md 初版與 Brief</p></div><div class="output"><h3>完成後拿到</h3><code>完整設計提示詞</code><p>含桌機、手機、頁面內容與 DESIGN.md 要求。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
       <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
@@ -382,51 +399,48 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
       <div class="task-grid">
         <div class="task-body">
           <ol class="steps">
-            <li><div>開 Claude 網頁版的 Design 畫布，貼設計提示詞，附上文案、照片與風格板。</div></li>
+            <li><div>開 Claude 網頁版的 Design 畫布，貼設計提示詞，附上 DESIGN.md 初版、文案、照片與風格板。</div></li>
             <li><div>檢查桌機與手機。用「手機首屏先顯示看本週豆單」來修正設計。</div></li>
-            <li><div>確認畫面和規範後，從匯出選單下載 ZIP。</div></li>
+            <li><div>核可桌機與手機畫面，請 AI 校對並定版 DESIGN.md、HANDOFF.md，再匯出 ZIP。</div></li>
           </ol>
           <div class="actions"><a class="button" href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude Design ↗</a><a class="button secondary" href="https://stitch.withgoogle.com/" target="_blank" rel="noopener">Google Stitch ↗</a></div>
           <div class="downloads"><a href="../starter/examples/content-coffee.md" download>↓ 文案</a><a href="../starter/assets/hero.jpg" download>↓ 主圖</a><a href="../starter/assets/roaster.jpg" download>↓ 故事照片</a></div>
           <details class="details"><summary>沒有 DESIGN.md 或無法匯出 ZIP？</summary><p>回到 <a href="../../atlas/index.html#generate/researchExport" target="atlas-workshop">Atlas 設計生成</a>複製 DESIGN.md 補救提示詞，貼回同一個設計對話。若工具不能匯出 ZIP，存下畫面及規範，與文案照片放在同一資料夾並壓成 ZIP。</p></details>
         </div>
-        <aside class="handoff"><div><h3>帶入這一步</h3><p>正式設計提示詞、咖啡照片與文案</p></div><div class="output"><h3>完成後拿到</h3><code>設計定稿 ZIP</code><p>桌機與手機畫面、DESIGN.md、HANDOFF.md。</p></div><div class="next">下一站<b></b></div></aside>
+        <aside class="handoff"><div class="skill-used"><h3>本階段 Skill</h3><code>atlas-design-system</code></div><div><h3>帶入這一步</h3><p>正式設計提示詞、DESIGN.md 初版、咖啡照片與文案</p></div><div class="output"><h3>完成後拿到</h3><code>設計定稿 ZIP</code><p>桌機與手機畫面、DESIGN.md、HANDOFF.md。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
       <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
     <section class="task" id="design-return">
-      <header class="task-head"><span class="task-number">6B</span><h2 tabindex="-1">匯入設計定稿與下載交接包</h2><span class="tool" data-tool="atlas">Atlas · 專案成果</span></header>
+      <header class="task-head"><span class="task-number">6B</span><h2 tabindex="-1">檢查交付清單與下載交接包</h2><span class="tool" data-tool="atlas">Atlas · 專案成果</span></header>
       <div class="task-grid">
         <div class="task-body">
           <ol class="steps">
             <li><div>到 Atlas 專案成果，按「選擇 ZIP」，匯入剛剛的設計定稿。</div></li>
-            <li><div>查看可預覽的畫面、DESIGN.md 與元件。</div></li>
-            <li><div>保留原始定稿 ZIP，再到設計生成下載 Atlas 設計包。</div></li>
+            <li><div>查看必要檔案是否缺少。若有缺件，複製補救指令，請設計 AI 補齊後重新匯入。</div></li>
+            <li><div>檢查後按「下載開發交接包 ZIP」，下一步解壓開發。</div></li>
           </ol>
-          <div class="actions"><a class="button" href="../../atlas/index.html#system/outputDrop" target="atlas-workshop">匯入定稿 ZIP ↗</a><a class="button secondary" href="../../atlas/index.html#generate/researchExport" target="atlas-workshop">下載 Atlas 設計包 ↗</a></div>
+          <div class="actions"><a class="button" href="../../atlas/index.html#system/outputDrop" target="atlas-workshop">匯入定稿 ZIP ↗</a><a class="button secondary" href="../../atlas/index.html#system/buildHandoff" target="atlas-workshop">下載開發交接包 ↗</a></div>
         </div>
-        <aside class="handoff"><div><h3>帶入這一步</h3><p>設計工具匯出的 ZIP</p></div><div class="output"><h3>完成後拿到</h3><code>設計定稿 ZIP ＋ Atlas 設計包</code><p>保留兩包檔案，下一步交給開發 AI。</p></div><div class="next">下一站<b></b></div></aside>
+        <aside class="handoff"><div><h3>帶入這一步</h3><p>設計工具匯出的 ZIP</p></div><div class="output"><h3>完成後拿到</h3><code>atlas-development-kit.zip</code><p>內含定稿原 ZIP、需求、素材、八個 Skills 與檢查清單。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
       <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
     <section class="task" id="build">
-      <header class="task-head"><span class="task-number">7A</span><h2 tabindex="-1">用 CLI 做出實際網站</h2><span class="tool" data-tool="cli">CLI · Claude Code / Codex</span></header>
+      <header class="task-head"><span class="task-number">7A</span><h2 tabindex="-1">用 CLI 做出實際網站</h2><span class="tool" data-tool="cli">CLI · Claude Code / Codex / Gemini CLI</span></header>
       <div class="task-grid">
         <div class="task-body">
           <ol class="steps">
-            <li><div>建一個 <b>coffee-workshop</b> 資料夾，放入設計定稿 ZIP、Atlas 設計包 ZIP。</div></li>
+            <li><div>解壓 atlas-development-kit.zip 到 <b>coffee-workshop</b> 資料夾。</div></li>
             <li><div>下載下方文案與實作規則，也放進同一個資料夾。</div></li>
-            <li><div>在 Claude Code 或 Codex 開啟這個資料夾，貼建站指令，讓 AI 整理檔案並開始實作。</div></li>
+            <li><div>在 Claude Code、Codex 或 Gemini CLI 開啟資料夾，貼建站指令，使用 atlas-build。</div></li>
           </ol>
           <div class="downloads"><a href="../starter/examples/content-coffee.md" download="content.md">↓ 咖啡文案 content.md</a><a href="../starter/CLAUDE.md" download>↓ 實作規則 CLAUDE.md</a></div>
-          <div class="snippet"><div class="snippet-head"><b>貼給 Claude Code / Codex</b><button type="button" class="copy" data-copy="build-prompt">複製建站指令</button></div><details class="details prompt-details"><summary>查看建站指令</summary><pre id="build-prompt">請先檢查目前資料夾。依 ZIP 的內容辨認設計定稿與 Atlas 設計包，分別解壓到 design/ 與 atlas/，保留原 ZIP。若已有解壓資料夾，沿用現有檔案。確認 content.md 或 content-coffee.md 是課程文案，將網站會使用的品牌照片從 Atlas 設計包的 brand_assets/ 或本機照片整理到 assets/。依文案需要核對 hero.jpg 和 roaster.jpg，即使檔名有序號前綴也應辨認正確檔案。
-讀 CLAUDE.md、design/ 內的 README、DESIGN.md、桌機與手機定稿（依實際目錄查找），再讀 atlas/DESIGN_BRIEF.md、文案與照片。若缺少關鍵檔案，告訴我具體缺哪一份。依定稿在 site/ 做出巷口烘豆所的響應式靜態網站，入口是 site/index.html。把網頁用到的 CSS 與照片放進 site/，使用相對路徑。
-先做首屏和豆單。「看本週豆單」按下後要跳到豆單區，照 content.md 使用品名、風味與價格。缺少的店家資訊請保留待確認。
-完成先告訴我怎麼開啟、要檢查什麼。等我看過首屏和豆單再補烘豆故事、挑豆方式與頁尾。</pre></details></div>
+          <div class="snippet"><div class="snippet-head"><b>貼給你的開發 AI</b><button type="button" class="copy" data-copy="build-prompt">複製建站指令</button></div><details class="details prompt-details"><summary>查看建站指令</summary><pre id="build-prompt">請使用 atlas-build Skill，讀取並執行 prompts/3-build.txt。解壓 design-final.zip，依定稿 DESIGN.md、HANDOFF.md 及核可畫面實作。請讀根目錄的 DESIGN_BRIEF.md、CLAUDE.md 與咖啡文案 content.md（或 content-coffee.md），品牌照片以 brand_assets/ 中的實際檔案為準。先做首屏與豆單，再完成其他區塊。入口放在 site/index.html，使用相對路徑。請啟動預覽並告訴我怎麼開啟。</pre></details></div>
           <details class="details"><summary>照片有遺漏？</summary><p>Atlas 設計包內已有品牌照片。缺圖時再下載 <a href="../starter/assets/hero.jpg" download>hero.jpg</a> 與 <a href="../starter/assets/roaster.jpg" download>roaster.jpg</a>，放到目前的資料夾。</p></details>
-          <details class="details"><summary>如何開啟 CLI？</summary><p>在 coffee-workshop 資料夾開啟終端機，執行 <code>claude</code> 或 <code>codex</code>。也可直接在對應的桌面工具選擇該資料夾，再貼上建站指令。</p></details>
+          <details class="details"><summary>如何開啟 CLI？</summary><p>在 coffee-workshop 資料夾開啟終端機，執行 <code>claude</code>、<code>codex</code> 或 <code>gemini</code>。也可直接在對應的桌面工具選擇該資料夾，再貼上建站指令。</p></details>
         </div>
-        <aside class="handoff"><div><h3>帶入這一步</h3><p>兩包 ZIP、咖啡文案與照片</p></div><div class="output"><h3>完成後拿到</h3><code>site/index.html</code><p>在本機瀏覽器開啟可操作的網站。</p></div><div class="next">下一站<b></b></div></aside>
+        <aside class="handoff"><div class="skill-used"><h3>本階段 Skill</h3><code>atlas-build</code></div><div><h3>帶入這一步</h3><p>開發交接包、咖啡文案與實作規則</p></div><div class="output"><h3>完成後拿到</h3><code>site/index.html</code><p>在本機瀏覽器開啟可操作的網站。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
       <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
@@ -435,7 +449,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
       <div class="task-grid">
         <div class="task-body">
           <ol class="steps">
-            <li><div>先看首屏、豆單，再請 CLI 補完烘豆故事、挑豆方式與頁尾。</div></li>
+            <li><div>在相同 CLI 工作資料夾請 AI 使用 atlas-ui-review，讀取 prompts/4-review.txt，取得 QA.md。</div></li>
             <li><div>用手機 390px 開啟，點「看本週豆單」，確認跳到正確位置。</div></li>
             <li><div>核對照片、品名、價格，測鍵盤 Tab 和 Enter。回 Atlas 填入實際網站入口並勾選驗收。</div></li>
           </ol>
@@ -443,7 +457,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
           <details class="details"><summary>手機首屏有問題？</summary><div class="snippet"><div class="snippet-head"><b>貼給開發 AI</b><button type="button" class="copy" data-copy="review-prompt">複製</button></div><pre id="review-prompt">只檢查手機 390px 的首屏。現在按鈕被主圖推到下一屏，我希望打開網站就看得到「看本週豆單」。請調整手機版順序，然後重測按鈕是否能跳到豆單。</pre></div></details>
           <details class="details"><summary>交付與發布</summary><p>繳交完整 site/ 資料夾或預覽網址、設計定稿與手機截圖。上線時部署 site/ 到課程指定的主機，再用手機重測。</p></details>
         </div>
-        <aside class="handoff"><div><h3>帶入這一步</h3><p>site/index.html 或本機預覽網址</p></div><div class="output"><h3>完成後拿到</h3><code>可操作網站＋驗收結果</code><p>將網站入口與驗收狀態記錄到 Atlas。</p></div><div class="next">下一站<b></b></div></aside>
+        <aside class="handoff"><div class="skill-used"><h3>本階段 Skill</h3><code>atlas-ui-review</code></div><div><h3>帶入這一步</h3><p>site/index.html 或本機預覽網址</p></div><div class="output"><h3>完成後拿到</h3><code>可操作網站＋ QA.md</code><p>實際測試後，將網站入口與驗收狀態記錄到 Atlas。</p></div><div class="next">下一站<b></b></div></aside>
       </div>
       <div class="task-foot"><button class="minor prev" type="button">← 上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button complete" type="button">完成，下一步 →</button></div></div>
     </section>
