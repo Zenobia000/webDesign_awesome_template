@@ -1,6 +1,6 @@
 # 核對 Atlas 需求 Brief
 
-由 [學生講義](../guide/index.html#s1) 開始，在 [Atlas 需求](../../atlas/index.html#start) 填三題、進行 AI 訪談，再把顧問整理的 JSON 貼回 Atlas。
+由 [學生講義](../guide/index.html) 開始，在 [Atlas 需求](../../atlas/index.html#start/coffeeCase) 填三題、進行 AI 訪談，再把顧問整理的 JSON 貼回 Atlas。
 
 開始風格研究前看一遍：
 

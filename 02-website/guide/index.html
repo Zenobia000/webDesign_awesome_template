@@ -3,359 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="一個好網站，像一家好店。先親自體驗門面、動線與用心，再跟著 Atlas 做出自己的咖啡店網站。">
-<title>巷口烘豆所建站工作坊｜Atlas</title>
+<meta name="description" content="第一眼信任、順暢達成目標、感受到用心：從一家好店，理解好網站的設計心法。">
+<title>一個好網站，像一家好店｜Atlas 建站心法</title>
 <link rel="stylesheet" href="guide.css">
 <script src="guide.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#experience">跳到體驗</a>
-<header class="mast"><div class="wrap">
-  <a class="brand" href="#mindset"><span class="mark" aria-hidden="true">A</span>Atlas 建站工作坊</a>
-  <nav aria-label="課程導覽"><a href="#mindset" id="mindset-link" aria-current="page">建站心法</a><a href="#practice" id="practice-link">動手做網站 →</a></nav>
+<a class="skip" href="#look">跳到第一個體驗</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="#mindset" aria-label="Atlas 建站心法，回到開場"><span class="brand-mark" aria-hidden="true">A</span> Atlas <span class="brand-detail">建站心法</span></a>
+  <nav aria-label="三個觀念"><a href="#look">第一眼</a><a href="#flow">找得到</a><a href="#care">被用心對待</a></nav>
+  <a class="launch" href="../../atlas/index.html#start/coffeeCase">開始使用 Atlas <span aria-hidden="true">↗</span></a>
 </div></header>
-<main>
-  <div id="mindset" class="wrap">
-    <section class="hero" aria-labelledby="lesson-title">
-      <div>
-        <p class="eyebrow">開店的思考，做網站的入門</p>
-        <h1 id="lesson-title">一個好網站，<br><em>像一家好店。</em></h1>
-        <blockquote>一個好網站，就是讓人在第一眼就<strong>喜歡並信任你</strong>，接著能毫不費力地<strong>完成他想做的事</strong>，並且在過程中感受到<strong>「被用心對待」</strong>。</blockquote>
-        <div class="actions"><a class="button" href="#experience">去一趟咖啡店 ↓</a><a class="link-arrow" href="../starter/examples/coffee-website.html" target="_blank" rel="noopener">看看今天會做出的網站 ↗</a></div>
-      </div>
-      <figure class="hero-photo"><img src="../starter/assets/sunlit-coffee.jpg" alt="陽光照在一杯熱咖啡上" fetchpriority="high"><figcaption><b>巷口烘豆所</b><span>今天的虛構咖啡店案例</span></figcaption></figure>
-    </section>
-    <div class="principles" aria-label="好網站的三個要件">
-      <article><small>門面 · UI</small><h2>第一眼信任</h2><p>讓人願意走進來。</p></article>
-      <article><small>動線 · UX</small><h2>順暢達成目標</h2><p>讓人找得到、做得到。</p></article>
-      <article><small>服務 · Soul / Care</small><h2>感受到用心</h2><p>讓人記住這家店。</p></article>
+<main id="mindset">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-photo"><img src="../starter/assets/sunlit-coffee.jpg" alt="陽光灑進來，一杯熱咖啡冒著蒸氣" fetchpriority="high"></div>
+    <div class="wrap hero-content">
+      <p class="hero-kicker">把網站想成一家店。</p>
+      <h1 id="hero-title"><span>一個好網站，</span><span>像一家<em>好店。</em></span></h1>
+      <blockquote><span>讓人在第一眼就<strong>喜歡並信任你</strong>，</span><span>接著能毫不費力地<strong>完成他想做的事</strong>，</span><span>並且在過程中感受到<strong>「被用心對待」</strong>。</span></blockquote>
+      <a class="round-link" href="#look"><span>現在，當一次客人。</span><b aria-hidden="true">↓</b></a>
     </div>
-    <section id="experience" aria-labelledby="experience-title">
-      <div class="lesson-head"><h2 id="experience-title">現在，你是一位客人。</h2><p>想像下班後你走進一間咖啡店。用下面的三個小體驗，感受什麼讓你願意留下來。</p></div>
-      <div class="experience">
-        <div class="exp-tabs" role="tablist" aria-label="三種顧客體驗">
-          <button type="button" class="exp-tab" id="tab-look" role="tab" aria-selected="true" aria-controls="panel-look"><b>第一眼</b><small>門面與裝潢</small></button>
-          <button type="button" class="exp-tab" id="tab-flow" role="tab" aria-selected="false" aria-controls="panel-flow" tabindex="-1"><b>找得到</b><small>動線與點餐</small></button>
-          <button type="button" class="exp-tab" id="tab-care" role="tab" aria-selected="false" aria-controls="panel-care" tabindex="-1"><b>被照顧</b><small>個性與服務</small></button>
-        </div>
-        <section class="exp-panel" id="panel-look" role="tabpanel" aria-labelledby="tab-look">
-          <div class="exp-explain"><span class="tag">門面 · UI</span><h3>你會想走進哪一家？</h3><p>店名、色彩、照片與排版，就像實體店的門面。先選一個你願意深入了解的網站。</p></div>
-          <div class="exp-demo">
-            <div class="choice-grid" role="group" aria-label="選擇想進入的店面">
-              <button type="button" class="store-choice" data-store="a" aria-pressed="false"><span class="choice-label">店面 A</span><span class="store-name">巷口烘豆所</span><span class="store-main"><strong>每週小批烘焙，在家慢慢喝。</strong><img src="../starter/assets/hero.jpg" alt="咖啡豆"><small>從堅果焦糖到柑橘花香</small><span class="store-link">看本週豆單</span></span></button>
-              <button type="button" class="store-choice styled" data-store="b" aria-pressed="false"><span class="choice-label">店面 B</span><span class="store-name">巷口烘豆所</span><span class="store-main"><img src="../starter/assets/hero.jpg" alt="咖啡豆"><strong>每週小批烘焙，<br>在家慢慢喝。</strong><small>從堅果焦糖到柑橘花香</small><span class="store-link">看本週豆單 →</span></span></button>
-            </div>
-            <p class="demo-feedback" id="look-feedback" role="status">兩個店面賣的咖啡一樣。點選一個，想想你第一眼注意到了什麼。</p>
-          </div>
-        </section>
-        <section class="exp-panel" id="panel-flow" role="tabpanel" aria-labelledby="tab-flow" hidden>
-          <div class="exp-explain"><span class="tag">動線 · UX</span><h3>我想知道這週有哪些豆子。</h3><p>客人的目標很簡單。試著在這個小網站找到豆單，就像在餐廳找到菜單一樣。</p></div>
-          <div class="exp-demo">
-            <div class="demo-browser"><div class="demo-top"><b>巷口烘豆所</b><span>咖啡店示範</span></div><div class="mini-hero"><div><h4>每週小批烘焙，<br>在家慢慢喝。</h4><p>挑一包適合平常喝法的咖啡豆。</p><button type="button" class="button" id="open-beans" aria-controls="demo-beans" aria-expanded="false">看本週豆單 ↓</button></div><img src="../starter/assets/hero.jpg" alt="剛烘好的咖啡豆"></div>
-              <div class="demo-menu" id="demo-beans" hidden><h4 tabindex="-1">本週豆單 · 每包 200 克</h4><ul class="demo-beans"><li><b>巷口日常</b><b>NT$380</b><small>堅果、黑巧克力、焦糖 · 中深焙</small></li><li><b>耶加雪菲</b><b>NT$480</b><small>茉莉花、檸檬、紅茶 · 淺焙</small></li><li><b>哥倫比亞 薇拉</b><b>NT$420</b><small>蘋果、蔗糖、牛奶巧克力 · 中焙</small></li></ul></div>
-            </div><p class="demo-feedback" id="flow-feedback" role="status">找到你想做的事，然後試著按下去。</p>
-          </div>
-        </section>
-        <section class="exp-panel" id="panel-care" role="tabpanel" aria-labelledby="tab-care" hidden>
-          <div class="exp-explain"><span class="tag">服務 · Soul / Care</span><h3>第一次買豆，我該選哪一包？</h3><p>每週小批烘焙是店的個性。把熟悉的咖啡知識變成客人聽得懂的建議，就是貼心服務。</p></div>
-          <div class="exp-demo"><div class="demo-browser"><div class="demo-top"><b>巷口烘豆所</b><span>挑豆小助手</span></div><div class="taste-card"><div><h4>你平常怎麼喝咖啡？</h4><div class="taste-options" role="group" aria-label="選擇喝咖啡的方式"><button type="button" data-taste="milk" aria-pressed="false">我喜歡加牛奶</button><button type="button" data-taste="pour" aria-pressed="false">我喜歡清爽的手沖</button><button type="button" data-taste="new" aria-pressed="false">第一次買單品豆</button></div><p id="taste-result" role="status">選擇你的喝法，看看店家會怎麼推薦。</p></div><img src="../starter/assets/brewing.jpg" alt="用手沖壺和濾杯沖煮咖啡"></div></div><p class="demo-feedback" id="care-feedback">好店的特色來自自己的產品，也來自願意替客人多想一步。</p></div>
-        </section>
-        <div class="exp-foot"><p id="exp-progress">體驗 1／3</p><button class="button" id="next-experience" type="button">再試一個體驗 →</button></div>
+    <div class="hero-bottom wrap"><a href="#look"><small>UI · 門面</small><strong>第一眼信任</strong></a><a href="#flow"><small>UX · 動線</small><strong>順暢達成目標</strong></a><a href="#care"><small>Soul / Care · 服務</small><strong>感受到用心</strong></a></div>
+  </section>
+
+  <section class="scene look-scene" id="look" aria-labelledby="look-title">
+    <div class="wrap scene-grid">
+      <div class="scene-copy" data-reveal>
+        <p class="chapter">01 / UI · 門面與裝潢</p>
+        <h2 id="look-title">第一眼，<br><em>就想進門。</em></h2>
+        <p>路過一家店，你會看招牌、裝潢和它給人的感覺。網站也一樣。清楚的文字、一致的色彩與合適的照片，讓人願意多看一眼。</p>
+        <p class="audience-question">同一家咖啡店，這兩個店面，你想走進哪一個？</p>
+        <a class="next-scene" href="#flow">走進去看看 <span aria-hidden="true">↓</span></a>
       </div>
-    </section>
-    <section class="framework" id="framework" aria-labelledby="framework-title">
-      <h2 id="framework-title">從一家好店，到自己的網站。</h2>
-      <p>先想清楚客人要什麼，再決定店的樣子。你負責做決定，Atlas 幫你整理，AI 幫你畫出來、做出來。</p>
-      <ol class="framework-flow">
-        <li><span class="phase-number">1</span><h3>想清楚</h3><p>要服務誰？客人來了要做什麼？</p><span class="result">得到需求清單</span></li>
-        <li><span class="phase-number">2</span><h3>選個性</h3><p>找喜歡的作品，選出適合店的樣子。</p><span class="result">得到風格方向</span></li>
-        <li><span class="phase-number">3</span><h3>定樣式</h3><p>想好全店共用的色彩、字體和按鈕。</p><span class="result">得到共同規則</span></li>
-        <li><span class="phase-number">4</span><h3>先看圖</h3><p>看過電腦和手機畫面，確認喜歡。</p><span class="result">得到設計稿</span></li>
-        <li><span class="phase-number">5</span><h3>做出來</h3><p>讓開發 AI 把畫面做成網站，親自操作。</p><span class="result">得到可用網站</span></li>
-      </ol>
-      <div class="start-practice"><div><h3>準備好當巷口烘豆所的老闆了嗎？</h3><p>就用這五件事，帶著 AI 完成一個讓客人願意使用的網站。</p></div><a class="button" href="#practice">開始用 Atlas 做網站 →</a></div>
-    </section>
-  </div>
-  <div class="wrap" id="practice" hidden>
-    <section class="practice-intro" aria-labelledby="practice-title">
-      <div><p class="eyebrow">今天的練習 · 約 100 分鐘</p><h1 id="practice-title">替自己的咖啡店做網站</h1><p>讓想在家沖咖啡的人，快速挑到一包適合自己的豆子。</p></div>
-      <div class="project"><img src="../starter/assets/hero.jpg" alt="咖啡豆與量勺"><div><b>巷口烘豆所</b><a href="../starter/examples/coffee-website.html" target="_blank" rel="noopener">看成品範例 ↗</a></div></div>
-    </section>
-    <details class="prep" id="before"><summary>開始前，準備照片和文案</summary><div class="prep-body"><p>保留這份講義。需要去 Atlas 操作時，按每一步的連結。需要開發工具時，老師會協助。以下是咖啡店的現成素材。</p><div class="downloads"><a href="../starter/examples/content-coffee.md" download>↓ 咖啡店文案</a><a href="../starter/assets/hero.jpg" download>↓ 咖啡豆照片</a><a href="../starter/assets/roaster.jpg" download>↓ 烘豆機照片</a><a href="../starter/assets/README.md" target="_blank" rel="noopener">照片來源 ↗</a></div><details class="details"><summary>想預先準備 AI 工具？</summary><p>準備一個網頁版 AI（Claude、ChatGPT 或 Gemini）、設計工具及本機開發 AI。可從 <a href="../../atlas/index.html#start/skillSetup" target="atlas-workshop">Atlas 的 AI 工具準備</a> 下載共用的 Skill；Skill 是給 AI 的操作方法，照講義複製指令也可以。</p></details><p id="file-mode" class="note" hidden>請用老師提供的站址或 VS Code Live Server 開啟講義。</p></div></details>
-    <nav class="map" id="map" aria-label="五個建站階段">
-      <div class="map-head"><h2>我們要做的五件事</h2><div class="progress"><output id="progress-text" aria-live="polite">完成 0／5</output><progress id="progress-bar" value="0" max="5" aria-label="階段進度"></progress></div></div>
-      <div class="phase-map">
-        <button type="button" class="phase-button" data-phase="0"><span class="phase-index">1</span><b>想清楚</b><span class="phase-count">0/3</span></button>
-        <button type="button" class="phase-button" data-phase="1"><span class="phase-index">2</span><b>選個性</b><span class="phase-count">0/4</span></button>
-        <button type="button" class="phase-button" data-phase="2"><span class="phase-index">3</span><b>定樣式</b><span class="phase-count">0/2</span></button>
-        <button type="button" class="phase-button" data-phase="3"><span class="phase-index">4</span><b>先看圖</b><span class="phase-count">0/2</span></button>
-        <button type="button" class="phase-button" data-phase="4"><span class="phase-index">5</span><b>做出來</b><span class="phase-count">0/2</span></button>
+      <div class="look-interaction" data-reveal>
+        <div class="choice-grid" role="group" aria-label="選一個想進去的咖啡店網站">
+          <button type="button" class="store-choice" data-store="a" aria-pressed="false">
+            <span class="choice-bar"><span>店面 A</span><span aria-hidden="true">○</span></span>
+            <span class="store-brand">巷口烘豆所</span>
+            <span class="store-body"><strong>每週小批烘焙，在家慢慢喝。</strong><img src="../starter/assets/hero.jpg" alt="冷卻盤上的咖啡豆" loading="lazy"><small>從堅果焦糖到柑橘花香</small><span class="store-link">看本週豆單</span></span>
+            <span class="choice-action">選這個店面 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="store-choice styled" data-store="b" aria-pressed="false">
+            <span class="choice-bar"><span>店面 B</span><span aria-hidden="true">○</span></span>
+            <span class="store-brand">巷口烘豆所</span>
+            <span class="store-body"><img src="../starter/assets/hero.jpg" alt="冷卻盤上的咖啡豆" loading="lazy"><strong>每週小批烘焙，<br>在家慢慢喝。</strong><small>從堅果焦糖到柑橘花香</small><span class="store-link">看本週豆單 →</span></span>
+            <span class="choice-action">選這個店面 <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+        <div class="feedback look-feedback" role="status" id="look-feedback"><b>第一眼信任</b><p>兩個頁面賣的是同樣的咖啡。選一個，想想哪裡讓你願意留下來。</p></div>
       </div>
-      <ol class="phase-steps" data-phase-steps="0">
-        <li><a class="node" href="#s1"><span class="node-status" aria-hidden="true"></span>說出想法</a></li>
-        <li><a class="node" href="#s2"><span class="node-status" aria-hidden="true"></span>和 AI 聊一聊</a></li>
-        <li><a class="node" href="#s3"><span class="node-status" aria-hidden="true"></span>存好需求</a></li>
-      </ol>
-      <ol class="phase-steps" data-phase-steps="1" hidden>
-        <li><a class="node" href="#s4"><span class="node-status" aria-hidden="true"></span>找喜歡的樣子</a></li>
-        <li><a class="node" href="#research-cli"><span class="node-status" aria-hidden="true"></span>研究網址（選做）</a></li>
-        <li><a class="node" href="#moodboard"><span class="node-status" aria-hidden="true"></span>比較設計</a></li>
-        <li><a class="node" href="#direction"><span class="node-status" aria-hidden="true"></span>選定方向</a></li>
-      </ol>
-      <ol class="phase-steps" data-phase-steps="2" hidden>
-        <li><a class="node" href="#design-system"><span class="node-status" aria-hidden="true"></span>訂好共同樣式</a></li>
-        <li><a class="node" href="#s5"><span class="node-status" aria-hidden="true"></span>準備畫圖要求</a></li>
-      </ol>
-      <ol class="phase-steps" data-phase-steps="3" hidden>
-        <li><a class="node" href="#s6"><span class="node-status" aria-hidden="true"></span>看見網站</a></li>
-        <li><a class="node" href="#design-return"><span class="node-status" aria-hidden="true"></span>收好設計稿</a></li>
-      </ol>
-      <ol class="phase-steps" data-phase-steps="4" hidden>
-        <li><a class="node" href="#build"><span class="node-status" aria-hidden="true"></span>讓 AI 做網站</a></li>
-        <li><a class="node" href="#verify"><span class="node-status" aria-hidden="true"></span>自己當客人測試</a></li>
-      </ol>
-    </nav>
-    <div class="workspace" id="workspace">
-      <div class="stepbar"><span id="current-step" aria-live="polite">第一段 · 想清楚</span><a href="#map">看完整進度 ↑</a></div>
-      <section class="task" id="s1" hidden>
-        <header class="task-head"><h2 tabindex="-1">先想清楚，客人為什麼來</h2><span class="tool">在 Atlas 填答</span></header>
-        <div class="task-body">
-          <p class="task-intro">先把自己當成店老闆。你想服務誰？你希望客人進網站後做什麼？</p>
-          <ol class="steps">
-            <li>開 Atlas，選「行銷落地頁」（單一主題的介紹網站）。</li>
-            <li>把下面的三個答案依序貼進對應的題目。</li>
-          </ol>
-          <div class="actions"><a class="button" href="../../atlas/index.html#start" target="atlas-workshop">開始填三題 ↗</a></div>
-          <div class="examples">
-            <div class="example"><span>目的</span><p id="answer-purpose">替巷口烘豆所做一頁網站，介紹每週小批烘焙的咖啡豆，讓客人快速看懂本週有哪些豆子。</p><button class="copy" type="button" data-copy="answer-purpose" aria-label="複製目的">複製</button></div>
-            <div class="example"><span>對象</span><p id="answer-audience">下班後想在家沖咖啡的上班族，常用手機瀏覽。想快點挑到合口味的豆子，擔心看不懂烘焙和風味術語。</p><button class="copy" type="button" data-copy="answer-audience" aria-label="複製對象">複製</button></div>
-            <div class="example"><span>行動</span><p id="answer-action">主要按鈕寫「看本週豆單」，按下後跳到同頁豆單，能比較品名、口味與價格。</p><button class="copy" type="button" data-copy="answer-action" aria-label="複製行動">複製</button></div>
-          </div>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>三題都填好了，也知道訪客進來要按「看本週豆單」。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="s2" hidden>
-        <header class="task-head"><h2 tabindex="-1">和 AI 聊一聊你的店</h2><span class="tool">在網頁 AI 聊天</span></header>
-        <div class="task-body">
-          <ol class="steps">
-            <li>到 Atlas 按「複製訪談指令」。</li>
-            <li>打開你習慣的 AI，貼上指令，像聊天一樣回答它的問題。</li>
-            <li>看到 AI 提出網站方向後，讀一遍。覺得可以，就說「幫我整理成需求」。</li>
-          </ol>
-          <div class="actions"><a class="button" href="../../atlas/index.html#start/briefConvertHelp" target="atlas-workshop">先取訪談指令 ↗</a>
-            <a class="button secondary" href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a>
-            <a class="button secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
-            <a class="button secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
-          <details class="details"><summary>AI 如果問豆單看完要去哪裡？</summary><p>先做一頁網站，讓客人看懂豆單。真實店家的地址、聯絡與下單方式還要確認。</p></details>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>AI 已把你的想法整理成一份可以整段複製的需求。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="s3" hidden>
-        <header class="task-head"><h2 tabindex="-1">把聊好的需求存起來</h2><span class="tool">回 Atlas</span></header>
-        <div class="task-body">
-          <ol class="steps">
-            <li>複製上一個對話最後整理好的整段內容。</li>
-            <li>打開下方的 Atlas，貼到需求輸入框，確認客人要做的事是「看本週豆單」。</li>
-          </ol>
-          <div class="actions"><a class="button" href="../../atlas/index.html#start/briefPrompt" target="atlas-workshop">貼回需求 ↗</a></div>
-          <details class="details"><summary>找不到輸入框？</summary><p>在 Atlas 找 STEP 3 的需求欄位。AI 整理的內容通常是一段有大括號的文字，整段複製貼上即可。</p></details>
-          <details class="details"><summary>需要咖啡店的現成答案？</summary><div class="snippet"><div class="snippet-head"><b>咖啡店需求範例</b><button class="copy" type="button" data-copy="coffee-brief">複製範例</button></div><details class="details prompt-details"><summary>查看完整內容</summary><pre id="coffee-brief">{
-  "atlasBrief": 1,
-  "siteType": "行銷落地頁",
-  "summary": "替虛構店家巷口烘豆所做一頁網站，讓想在家沖咖啡的人快速比較本週豆單。",
-  "strategy": ["以手機訪客為主，先看懂本週豆子的口味和價格，再了解小批烘焙。"],
-  "audiences": ["下班想在家沖咖啡的上班族｜快速挑一包合口味的豆子｜擔心看不懂風味術語"],
-  "primaryCta": "看本週豆單",
-  "secondaryCta": "",
-  "value": ["每週小批烘焙，清楚列出口味、烘焙度和價格。"],
-  "sections": ["首屏：一句話介紹小批烘焙，加上看本週豆單的按鈕。", "本週豆單：品名、風味、烘焙度與每包 200 克的價格。", "烘豆故事：照片配短文，說明為什麼每週只烘一點點。", "怎麼挑：依手沖和拿鐵的情境給選擇。", "頁尾：說明是虛構店家的課堂練習。"],
-  "acceptance": ["豆單跳轉｜點擊看本週豆單｜抵達同頁豆單區", "手機閱讀｜以 390px 瀏覽｜商品資訊可讀且沒有水平溢出", "價格｜逐品項核對｜與課程文案一致"],
-  "visual": ["溫暖、實在、好懂。"],
-  "constraints": ["主要按鈕跳到本頁豆單。", "公開文案與價格沿用課程文案。首版是靜態展示。"],
-  "materials": [{"name":"hero.jpg","purpose":"主視覺","status":"課程素材"}, {"name":"roaster.jpg","purpose":"烘豆故事","status":"課程素材"}],
-  "references": [],
-  "pending": []
-}</pre></details></div></details>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>Atlas 已讀到需求，畫面有網站目的、客人是誰和主要按鈕。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="s4" hidden>
-        <header class="task-head"><h2 tabindex="-1">找一些你喜歡的店面</h2><span class="tool">在 Atlas 找參考</span></header>
-        <div class="task-body">
-          <ol class="steps">
-            <li>打開 Atlas，搜尋 organic，選擇 Organic Biophilic。</li>
-            <li>點選你喜歡的地方，例如「顏色」，寫下「喜歡米白背景和深綠按鈕」。</li>
-            <li>把下方兩張咖啡照片存起來，上傳到 Atlas，勾選「我的品牌素材，可用於網頁」。</li>
-          </ol>
-          <div class="actions"><a class="button" href="../../atlas/index.html#research/refTools" target="atlas-workshop">找風格、放照片 ↗</a></div>
-          <div class="downloads"><a href="../starter/assets/hero.jpg" download>↓ 咖啡豆照片</a> <a href="../starter/assets/roaster.jpg" download>↓ 烘豆機照片</a> <a href="../../atlas/img/styles/42-organic-biophilic.webp" download>↓ 參考網站截圖</a></div>
-          <details class="details"><summary>想找更多靈感？</summary><p><a href="../../atlas/index.html#gallery" target="atlas-workshop">看其他參考網站</a>　<a href="../../atlas/index.html#dna" target="atlas-workshop">拆解好看的網站</a>　<a href="../../atlas/index.html#color" target="atlas-workshop">試試照片配色</a></p><p>如果訪談時已提供網址，可直接在這裡帶入。</p></details>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>至少有一張喜歡的參考畫面、兩張自己的咖啡照片。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="research-cli" data-optional hidden>
-        <header class="task-head"><h2 tabindex="-1">想讓 AI 看得更仔細嗎？</h2><span class="tool">選做</span></header>
-        <div class="task-body">
-          <p class="note">這堂課已有網站截圖，可以直接下一步。如果你找到的是網站網址，希望 AI 查看真實畫面，再做下面的研究。</p>
-          <details class="details"><summary>想讓 AI 幫我研究網址</summary><ol class="steps">
-            <li>到 Atlas 4B 下載設計包，解壓縮。</li>
-            <li>用 Claude Code、Codex 或 Gemini CLI 開啟資料夾，貼下方指令。</li>
-            <li>AI 完成研究後，把它產出的壓縮檔匯入 Atlas 4B。</li>
-          </ol>
-            <div class="actions"><a class="button" href="../../atlas/index.html#research/referenceResearch" target="atlas-workshop">研究網址 ↗</a></div>
-            <div class="snippet"><div class="snippet-head"><b>交給研究的 AI</b><button class="copy" type="button" data-copy="research-prompt">複製指令</button></div><details class="details prompt-details"><summary>查看完整內容</summary><pre id="research-prompt">請讀取並執行 prompts/0-reference-research.txt。完成後產出 atlas-reference-research.zip。</pre></details></div><p>使用本機終端機時，可在解壓後的資料夾輸入 claude、codex 或 gemini。</p></details>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>已有參考截圖，或已將 AI 的研究結果帶回 Atlas。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button skip-task" type="button">已有截圖，直接下一步 →</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="moodboard" hidden>
-        <header class="task-head"><h2 tabindex="-1">看看同一家店的不同樣子</h2><span class="tool">在網頁 AI 生圖</span></header>
-        <div class="task-body">
-          <ol class="steps">
-            <li>到 Atlas 按「複製定調指令」。</li>
-            <li>貼給 ChatGPT 或 Gemini，並附上你喜歡的參考截圖。</li>
-            <li>比較 AI 畫出的兩種網站樣子，告訴它「我喜歡 A」，再請 AI 整理你選的方向。</li>
-          </ol>
-          <div class="actions"><a class="button" href="../../atlas/index.html#research/directionBlock" target="atlas-workshop">先取畫圖指令 ↗</a>
-            <a class="button secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
-            <a class="button secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
-          <div class="downloads"><a href="../../atlas/img/styles/42-organic-biophilic.webp" download>↓ 參考網站截圖</a></div>
-          <details class="details"><summary>AI 只給了我畫圖指令？</summary><p>把指令和指定參考圖帶到能生圖的 ChatGPT 或 Gemini。取得圖後，再帶回原對話挑一版。</p></details>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>你看過兩種風格，選出自己想做的一種，並存下圖片。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="direction" hidden>
-        <header class="task-head"><h2 tabindex="-1">記住你選好的樣子</h2><span class="tool">回 Atlas</span></header>
-        <div class="task-body">
-          <ol class="steps">
-            <li>把剛才選好的圖片上傳到 Atlas。</li>
-            <li>將 AI 最後整理的那段內容，貼到圖片下方的欄位。</li>
-          </ol>
-          <div class="actions"><a class="button" href="../../atlas/index.html#research/directionSave" target="atlas-workshop">保存選定的風格 ↗</a></div>
-          <details class="details"><summary>需要現成的風格答案？</summary><div class="snippet"><div class="snippet-head"><b>暖白與森林綠</b><button class="copy" type="button" data-copy="coffee-direction">複製範例</button></div><details class="details prompt-details"><summary>查看完整內容</summary><pre id="coffee-direction">{
-  "atlasDirection": 1,
-  "name": "暖白與森林綠",
-  "summary": "自然光的烘豆店，用深色按鈕和清楚的豆單幫助手機訪客快速挑選。",
-  "layout": "首屏左文右圖，豆單用易掃讀的三張卡片，故事區以大照片搭配短文。手機先呈現主按鈕，再放照片。",
-  "sectionPlan": [{"section":"本週豆單","composition":"同一列商品卡清楚對齊品名、風味與價格；手機改為直式排列。"}],
-  "colors": {"background":"#F8F5EE","surface":"#FFFDF8","text":"#211D17","muted":"#655C51","primary":"#243C2E","accent":"#8B3D25"},
-  "typography": {"heading":"Noto Serif TC","body":"Noto Sans TC","cjk":"Noto Sans TC"},
-  "shape": {"radius":"4–8px","border":"1px 暖灰線","shadow":"平面"},
-  "imagery": "以課程提供的暖光咖啡豆及烘豆機照片為主。",
-  "density": "首屏舒展，豆單適中。",
-  "motion": "安靜，按鈕有清楚的互動回饋。",
-  "borrowed": [{"source":"Organic Biophilic","what":"暖白背景與深綠按鈕","evidence":"42-organic-biophilic.webp 的首屏"}],
-  "avoid": ["滿版折扣標籤會分散對豆單的注意力。"]
-}</pre></details></div></details>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>Atlas 顯示你選好的名字與照片，接下來都會沿用這個風格。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="design-system" hidden>
-        <header class="task-head"><h2 tabindex="-1">讓每一頁都像同一家店</h2><span class="tool">在網頁 AI 聊天</span></header>
-        <div class="task-body">
-          <p class="task-intro">店裡的招牌、菜單和菜色介紹會有共同樣式。網站的顏色、字體和按鈕也要一致。</p>
-          <ol class="steps">
-            <li>到 Atlas 5B 複製指令，貼給你習慣的 AI，附上選好的風格圖。</li>
-            <li>請 AI 整理這家店的共同樣式，看看它的主色、字體和按鈕是否符合你的喜好。</li>
-            <li>將 AI 給的完整規範貼回 Atlas 5B。</li>
-          </ol>
-          <div class="actions"><a class="button" href="../../atlas/index.html#generate/designSystem" target="atlas-workshop">訂好共同樣式 ↗</a>
-            <a class="button secondary" href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a>
-            <a class="button secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
-          <details class="details"><summary>想換一張照片？</summary><p>可先到 <a href="../../atlas/index.html#generate/assetStudio" target="atlas-workshop">素材工作臺</a> 規劃需要的新圖。這堂課可以沿用現成咖啡照片。</p></details>
-          <details class="details"><summary>AI 給我的是什麼檔案？</summary><p>這份共同樣式文件叫 DESIGN.md。在 Atlas 可整段貼入或上傳它。</p></details>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>你已把共同樣式存好，後續畫面會跟著這份規則。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="s5" hidden>
-        <header class="task-head"><h2 tabindex="-1">把想法整理給畫圖的 AI</h2><span class="tool">在網頁 AI 聊天</span></header>
-        <div class="task-body">
-          <ol class="steps">
-            <li>到 Atlas 5C 按「複製寫提示詞指令」。</li>
-            <li>開一個新的 AI 對話，貼上指令，附上選定的風格圖與參考截圖。</li>
-            <li>等它整理出完整的畫圖要求，整段複製，下一步要用。</li>
-          </ol>
-          <div class="actions"><a class="button" href="../../atlas/index.html#generate/promptBlock" target="atlas-workshop">先取整理指令 ↗</a>
-            <a class="button secondary" href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a>
-            <a class="button secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
-            <a class="button secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a></div>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>你已取得一段可直接貼給畫圖工具的說明。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="s6" hidden>
-        <header class="task-head"><h2 tabindex="-1">先看見自己的網站</h2><span class="tool">在設計工具畫圖</span></header>
-        <div class="task-body">
-          <ol class="steps">
-            <li>開啟 Claude 的設計畫布，貼上剛才的畫圖要求，附上共同樣式、風格圖、咖啡照片和文案。</li>
-            <li>看看電腦、手機版。想像自己是客人，「看本週豆單」找得到嗎？有問題就說明想怎麼改。</li>
-            <li>滿意後，請 AI 整理完整設計成果，再用匯出選單下載壓縮檔。</li>
-          </ol>
-          <div class="actions"><a class="button" href="https://claude.ai/" target="_blank" rel="noopener">開啟 Claude Design ↗</a>
-            <a class="button secondary" href="https://stitch.withgoogle.com/" target="_blank" rel="noopener">用 Google Stitch ↗</a></div>
-          <div class="downloads"><a href="../starter/examples/content-coffee.md" download>↓ 咖啡店文案</a> <a href="../starter/assets/hero.jpg" download>↓ 咖啡豆照片</a> <a href="../starter/assets/roaster.jpg" download>↓ 烘豆機照片</a></div>
-          <details class="details"><summary>設計工具需要哪些檔案，或無法匯出？</summary><p>可到 <a href="../../atlas/index.html#generate/designSystem" target="atlas-workshop">Atlas 5B</a> 下載共同樣式文件（DESIGN.md 初版），再和照片一起附上。若成果少了設計規範或交接文件，回 <a href="../../atlas/index.html#generate/researchExport" target="atlas-workshop">Atlas 的設計生成</a> 複製補救指令貼回同一對話。也可把核可的畫面、DESIGN.md、HANDOFF.md、文案與素材放在一個資料夾，壓成 ZIP。</p></details>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>你已看過並同意電腦版、手機版的畫面，也下載了設計成果。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="design-return" hidden>
-        <header class="task-head"><h2 tabindex="-1">把畫好的網站收好</h2><span class="tool">回 Atlas</span></header>
-        <div class="task-body">
-          <ol class="steps">
-            <li>到 Atlas 專案成果，按「選擇 ZIP」，上傳剛才下載的壓縮檔。</li>
-            <li>查看清單。若有缺件，按「複製缺件補救指令」，請畫圖的 AI 補好，再上傳一次。</li>
-            <li>按「下載開發交接包 ZIP」，等一下交給寫程式的 AI。</li>
-          </ol>
-          <div class="actions"><a class="button" href="../../atlas/index.html#system/outputDrop" target="atlas-workshop">檢查設計成果 ↗</a>
-            <a class="button secondary" href="../../atlas/index.html#system/buildHandoff" target="atlas-workshop">下載交接包 ↗</a></div>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>手上有一份已檢查的開發交接包，準備做真正的網頁。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="build" hidden>
-        <header class="task-head"><h2 tabindex="-1">讓畫面變成真的網站</h2><span class="tool">用寫程式的 AI</span></header>
-        <div class="task-body">
-          <ol class="steps">
-            <li>將剛才下載的壓縮檔解壓縮成資料夾。</li>
-            <li>下載下方的咖啡文案和實作規則，放在同一個資料夾。</li>
-            <li>用 Claude Code 或 Codex 等開發 AI 開啟這個資料夾，貼上建站指令。請它完成後給你一個可以開啟的網站入口。</li>
-          </ol>
-          <div class="downloads"><a href="../starter/examples/content-coffee.md" download="content.md">↓ 咖啡文案</a> <a href="../starter/CLAUDE.md" download>↓ 實作規則</a></div>
-          <div class="snippet"><div class="snippet-head"><b>複製這段給寫程式的 AI</b><button class="copy" type="button" data-copy="build-prompt">複製建站指令</button></div><details class="details prompt-details"><summary>查看完整內容</summary><pre id="build-prompt">請使用 atlas-build Skill，讀取並執行 prompts/3-build.txt。解壓 design-final.zip，依定稿 DESIGN.md、HANDOFF.md 及核可畫面實作。請讀根目錄的 DESIGN_BRIEF.md、CLAUDE.md 與咖啡文案 content.md（或 content-coffee.md），品牌照片以 brand_assets/ 中的實際檔案為準。先做首屏與豆單，再完成其他區塊。入口放在 site/index.html，使用相對路徑。請啟動預覽並告訴我怎麼開啟。</pre></details></div>
-          <details class="details"><summary>怎麼開啟寫程式的 AI？</summary><p>可在 Claude Code、Codex 或 Gemini CLI 的本機工作區選擇解壓後的資料夾。若使用終端機，在該資料夾執行 <code>claude</code>、<code>codex</code> 或 <code>gemini</code>，再貼建站指令。</p></details>
-          <details class="details"><summary>找不到照片？</summary><p>交接包內已有品牌照片。需要時下載 <a href="../starter/assets/hero.jpg" download>咖啡豆照片</a> 和 <a href="../starter/assets/roaster.jpg" download>烘豆機照片</a>，放進工作資料夾。</p></details>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>你可以在自己的瀏覽器打開網站，並看見真正的首頁和豆單。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <section class="task" id="verify" hidden>
-        <header class="task-head"><h2 tabindex="-1">現在，再當一次客人</h2><span class="tool">在瀏覽器親自體驗</span></header>
-        <div class="task-body">
-          <p class="task-intro">回到一開始的三個感受。請同學也試一次，看看他能不能輕鬆完成。</p>
-          <ol class="steps">
-            <li><b>第一眼：</b>打開網站，能不能立刻看懂這家店在賣什麼？</li>
-            <li><b>動線：</b>在手機點「看本週豆單」，是否真的找到豆單？用鍵盤 Tab 和 Enter 再試一次。</li>
-            <li><b>用心：</b>品名、價格、照片都正確嗎？第一次買豆的人能明白怎麼選嗎？確認後，把網站入口與驗收結果記錄到 Atlas。</li>
-          </ol>
-          <div class="actions"><a class="button" href="../../atlas/index.html#system/buildHandoff" target="atlas-workshop">記錄網站成果 ↗</a></div>
-          <details class="details"><summary>請開發 AI 也幫我測試</summary><p>請它讀取交接包的 prompts/4-review.txt，檢查手機 390px、桌機版及主要操作，將結果寫入 QA.md。測試後再請它修正實際的問題。</p><div class="snippet"><div class="snippet-head"><b>可複製的小修正</b><button class="copy" type="button" data-copy="review-prompt">複製修正指令</button></div><details class="details prompt-details"><summary>查看完整內容</summary><pre id="review-prompt">只檢查手機 390px 的首屏。現在按鈕被主圖推到下一屏，我希望打開網站就看得到「看本週豆單」。請調整手機版順序，然後重測按鈕是否能跳到豆單。</pre></details></div></details>
-          <details class="details"><summary>如何交給老師？</summary><p>回 Atlas 記錄網站入口與驗收狀態。繳交你的網站資料夾或網址、設計定稿與手機截圖。要發布時，請依老師提供的主機操作。</p></details>
-        </div>
-        <div class="done-when"><b>做到這裡就好</b><span>你的網站實際可用，而且客人能完成想做的事情。</span></div>
-        <div class="task-foot"><button class="minor prev" type="button">← 回上一步</button><div class="advance"><button class="undo" type="button" hidden>取消完成</button><button class="button'+(' secondary' if optional else '')+' complete" type="button">我做到了，下一步 →</button></div></div>
-      </section>
-      <div class="finish" id="finish" hidden><h3>你完成了一家可以走進去的店。</h3><p>請把實際網站交給老師，也讓另一位同學當客人試一次。</p><a href="../../atlas/index.html#system/buildHandoff" target="atlas-workshop">回到我的網站成果 ↗</a></div>
     </div>
-  </div>
+  </section>
+
+  <section class="scene flow-scene" id="flow" aria-labelledby="flow-title">
+    <div class="wrap scene-grid flow-grid">
+      <div class="scene-copy" data-reveal>
+        <p class="chapter">02 / UX · 動線與點餐</p>
+        <h2 id="flow-title">想做的事，<br><em>馬上找到。</em></h2>
+        <p>走進餐廳，客人要找菜單、點餐、結帳。網站也該把客人想做的事安排在容易找到的位置。</p>
+        <p class="audience-question">想買咖啡豆？試試看能不能快速找到這週的豆單。</p>
+        <a class="next-scene" href="#care">再多想一步 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="flow-interaction" data-reveal>
+        <ol class="flow-track" aria-label="找豆單的過程"><li data-step="arrive" class="active">進入網站</li><li data-step="action">看豆單</li><li data-step="result">找到咖啡豆</li></ol>
+        <div class="demo-browser">
+          <div class="demo-top"><b>巷口烘豆所</b><small>咖啡店示範</small></div>
+          <div class="mini-hero"><div><h3>每週小批烘焙，<br>在家慢慢喝。</h3><p>挑一包適合平常喝法的咖啡豆。</p><button type="button" class="menu-button" id="open-beans" aria-controls="demo-beans" aria-expanded="false">看本週豆單 <span aria-hidden="true">↓</span></button></div><img src="../starter/assets/hero.jpg" alt="剛烘好的咖啡豆" loading="lazy"></div>
+          <div class="demo-menu" id="demo-beans" hidden><h3 tabindex="-1">本週豆單 <small>每包 200 克</small></h3><ul class="demo-beans"><li><b>巷口日常</b><b>NT$380</b><small>堅果、黑巧克力、焦糖 · 中深焙</small></li><li><b>耶加雪菲</b><b>NT$480</b><small>茉莉花、檸檬、紅茶 · 淺焙</small></li><li><b>哥倫比亞 薇拉</b><b>NT$420</b><small>蘋果、蔗糖、牛奶巧克力 · 中焙</small></li></ul></div>
+        </div>
+        <div class="feedback flow-feedback" role="status" id="flow-feedback"><b>順暢達成目標</b><p>找到你要做的事，然後試著按下去。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene care-scene" id="care" aria-labelledby="care-title">
+    <div class="care-photo" aria-hidden="true"><img src="../starter/assets/brewing.jpg" alt="" loading="lazy"></div>
+    <div class="wrap scene-grid care-grid">
+      <div class="scene-copy" data-reveal>
+        <p class="chapter">03 / SOUL & CARE · 個性與服務</p>
+        <h2 id="care-title">被懂得，<br><em>才會記住。</em></h2>
+        <p>每週小批烘焙，是這家店的個性。把自己的咖啡知識變成客人聽得懂的建議，是貼心服務。</p>
+        <p class="audience-question">第一次買豆，不懂烘焙度也沒關係。說說你平常怎麼喝。</p>
+        <a class="next-scene" href="#begin">換你來設計 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="care-interaction" data-reveal>
+        <div class="taste-card">
+          <div class="taste-head"><span>巷口烘豆所</span><span>挑豆小助手</span></div>
+          <h3>你平常<br>怎麼喝咖啡？</h3>
+          <div class="taste-options" role="group" aria-label="選擇喝咖啡的方式">
+            <button type="button" data-taste="milk" aria-pressed="false">我喜歡加牛奶 <span aria-hidden="true">→</span></button>
+            <button type="button" data-taste="pour" aria-pressed="false">我喜歡清爽的手沖 <span aria-hidden="true">→</span></button>
+            <button type="button" data-taste="new" aria-pressed="false">第一次買單品豆 <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="taste-result" id="taste-result" role="status"><p>選擇你的喝法，看看店家會怎麼推薦。</p></div>
+        </div>
+        <div class="feedback care-feedback" role="status" id="care-feedback"><b>感受到用心</b><p>替客人多想一步，讓專業變成真正的幫助。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="begin" aria-labelledby="closing-title">
+    <div class="wrap closing-content" data-reveal>
+      <p class="chapter">換你當老闆。</p>
+      <h2 id="closing-title"><span>喜歡。</span><span>好用。</span><span>用心。</span></h2>
+      <p class="closing-description">先想清楚客人要什麼，再決定店的樣子。<br>你負責做決定，Atlas 幫你整理，AI 幫你畫出來、做出來。</p>
+      <a class="closing-launch" href="../../atlas/index.html#start/coffeeCase">開始用 Atlas 做網站 <span aria-hidden="true">↗</span></a>
+      <a class="example-link" href="../starter/examples/coffee-website.html" target="_blank" rel="noopener">看看今天的咖啡店網站 ↗</a>
+    </div>
+  </section>
 </main>
-<footer class="wrap"><span>巷口烘豆所 · 虛構課程案例</span><a href="../starter/assets/README.md">照片來源與授權</a></footer>
+<footer><div class="wrap"><span>Atlas 建站心法 · 巷口烘豆所為虛構課堂品牌</span><a href="../starter/assets/README.md">照片來源與授權</a></div></footer>
 </body>
 </html>

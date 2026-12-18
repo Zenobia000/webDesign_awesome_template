@@ -27,7 +27,7 @@ cd webDesign_awesome_template
 ls atlas/skills
 ```
 
-應該有五個資料夾：`atlas-asset-generation`、`atlas-brief-interview`、`atlas-design-prompt`、`atlas-reference-research`、`atlas-style-direction`。少了任何一個，代表下載的版本太舊，請重新下載。
+應該有八個資料夾：`atlas-asset-generation`、`atlas-brief-interview`、`atlas-build`、`atlas-design-prompt`、`atlas-design-system`、`atlas-reference-research`、`atlas-style-direction`、`atlas-ui-review`。少了任何一個，代表下載的版本太舊，請重新下載。
 
 ## 3. 啟動本機伺服器
 
@@ -58,20 +58,17 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8000/02-website/guide/
 
 三個都要是 `200`。第二個不是 200，代表伺服器不是在專案根目錄啟動。
 
-## 5. 打開兩個分頁
+## 5. 開啟建站心法
 
-在瀏覽器打開這兩個網址（能幫忙開就直接開，不能就把網址給同學）：
+先開啟 <http://127.0.0.1:8000/02-website/guide/index.html>（無法代為開啟時，把網址給同學）。
 
-| 分頁 | 網址 | 用途 |
-|---|---|---|
-| 工作坊講義 | <http://127.0.0.1:8000/02-website/guide/index.html> | 一步一步告訴你現在要做什麼 |
-| Atlas 工作臺 | <http://127.0.0.1:8000/atlas/index.html> | 實際操作的地方 |
+體驗三個好網站的觀念後，按「開始用 Atlas 做網站」，進入 Atlas 的咖啡店案例。同學可依 Atlas 的頁面引導走完需求、風格、設計與實作。
 
 ## 6. 跟同學交代這三件事
 
-1. 從講義分頁開始，照著講義一關一關做，需要時切到 Atlas 分頁操作。
-2. 之後都用這兩個 `http://` 網址，不要再雙擊 HTML 檔。換了網址（例如換 port），之前存在瀏覽器裡的進度會看不到。
-3. 上完課要關掉時，回到執行伺服器的終端機按 Ctrl+C。下次再請 AI 照這份說明書啟動一次就好。
+1. 上課時跟著 Atlas 的工作流程操作即可；下次可直接開啟 <http://127.0.0.1:8000/atlas/index.html> 接續。
+2. 之後使用相同的本機網址。換 port 時，之前存在瀏覽器裡的進度會看不到。
+3. 上完課要關掉時，回到執行伺服器的終端機按 Ctrl+C。下次再請 AI 照這份說明書啟動一次。
 
 ## 確認設計包完整（選做）
 

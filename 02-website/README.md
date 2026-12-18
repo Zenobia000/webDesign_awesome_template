@@ -5,14 +5,14 @@
 ## 從這裡開始
 
 1. 開啟 [工作坊](guide/index.html)，先體驗一家好店如何讓人第一眼信任、順暢完成想做的事、感受到用心。
-2. 按「開始用 Atlas 做網站」，跟著「想清楚 → 選個性 → 定樣式 → 先看圖 → 做出來」逐步操作。現成照片與文案在「開始前」及各小任務中下載。
-3. 取得可操作的網站後，回到「當一次客人」親自檢查電腦與手機畫面、主要按鈕及內容。開啟 [建站練習](guide/index.html#practice) 可接續已保存的進度。
+2. 按「開始用 Atlas 做網站」，跟著「想清楚 → 選個性 → 定樣式 → 先看圖 → 做出來」逐步操作。在 Atlas 需求頁選擇咖啡店課堂案例，即可使用回答範例及課堂文案。在風格研究加入咖啡店照片。
+3. 取得可操作的網站後，依 Atlas 專案成果頁的驗收指引，親自檢查電腦與手機畫面、主要按鈕及內容。開啟 [Atlas 工作臺](../atlas/index.html) 可接續已保存的進度。
 
 ## 課堂檔案
 
 | 位置 | 用途 |
 |---|---|
-| [guide/index.html](guide/index.html) | 建站心法、互動體驗、五個階段的操作引導與驗收 |
+| [guide/index.html](guide/index.html) | 廣告視覺建站心法與三個互動體驗 |
 | [starter/examples/coffee-website.html](starter/examples/coffee-website.html) | 可點按與檢查手機版的完成範例 |
 | [starter/examples/content-coffee.md](starter/examples/content-coffee.md) | 咖啡店的公開文案、價目、按鈕去向與照片 |
 | [starter/assets/](starter/assets/) | 咖啡店照片與授權來源 |

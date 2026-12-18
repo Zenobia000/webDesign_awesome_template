@@ -665,7 +665,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
   <div class="wrap">
     <a class="brand" href="landing.html" title="回到 Atlas 介紹頁"><i></i>REF.SYS / Atlas</a>
     <nav class="nav" aria-label="工作臺">
-      <span class="cap">流程</span><a class="step" href="#start"><i>1–3</i>需求</a><a class="step" href="#research"><i>4</i>風格研究</a><a class="step" href="#generate"><i>5–6</i>設計生成</a><a class="step end" href="#system"><i>7</i>專案成果</a><span class="cap">工具</span><a class="tool" href="#dna">DNA 拆解臺</a><a class="tool" href="#color">色彩實驗室</a><a class="tool" href="#map">資源 L1–L8 ↗</a><a class="tool" href="../02-website/guide/index.html#practice" target="atlas-workshop-guide">咖啡工作坊 ↗</a>
+      <span class="cap">流程</span><a class="step" href="#start"><i>1–3</i>需求</a><a class="step" href="#research"><i>4</i>風格研究</a><a class="step" href="#generate"><i>5–6</i>設計生成</a><a class="step end" href="#system"><i>7</i>專案成果</a><span class="cap">工具</span><a class="tool" href="#dna">DNA 拆解臺</a><a class="tool" href="#color">色彩實驗室</a><a class="tool" href="#map">資源 L1–L8 ↗</a><a class="tool" href="../02-website/guide/index.html#mindset">建站心法 ↗</a>
     </nav>
     <button class="themebtn" id="themeBtn" aria-label="切換工作臺深淺色">◐</button>
   </div>
@@ -711,6 +711,11 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     <details class="block skill-setup" id="skillSetup"><summary>進階準備：讓 AI 記住操作方法</summary>
       <p>Skill 是給 AI 的操作指引。有需要時依使用的工具安裝，也可以直接複製各階段的完整指令。</p>
       <div class="output-steps"><div><b>Claude／Gemini 網頁版</b><p>下載共用 Skill ZIP，從該工具的 Skills 設定匯入。也可直接使用各階段的完整指令。</p><button class="chip" id="downloadWebSkills" type="button">下載網頁版 Skill ↓</button></div><div><b>Claude Code／Codex／Gemini CLI</b><p>每次下載設計包或開發交接包，解壓後即包含專案用 Skills。也可單獨下載 Skills 包。</p><button class="chip" id="downloadCliSkills" type="button">下載 CLI Skills ↓</button></div></div>
+    </details>
+    <details class="block" id="coffeeCase"><summary>咖啡店課堂案例（選用）</summary>
+      <p>今天幫「巷口烘豆所」做網站，讓客人找到合口味的豆子，並查看本週豆單。按下開始後，每一題會提供咖啡店的回答範例，風格研究也能直接加入課堂照片。</p>
+      <div class="line"><button class="btn" id="startCoffeeCase" type="button">用咖啡店案例開始</button><button class="chip" id="leaveCoffeeCase" type="button" hidden>改用自己的題目</button><a href="../02-website/starter/examples/content-coffee.md" download>下載課堂文案 ↓</a><a href="../02-website/starter/examples/coffee-website.html" target="_blank" rel="noopener">看完成範例 ↗</a></div>
+      <small id="coffeeCaseStatus" role="status">原本填寫的需求會保留。</small>
     </details>
     <div class="trio" id="sites"></div>
     <div class="line brief-entry"><button class="chip" type="button" id="goBriefImport">已有 AI 整理稿？貼上需求 ↓</button><small>也可以從下方的訪談開始。</small></div>
@@ -765,6 +770,7 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     <div id="refHome"><div class="block" id="refTools">
       <div class="line"><h3><span class="stepno">4A</span> 收集參考與品牌素材</h3><small>將參考截圖、品牌檔案及訪談中已提供的附件集中在此，隨設計包交付。</small></div>
       <div id="briefRefBridge" class="line" hidden><button class="chip" id="importBriefRefs" type="button" hidden>帶入 Brief 參考網址</button><details id="briefMaterialNeeded" hidden><summary id="briefMaterialCount"></summary><ul id="briefMaterialNames"></ul></details></div>
+      <div id="coffeeAssets" class="line" hidden><button class="chip" id="addCoffeePhotos" type="button">加入兩張咖啡店照片</button><small id="coffeePhotosStatus" role="status">首屏咖啡豆、烘豆故事照片。</small></div>
       <form class="line" id="addUrl"><input type="url" id="url" required aria-label="作品網址" placeholder="https://…　產品 demo 或作品頁"><button class="btn">加入網址</button></form>
       <div class="upload" id="upload"><label class="btn ghost" for="upFile">＋ 加入素材</label><input type="file" id="upFile" multiple accept="image/*,.pdf,.woff,.woff2,.ttf,.otf,.mp4,.webm,.glb"><span>拖入圖片、PDF、字型、MP4、WebM 或 GLB。檔案保存在此瀏覽器，下載設計包時會一併打包。</span></div>
       <div class="line"><a href="#gallery">從 L1–L8 找網站 ↗</a><a href="#recipes">看風格配方 ↗</a><a href="#dna">DNA 拆解臺</a><a href="#color">色彩實驗室</a></div>
@@ -1360,6 +1366,20 @@ body:has(.isColor:not([hidden])){background:var(--lab-paper)}
     {id:7,tag:"其他",q:"還有什麼想說的？",hint:"任何想到的都可以，AI 會幫你整理。"}
   ];
   const REQ=QUESTIONS.filter(x=>x.req);
+  const coffeeActive=()=>project.courseCase==="coffee"&&project.site===0;
+  const coffeeExamples={
+    0:"替巷口烘豆所做一頁網站，介紹每週小批烘焙的咖啡豆，讓客人快速看懂本週有哪些豆子。",
+    1:"下班後想在家沖咖啡的上班族，常用手機瀏覽，想快點挑到合口味的豆子，擔心看不懂風味術語。",
+    5:"看本週豆單。按下後跳到同頁豆單，讓客人比較品名、口味與價格。",
+    6:"每週小批烘焙，清楚說明每款豆子的風味與烘焙度。",
+    2:"首屏、本週豆單、烘豆故事、怎麼挑這一包、頁尾。",
+    3:"溫暖、實在、好懂。",
+    4:"虛構課堂品牌，地址、聯絡和購買方式待確認；手機上也要好閱讀。",
+    7:"使用課堂的咖啡照片與文案，品名及價格以課堂文案為準。"
+  };
+  const activeExamples=()=>coffeeActive()?coffeeExamples:briefs[project.site].ex;
+  const courseContent=()=>coffeeActive()?project.courseContent||"":"";
+  const coffeeCopy=()=>courseContent()?"## 課堂文案（虛構品牌，以學生確認的內容為準）\n"+courseContent():"";
   const briefs=[
     {
       image:"landing",alt:"山徑俱樂部的登山活動與預約入口",intro:"行銷落地頁　想像訪客只有十秒鐘。你想讓他記住什麼，又想讓他做什麼？",
@@ -1512,6 +1532,7 @@ ${esc(context)}
     // Step 2–3 stay on content: reference sites and their dims belong to Step 4's analysis prompts.
     const files=project.refs.filter(ref=>fileKind(ref)&&(ref.asset||fileKind(ref)==="pdf"));
     const sections=[];
+    if(coffeeCopy())sections.push(coffeeCopy());
     if(files.length)sections.push("## Atlas 素材匣的檔案清單\n"+files.map(r=>{
       const kind=kindLabels[fileKind(r)];
       return `- ${fileName(r)}（${kind}${r.asset?"・我的品牌素材":"・資料"}）${r.note?"：我的備註「"+r.note+"」":""}`;
@@ -1577,7 +1598,7 @@ ${esc(context)}
     refsChanged();toast(i<0?"已加入參考清單":"已移出參考清單");
   });
   function renderInterview(){
-    const brief=briefs[project.site];
+    const examples=activeExamples();
     ivStep[project.site]??=Math.max(0,QUESTIONS.findIndex(q=>!answered(q)));
     const k=ivStep[project.site],q=QUESTIONS[k],last=k===QUESTIONS.length-1;
     const reqIndex=REQ.indexOf(q),miss=missingReq().length;
@@ -1589,7 +1610,7 @@ ${esc(context)}
         <h4 class="iv-q" id="ivQ">${q.q}</h4>
         <p class="iv-hint">${q.hint}</p>
         <textarea rows="4" data-field="${q.id}" aria-labelledby="ivQ" placeholder="想到什麼就寫……（Ctrl + Enter 下一題）"></textarea>
-        <div class="iv-ex"><small>卡住的話，看看別人怎麼答：</small><button class="chip" data-ex>例：${esc(brief.ex[q.id])}</button></div>
+        <div class="iv-ex"><small>卡住的話，看看別人怎麼答：</small><button class="chip" data-ex>例：${esc(examples[q.id])}</button></div>
         <div class="iv-nav"><button class="chip" data-move="-1" ${k?"":"disabled"}>← 上一題</button><span class="iv-status">${miss?`必答還差 ${miss} 題`:"必答完成 ✓"}　·　補充 ${QUESTIONS.filter(x=>!x.req&&answered(x)).length} / ${QUESTIONS.length-REQ.length}</span><button class="btn" data-move="1">${next}</button></div>
         ${last?"":`<div class="line"><button class="chip" type="button" data-ai-interview ${miss?"hidden":""}>直接開始 AI 訪談 ↓</button></div>`}
       </div>`;
@@ -1678,9 +1699,36 @@ ${esc(context)}
     $("#sites").innerHTML=sites.map((s,i)=>`<button class="option" data-site="${i}" aria-pressed="${i===project.site}">
       <img width="1536" height="864" style="height:auto" src="img/sites/${briefs[i].image}.webp" alt="${briefs[i].alt}">
       <span class="caption"><b>${s.name}</b>${s.goal}</span></button>`).join("");
-    $("#briefIntro").textContent=briefs[project.site].intro;
+    $("#briefIntro").textContent=coffeeActive()?"用自己的話說說巷口烘豆所的客人、想做的網站與主要行動。每題下方都有咖啡店範例。":briefs[project.site].intro;
+    $("#leaveCoffeeCase").hidden=!coffeeActive();
+    $("#coffeeCaseStatus").textContent=coffeeActive()?(courseContent()?"咖啡店範例已啟用，課堂文案會一起交給 AI。":"咖啡店範例已啟用，可下載課堂文案附給 AI。"):"原本填寫的需求會保留。";
     renderTemplates();renderInterview();
   }
+  on("#startCoffeeCase",async ()=>{
+    if(project.site!==0){
+      project.site=0;project.pick=defaults(0);resetColors(current().preset);project.source=null;
+    }
+    project.courseCase="coffee";
+    ivStep[0]=Math.max(0,QUESTIONS.findIndex(q=>!answered(q)));
+    save(false);renderStart();
+    $("#briefPanel").scrollIntoView({block:"start"});
+    try{
+      const response=await fetch("../02-website/starter/examples/content-coffee.md");
+      if(!response.ok||response.headers.get("Content-Type")?.includes("text/html"))throw Error("文案未找到");
+      project.courseContent=await response.text();
+      save(false);
+      if(coffeeActive()){
+        if(route==="start"){renderConvert();$("#coffeeCaseStatus").textContent="咖啡店範例已啟用，課堂文案會一起交給 AI。"}
+        else if(route==="research"||route==="generate")renderTask();
+      }
+    }catch{
+      if(coffeeActive())$("#coffeeCaseStatus").textContent="咖啡店範例可使用，文案請從課堂檔案下載並附給 AI。";
+    }
+  });
+  on("#leaveCoffeeCase",()=>{
+    delete project.courseCase;
+    save(false);renderStart();
+  });
   $("#brief").oninput=e=>{
     if(!e.target.dataset.field)return;
     answers()[e.target.dataset.field]=e.target.value;
@@ -1704,7 +1752,7 @@ ${esc(context)}
     else if(b.hasAttribute("data-ex")){
       const input=$("#brief textarea");
       if(input.value.trim())return toast("已經有回答了，範例只在空白時填入");
-      input.value=briefs[project.site].ex[QUESTIONS[ivStep[project.site]].id];
+      input.value=activeExamples()[QUESTIONS[ivStep[project.site]].id];
       input.dispatchEvent(new Event("input",{bubbles:true}));input.focus();
     }
   });
@@ -2151,6 +2199,7 @@ ${esc(context)}
       referenceReport:workflowState().report,referenceArchive:workflowState().archive,researchDocs:workflowState().documents||[],board:workflowState().board,designDraft:workflowState().designDraft,
       siteResult:siteOutcome().siteResult,siteVerified:siteOutcome().siteVerified,
       assetPlan:AtlasProduction.parse(assetPlanState().raw),assetLinks:{...assetPlanState().links},assetApprovals:{...assetPlanState().approvals},
+      courseContent:courseContent(),
       draft:result.brief?"":briefText()
     };
   }
@@ -2207,7 +2256,8 @@ ${esc(context)}
     const provenance=confirmed?"依同一版 atlas-brief.json 產生。已補答事項可更新原本的需求。":
       "以下是現有需求及學生提供的素材。未確認的內容請保留為待確認。";
     const styleMd=style.length?"## 風格研究（第 4 步）\n"+[...new Set(style)].map(item=>"- "+item.replace(/\r?\n\s*/g," ")).join("\n"):"";
-    const markdown=[heading,provenance,draft,briefMarkdown(brief),styleMd].filter(Boolean).join("\n\n")+"\n";
+    const coursework=snapshot.courseContent?"## 課堂文案（虛構品牌，以學生確認的內容為準）\n"+snapshot.courseContent:"";
+    const markdown=[heading,provenance,draft,briefMarkdown(brief),coursework,styleMd].filter(Boolean).join("\n\n")+"\n";
     return {brief:confirmed?brief:null,markdown};
   }
   const DIM_EN={Layout:"Layout — grid, max width, hero composition, section rhythm",Typography:"Typography — typefaces, weights, size scale, line height, letter spacing",Color:"Color — background, surface, text and accent roles with their proportions",Shape:"Shape — corner radius, borders, dividers, shadows, icon style",Density:"Density & whitespace — section padding, spacing scale, content per screen",Imagery:"Imagery — photo / illustration / 3D style, subject, cropping, lighting, grading",Motion:"Motion — what animates, triggers, durations, easing, scroll effects",Component:"Components — notable modern components and their states"};
@@ -2473,7 +2523,7 @@ ${esc(context)}
     const assets=resolvedAssets(snapshot,missing);
     return [SKILLS.build.lead,skillText.build,
       "若在 Atlas 開發交接包中，請解壓 design-final.zip，依實際目錄讀取定稿的 DESIGN.md 與核可畫面。根目錄是 Atlas 需求與交接草稿。DESIGN_DRAFT.md 僅為早期規範，定稿優先。",
-      handoffMarkdown(snapshot),assets.length?AtlasProduction.assetsMarkdown(assets):"",report
+      handoffMarkdown(snapshot),snapshot.courseContent?"課堂文案在 content.md。請依已確認的需求與文案核對品名、價格；虛構品牌資訊不視為真實營運資料。":"",assets.length?AtlasProduction.assetsMarkdown(assets):"",report
     ].filter(Boolean).join("\n\n");
   }
   function reviewTask(snapshot){
@@ -2709,7 +2759,38 @@ ${esc(context)}
     project.refs.push(...pending.map(item=>({key:item.url,url:item.url,name:item.url,dims:["Layout"],note:item.note,from:"需求清單"})));
     refsChanged();toast(`已帶入 ${pending.length} 個參考網址，可補上對應截圖。`);
   });
+  const coffeePhotos=[
+    {name:"hero.jpg",note:"首屏：咖啡豆冷卻盤"},
+    {name:"roaster.jpg",note:"烘豆故事：小型烘豆機"}
+  ];
+  let coffeePhotosBusy=false;
+  const hasCoffeePhoto=name=>project.refs.some(ref=>ref.asset&&fileName(ref)===name);
+  function renderCoffeePhotos(){
+    $("#coffeeAssets").hidden=!coffeeActive();
+    const count=coffeePhotos.filter(photo=>hasCoffeePhoto(photo.name)).length;
+    $("#addCoffeePhotos").disabled=coffeePhotosBusy||count===coffeePhotos.length;
+    $("#coffeePhotosStatus").textContent=coffeePhotosBusy?"正在加入課堂照片…":count===coffeePhotos.length?"兩張照片已加入品牌素材。":count?"已加入 "+count+" 張，還可補齊其他照片。":"首屏咖啡豆、烘豆故事照片。";
+  }
+  on("#addCoffeePhotos",async ()=>{
+    if(!coffeeActive()||coffeePhotosBusy)return;
+    coffeePhotosBusy=true;renderCoffeePhotos();
+    let failed=false;
+    for(const photo of coffeePhotos){
+      if(hasCoffeePhoto(photo.name))continue;
+      try{
+        const response=await fetch("../02-website/starter/assets/"+photo.name);
+        if(!response.ok||!response.headers.get("Content-Type")?.startsWith("image/"))throw Error("圖片未找到");
+        const blob=await response.blob();
+        const ref=await uploadReference(new File([blob],photo.name,{type:blob.type}));
+        if(!coffeeActive())break;
+        if(!hasCoffeePhoto(photo.name))project.refs.push({...ref,key:"course:coffee:"+photo.name,asset:true,note:photo.note});
+      }catch{failed=true}
+    }
+    coffeePhotosBusy=false;refsChanged();renderCoffeePhotos();
+    if(failed)$("#coffeePhotosStatus").textContent="部分照片未讀到，請從課堂 assets 資料夾手動加入。";
+  });
   function renderResearch(){
+    renderCoffeePhotos();
     renderRefPick();
     renderBriefBridge();
     $("#principles").value=project.principles;
@@ -3269,6 +3350,7 @@ ${esc(context)}
       const {brief,markdown}=designDocuments(snapshot,missing,true);
       if(brief)files["atlas-brief.json"]=JSON.stringify(brief,null,2)+"\n";
       files["DESIGN_BRIEF.md"]=markdown;
+      if(snapshot.courseContent)files["content.md"]=snapshot.courseContent;
       if(snapshot.referenceReport.trim())files["REFERENCE_RESEARCH.md"]=snapshot.referenceReport;
       if(snapshot.referenceArchive)files["atlas-reference-research.zip"]=new Uint8Array(await snapshot.referenceArchive.arrayBuffer());
       snapshot.researchDocs.forEach((doc,index)=>{files["research-notes/"+(index+1)+"/DESIGN.md"]=doc.text;});
@@ -3311,6 +3393,7 @@ ${esc(context)}
         "",
         brief?"- DESIGN_BRIEF.md 與 atlas-brief.json：第 3 步確認的內容 Brief，兩者來自同一份資料。":
           "- DESIGN_BRIEF.md：內容需求草稿。回填格式正確的 Atlas Brief 後，設計包也會附上 atlas-brief.json。",
+        ...(snapshot.courseContent?["- content.md：咖啡店課堂文案及品名、價格、照片用途。"]:[]),
         ...(folderLine?["- "+folderLine]:[]),
         "- HANDOFF.md：依需求整理的建置與驗收草稿，定稿後由設計工具補足實際畫面的互動規格。",
         ...(snapshot.referenceReport.trim()?["- REFERENCE_RESEARCH.md：供風格融合使用的實際研究摘要。"]:[]),
