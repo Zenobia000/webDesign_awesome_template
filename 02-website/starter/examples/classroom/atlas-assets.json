@@ -1,0 +1,27 @@
+{
+  "atlasAssets": 1,
+  "items": [
+    {
+      "id": "hero-photo",
+      "section": "首屏",
+      "name": "hero.jpg",
+      "kind": "image",
+      "source": "existing",
+      "purpose": "讓訪客立即認得咖啡豆品牌",
+      "spec": "橫式咖啡豆冷卻盤，暖光，保留豆子質感，桌機 5:4、手機 16:10 裁切",
+      "prompt": "",
+      "acceptance": ["使用課堂 hero.jpg", "裁切後能辨認咖啡豆", "圖片有替代文字"]
+    },
+    {
+      "id": "roaster-photo",
+      "section": "烘豆故事",
+      "name": "roaster.jpg",
+      "kind": "image",
+      "source": "existing",
+      "purpose": "呈現小批烘焙的故事",
+      "spec": "橫式小型烘豆機與咖啡豆，桌機 4:3、手機 16:10 裁切",
+      "prompt": "",
+      "acceptance": ["使用課堂 roaster.jpg", "保留機器與咖啡豆主體", "圖片有替代文字"]
+    }
+  ]
+}

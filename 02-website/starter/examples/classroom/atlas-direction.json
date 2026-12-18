@@ -1,0 +1,60 @@
+{
+  "atlasDirection": 1,
+  "name": "暖白與森林綠",
+  "summary": "自然光的烘豆店，用深色按鈕和清楚的豆單幫助手機訪客快速挑選。",
+  "layout": "首屏左文右圖，豆單用易掃讀的三張卡片，故事區以大照片搭配短文。手機先呈現主按鈕，再放照片。",
+  "sectionPlan": [
+    {
+      "section": "首屏",
+      "composition": "左側大宋體標題、短文與深綠按鈕；右側咖啡豆照片。手機先讀文案和按鈕，再看照片。"
+    },
+    {
+      "section": "本週豆單",
+      "composition": "桌機三張等寬卡，手機直列；每卡內依序呈現品名、風味與烘焙度、推薦喝法、價格。"
+    },
+    {
+      "section": "烘豆故事與怎麼挑",
+      "composition": "烘豆機照片配短文與三條選豆建議；手機單欄。"
+    },
+    {
+      "section": "頁尾",
+      "composition": "深綠底、淺色文字，標註虛構課堂品牌。"
+    }
+  ],
+  "colors": {
+    "background": "#F8F5EE",
+    "surface": "#FFFDF8",
+    "text": "#211D17",
+    "muted": "#655C51",
+    "primary": "#243C2E",
+    "accent": "#8B3D25"
+  },
+  "typography": {
+    "heading": "Noto Serif TC",
+    "body": "Noto Sans TC",
+    "cjk": "Noto Sans TC"
+  },
+  "shape": {
+    "radius": "4–8px",
+    "border": "1px 暖灰線",
+    "shadow": "平面"
+  },
+  "imagery": "以課程提供的暖光咖啡豆及烘豆機照片為主。",
+  "density": "首屏舒展，豆單適中。",
+  "motion": "安靜，按鈕有清楚的互動回饋。",
+  "borrowed": [
+    {
+      "source": "42 Organic Biophilic",
+      "what": "溫暖的背景與深植物綠，搭配宋體標題。",
+      "evidence": "站內 42-organic-biophilic.webp 的首屏與三張自然色卡片；色碼為本案建議。"
+    },
+    {
+      "source": "01 Minimalism",
+      "what": "清楚的標題層級與留白，轉用為一個主要 CTA 和整齊的三張豆單卡。",
+      "evidence": "站內 01-minimalism.webp 的大標、簡潔文字與三欄內容。"
+    }
+  ],
+  "avoid": [
+    "滿版折扣標籤會分散對豆單的注意力。"
+  ]
+}
